@@ -2,7 +2,7 @@
 name = "postgast"
 description = "Python bindings to libpg_query: parse, deparse, normalize, fingerprint, split, and scan PostgreSQL SQL"
 authors = [
-    { name = "Edward Jones", email = "edwardrjones97@gmail.com" },
+    { name = "Edward Jones", email = "e@eddie.land" },
 ]
 readme = "README.md"
 license = "BSD-2-Clause"

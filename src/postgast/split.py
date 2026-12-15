@@ -35,6 +35,8 @@ def split(sql: str, *, method: Literal["scanner", "parser"] = "parser") -> list[
 
     Example:
         >>> split("SELECT 1; SELECT 2")
+        ['SELECT 1', 'SELECT 2']
+        >>> split("SELECT 1; SELECT 2", method="scanner")
         ['SELECT 1', ' SELECT 2']
         >>> split("SELECT 'hello;world'")
         ["SELECT 'hello;world'"]

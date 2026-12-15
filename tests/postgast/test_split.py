@@ -1,5 +1,3 @@
-from typing import Literal
-
 import pytest
 
 from postgast import split
@@ -42,10 +40,9 @@ class TestSplit:
         result = split("SELECT 1;\n\n-- comment\nSELECT 2")
         assert len(result) == 2
 
-    @pytest.mark.parametrize("method", ["parser", "scanner"])
-    def test_documented_example(self, method: Literal["parser", "scanner"]):
-        """The example in README.md, docs/index.rst, and docs/guide.rst shows this exact output."""
-        assert split("SELECT 1; SELECT 2;", method=method) == ["SELECT 1", " SELECT 2"]
+    def test_documented_example(self):
+        """README.md, docs/index.rst, and docs/guide.rst show this exact output."""
+        assert split("SELECT 1; SELECT 2;") == ["SELECT 1", "SELECT 2"]
 
 
 class TestSplitParser:
@@ -81,6 +78,10 @@ class TestSplitParser:
 
 class TestSplitScanner:
     """Tests for split() with method='scanner' (existing behavior)."""
+
+    def test_documented_example(self):
+        """docs/guide.rst shows this exact output: the scanner keeps the whitespace before a statement."""
+        assert split("SELECT 1; SELECT 2;", method="scanner") == ["SELECT 1", " SELECT 2"]
 
     def test_basic_splitting(self):
         result = split("SELECT 1; SELECT 2", method="scanner")

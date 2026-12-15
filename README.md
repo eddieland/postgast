@@ -66,7 +66,7 @@ fp = postgast.fingerprint("SELECT * FROM users WHERE id = 42")
 
 # Split a multi-statement string
 stmts = postgast.split("SELECT 1; SELECT 2;")
-# => ["SELECT 1", " SELECT 2"] (each statement keeps the whitespace before it)
+# => ["SELECT 1", "SELECT 2"]
 ```
 
 ## Pretty Printing

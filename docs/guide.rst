@@ -61,10 +61,7 @@ Split a multi-statement SQL string into individual statements:
 .. code-block:: python
 
    postgast.split("SELECT 1; SELECT 2;")
-   # => ["SELECT 1", " SELECT 2"]
-
-Each statement after the first keeps the whitespace and comments that come
-before it. Call ``str.strip`` on each statement to remove them.
+   # => ["SELECT 1", "SELECT 2"]
 
 The ``method`` parameter selects one of two methods:
 
@@ -75,6 +72,11 @@ The ``method`` parameter selects one of two methods:
 .. code-block:: python
 
    postgast.split("SELECT 1; SELECT 2;", method="scanner")
+   # => ["SELECT 1", " SELECT 2"]
+
+The ``"parser"`` method returns each statement without the whitespace and
+comments before it. The ``"scanner"`` method keeps them. Call ``str.strip`` on
+each statement to remove the whitespace.
 
 Scanning
 --------

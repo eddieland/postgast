@@ -29,7 +29,7 @@ statements from Python. ``postgast`` declares one runtime dependency,
 
    # Split a multi-statement string
    postgast.split("SELECT 1; SELECT 2;")
-   # => ["SELECT 1", "SELECT 2"]
+   # => ["SELECT 1", " SELECT 2"] (each statement keeps the whitespace before it)
 
 Installation
 ------------

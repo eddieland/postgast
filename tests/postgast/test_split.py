@@ -1,3 +1,5 @@
+from typing import Literal
+
 import pytest
 
 from postgast import split
@@ -39,6 +41,11 @@ class TestSplit:
     def test_statements_with_comments(self):
         result = split("SELECT 1;\n\n-- comment\nSELECT 2")
         assert len(result) == 2
+
+    @pytest.mark.parametrize("method", ["parser", "scanner"])
+    def test_documented_example(self, method: Literal["parser", "scanner"]):
+        """The example in README.md, docs/index.rst, and docs/guide.rst shows this exact output."""
+        assert split("SELECT 1; SELECT 2;", method=method) == ["SELECT 1", " SELECT 2"]
 
 
 class TestSplitParser:

@@ -116,37 +116,37 @@ ensure the `vendor/libpg_query` submodule is available and git-tag-based version
 
 ### Requirement: Protobuf version compatibility job
 
-The CI workflow SHALL include a job that runs the test suite against both ends of the declared protobuf range: the exact
-floor named in `pyproject.toml` `dependencies`, and the latest published protobuf release. Neither version SHALL be
-written literally into the workflow. Both SHALL be resolved from the dependency declaration at run time, so that the job
-tracks `pyproject.toml` automatically and a floor which no longer imports fails CI.
+The CI workflow SHALL include a job that runs the test suite against both ends of the declared protobuf range. One end
+is the floor in `pyproject.toml` `dependencies`. The other end is the newest published protobuf release. The workflow
+SHALL NOT contain either version as a literal. The job SHALL read both versions from the dependency declaration at run
+time. The job then follows `pyproject.toml` with no workflow edit, and CI fails when the floor no longer imports.
 
-Each leg SHALL move only the protobuf version, resolving every other dependency exactly as the `test` job does, so that
-a red leg always names protobuf rather than an unrelated dependency's floor. Lowering the whole environment
-(`--resolution lowest-direct` applied to every direct dependency) SHALL NOT be used: it makes a failure ambiguous, and
-it forces invented lower bounds on unrelated packages purely to keep the resolution installable.
+Each leg SHALL change only the protobuf version. It SHALL resolve every other dependency the same way as the `test` job.
+A failed leg then always points to protobuf, not to the floor of another dependency. The job SHALL NOT apply
+`--resolution lowest-direct` to every direct dependency. That setting makes a failure ambiguous. It also forces lower
+bounds on unrelated packages only to keep the resolution installable.
 
-The floor leg SHALL resolve the protobuf specifier read from `pyproject.toml` downward, landing on the lowest
-*installable* version in the declared range. The latest leg SHALL take the newest published release. Both legs SHALL
-print the resolved protobuf version before running the suite, so a failure names the version that produced it, and SHALL
-run the suite without re-resolving the version they just pinned.
+The floor leg SHALL resolve the protobuf specifier from `pyproject.toml` downward. It SHALL select the lowest
+*installable* version in the declared range, so it skips yanked releases. The latest leg SHALL select the newest
+published release. Both legs SHALL print the resolved protobuf version before they run the suite, so a failure names the
+version that caused it. Both legs SHALL run the suite without a second resolution of the version that they pinned.
 
-The latest leg is deliberately unpinned and is therefore not reproducible across time: a newly published protobuf
-release may turn it red with no change to the repository. That is the intended signal (an early warning that a protobuf
-release broke postgast), and it SHALL NOT be suppressed by pinning the version. It SHALL NOT be marked
-`continue-on-error`, since a silent canary defeats the purpose.
+The latest leg has no pin, so its result can change over time. A new protobuf release can make the leg fail with no
+change to the repository. That failure is the intended early warning that a protobuf release broke postgast. The
+workflow SHALL NOT pin the version to stop the failure. The job SHALL NOT use `continue-on-error`, because a failure
+that does not fail CI gives no warning.
 
 #### Scenario: Floor is exercised
 
 - **WHEN** the compatibility job runs its floor leg
-- **THEN** it resolves the exact minimum protobuf version permitted by `dependencies`, prints it, and the test suite
-  passes
+- **THEN** it resolves the lowest installable protobuf version that `dependencies` permits and prints it
+- **AND** the test suite passes
 
 #### Scenario: Latest release is exercised
 
 - **WHEN** the compatibility job runs its latest leg
-- **THEN** it resolves the newest published protobuf release compatible with the job's Python version, prints it, and
-  the test suite passes
+- **THEN** it resolves the newest protobuf release for the Python version of the job and prints it
+- **AND** the test suite passes
 
 #### Scenario: Neither version is hardcoded
 
@@ -156,8 +156,8 @@ release broke postgast), and it SHALL NOT be suppressed by pinning the version. 
 #### Scenario: Only protobuf is moved
 
 - **WHEN** either leg resolves its protobuf version
-- **THEN** every other dependency stays at the version the `test` job resolves, so no unrelated package needs a lower
-  bound declared solely to keep this job installable
+- **THEN** every other dependency stays at the version that the `test` job resolves
+- **AND** no unrelated package needs a lower bound only to keep this job installable
 
 #### Scenario: Mismatched floor fails CI
 

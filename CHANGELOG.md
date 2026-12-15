@@ -35,6 +35,9 @@ This file lists the changes in each postgast release. Breaking changes before 1.
 - Update `libpg_query` to 18.0.0 (PostgreSQL 18).
 - Build the protobuf message classes from a committed descriptor set in place of protoc gencode. postgast now works with
   any `protobuf` release from 5.29.
+- **Breaking:** postgast registers its descriptors in a private pool, `pg_query_pb2.DESCRIPTOR_POOL`. The default pool
+  (`descriptor_pool.Default()`) no longer holds `pg_query.proto`. Look up postgast message types in
+  `pg_query_pb2.DESCRIPTOR_POOL`.
 
 ## 0.1.0 (2026-02-26)
 

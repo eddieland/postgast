@@ -29,6 +29,26 @@ Convert a parse tree back into SQL text:
 ``libpg_query`` canonicalizes the deparsed SQL. The result can differ from the
 original in whitespace, casing, or parentheses. The meaning stays the same.
 
+``deparse`` takes keyword options for the ``libpg_query`` deparser:
+
+- ``pretty_print=True`` writes the SQL on several lines with indentation.
+- ``comments_from`` takes the original SQL text. The comments in that text
+  appear in the output, at the node where each comment was in the source. The
+  tree must come from that text.
+- ``indent_size`` (default 4), ``max_line_length`` (default 80),
+  ``trailing_newline``, and ``commas_start_of_line`` change the pretty print
+  layout. They have no effect without ``pretty_print=True``.
+
+.. code-block:: python
+
+   sql = "SELECT a, -- first column\n b FROM t"
+   print(postgast.deparse(postgast.parse(sql), pretty_print=True, comments_from=sql))
+   # SELECT
+   #     a,
+   #     -- first column
+   #     b
+   # FROM t
+
 Normalization
 -------------
 

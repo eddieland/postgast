@@ -88,6 +88,20 @@ print(formatted)
 **Caveats:** The formatter reads the parsed AST, so it removes comments. The PostgreSQL parser discards comments, so the
 tree never holds them. The formatter also discards the whitespace and the layout of the original SQL.
 
+To keep comments, use `deparse` with the `libpg_query` pretty printer. It reads the comments from the original text:
+
+```python
+sql = "select id, name from users -- active only\nwhere active = true"
+print(postgast.deparse(postgast.parse(sql), pretty_print=True, comments_from=sql))
+# SELECT id, name
+# FROM users
+# WHERE
+#     -- active only
+#     active = true
+```
+
+`format_sql` still removes comments.
+
 The formatter changes more often than the rest of the library. It handles the common cases today. Treat the formatting
 rules, the output style, and the supported syntax as unstable. Pin your `postgast` version if you depend on the exact
 output.

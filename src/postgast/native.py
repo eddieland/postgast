@@ -7,7 +7,7 @@ declares function signatures. It is an internal module — use the public postga
 import ctypes
 import ctypes.util
 import platform
-from ctypes import POINTER, Structure, c_char_p, c_int, c_size_t, c_uint64, c_void_p
+from ctypes import POINTER, Structure, c_bool, c_char_p, c_int, c_size_t, c_uint64, c_void_p
 from pathlib import Path
 
 _VENDORED_LIB_NAMES = {
@@ -159,6 +159,41 @@ class PgQueryDeparseResult(Structure):
     ]
 
 
+class PostgresDeparseComment(Structure):
+    """Mirrors the C PostgresDeparseComment struct from postgres_deparse.h."""
+
+    _fields_ = [
+        ("match_location", c_int),
+        ("newlines_before_comment", c_int),
+        ("newlines_after_comment", c_int),
+        ("str", c_char_p),
+    ]
+
+
+class PostgresDeparseOpts(Structure):
+    """Mirrors the C PostgresDeparseOpts struct from postgres_deparse.h. It is passed to the deparser by value."""
+
+    _fields_ = [
+        ("comments", POINTER(POINTER(PostgresDeparseComment))),
+        ("comment_count", c_size_t),
+        ("pretty_print", c_bool),
+        ("indent_size", c_int),
+        ("max_line_length", c_int),
+        ("trailing_newline", c_bool),
+        ("commas_start_of_line", c_bool),
+    ]
+
+
+class PgQueryDeparseCommentsResult(Structure):
+    """Result from pg_query_deparse_comments_for_query."""
+
+    _fields_ = [
+        ("comments", POINTER(POINTER(PostgresDeparseComment))),
+        ("comment_count", c_size_t),
+        ("error", POINTER(PgQueryError)),
+    ]
+
+
 class PgQueryPlpgsqlParseResult(Structure):
     """Result from pg_query_parse_plpgsql (JSON PL/pgSQL parse tree)."""
 
@@ -200,6 +235,12 @@ lib.pg_query_split_with_parser.restype = PgQuerySplitResult
 lib.pg_query_deparse_protobuf.argtypes = [PgQueryProtobuf]
 lib.pg_query_deparse_protobuf.restype = PgQueryDeparseResult
 
+lib.pg_query_deparse_protobuf_opts.argtypes = [PgQueryProtobuf, PostgresDeparseOpts]
+lib.pg_query_deparse_protobuf_opts.restype = PgQueryDeparseResult
+
+lib.pg_query_deparse_comments_for_query.argtypes = [c_char_p]
+lib.pg_query_deparse_comments_for_query.restype = PgQueryDeparseCommentsResult
+
 lib.pg_query_parse_plpgsql.argtypes = [c_char_p]
 lib.pg_query_parse_plpgsql.restype = PgQueryPlpgsqlParseResult
 
@@ -225,6 +266,9 @@ lib.pg_query_free_split_result.restype = None
 
 lib.pg_query_free_deparse_result.argtypes = [PgQueryDeparseResult]
 lib.pg_query_free_deparse_result.restype = None
+
+lib.pg_query_free_deparse_comments_result.argtypes = [PgQueryDeparseCommentsResult]
+lib.pg_query_free_deparse_comments_result.restype = None
 
 lib.pg_query_free_plpgsql_parse_result.argtypes = [PgQueryPlpgsqlParseResult]
 lib.pg_query_free_plpgsql_parse_result.restype = None

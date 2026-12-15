@@ -20,7 +20,7 @@ This file lists the changes in each postgast release. Breaking changes before 1.
 
 ### Documentation
 
-- The `split()` examples show the real output. Each statement after the first keeps the whitespace before it. (#142)
+- The `split()` docs state that only `method="scanner"` keeps the whitespace and comments before each statement. (#142)
 
 ## 0.2.0 (2026-09-23)
 

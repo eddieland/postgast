@@ -217,7 +217,10 @@ reportUnknownVariableType = "error"
 # reportUnnecessaryIsInstance = false
 
 [tool.cibuildwheel]
-build = "cp310-* cp311-* cp312-* cp313-* cp314-*"
+# The build hook tags each wheel py3-none-<platform>. cibuildwheel builds that wheel once, with the first Python in this
+# list (cp310). For cp311 through cp315, cibuildwheel installs that same wheel and runs the tests.
+build = "cp310-* cp311-* cp312-* cp313-* cp314-* cp315-*"
+# Free-threaded Python is not tested yet. pip still installs the py3-none wheel on it.
 skip = ["cp3??t-*"]
 test-requires = ["pytest", "hypothesis", "ruamel.yaml"]
 test-command = 'pytest {project}/tests -x -m "not fuzz"'

@@ -42,13 +42,20 @@ hatchling build hook. The hook SHALL produce the platform-appropriate shared lib
 
 ### Requirement: Wheel uses platform-specific tags
 
-The build hook SHALL set `infer_tag = True` and `pure_python = False` in build data so that the resulting wheel has
-correct platform-specific tags (e.g., `manylinux_2_17_x86_64`, `macosx_14_0_arm64`) instead of `py3-none-any`.
+The build hook SHALL set `pure_python = False` and set the wheel tag to `py3-none-<platform>`. The platform part uses
+the same rules as hatchling `infer_tag` (for example `linux_x86_64` before auditwheel repair, or `macosx_11_0_arm64`).
+The wheel holds no CPython extension module, so the tag SHALL NOT name a Python version or an ABI.
 
 #### Scenario: Built wheel has platform tag
 
 - **WHEN** a wheel is built on any platform
 - **THEN** the wheel filename contains a platform-specific tag, not `none-any`
+
+#### Scenario: One wheel serves every Python version
+
+- **WHEN** a wheel is built with any CPython version
+- **THEN** the wheel filename ends in `py3-none-<platform>.whl`
+- **AND** the same wheel installs on every supported Python version
 
 ### Requirement: sdist includes libpg_query source
 
@@ -87,5 +94,6 @@ The CI publish workflow SHALL use cibuildwheel to produce wheels for:
 #### Scenario: Release publishes platform wheels
 
 - **WHEN** a release is published on GitHub
-- **THEN** cibuildwheel builds wheels for all seven platform/architecture combinations
+- **THEN** cibuildwheel builds one wheel for each of the seven platform/architecture combinations
+- **AND** cibuildwheel runs the tests with that wheel on each Python version in the `build` list
 - **AND** all wheels are uploaded to PyPI

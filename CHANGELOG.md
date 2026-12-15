@@ -18,6 +18,12 @@ This file lists the changes in each postgast release. Breaking changes before 1.
 
 - Update `libpg_query` to 18.1.0. (#134)
 
+### Deparse
+
+- `deparse` takes keyword options for the `libpg_query` deparser: `pretty_print`, `comments_from`, `indent_size`,
+  `max_line_length`, `trailing_newline`, and `commas_start_of_line`. With `comments_from`, the comments in the original
+  SQL text appear in the output. Calls without options return the same text as before. (#137)
+
 ### Documentation
 
 - The `split()` docs state that only `method="scanner"` keeps the whitespace and comments before each statement. (#142)

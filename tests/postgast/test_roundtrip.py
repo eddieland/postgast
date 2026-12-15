@@ -2,6 +2,8 @@
 
 import pytest
 
+from postgast import deparse, fingerprint, parse
+
 from .conftest import assert_roundtrip
 
 # -- SELECT -------------------------------------------------------------------
@@ -187,3 +189,15 @@ class TestEdgeCaseRoundtrip:
     @pytest.mark.parametrize("sql", EDGE_CASES)
     def test_edge_case_roundtrip(self, sql: str) -> None:
         assert_roundtrip(sql)
+
+
+ALL_CASES = SELECT_CASES + DML_CASES + DDL_CASES + UTILITY_CASES + EDGE_CASES
+
+
+class TestPrettyPrintRoundtrip:
+    """Pretty printing with comments from the source keeps the meaning of every case."""
+
+    @pytest.mark.parametrize("sql", ALL_CASES)
+    def test_pretty_print_with_comments_roundtrip(self, sql: str) -> None:
+        result = deparse(parse(sql), pretty_print=True, comments_from=sql)
+        assert fingerprint(result) == fingerprint(sql)

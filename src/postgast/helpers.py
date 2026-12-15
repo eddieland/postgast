@@ -176,6 +176,9 @@ def extract_tables(tree: Message) -> Generator[str, None, None]:
 
     Results preserve encounter order and include duplicates. Use ``set()`` on the result to get unique table names.
 
+    A reference to a CTE is also a ``RangeVar``, so this helper yields CTE names too. Use ``summary`` to get only the
+    real tables, each with how the statement uses it.
+
     Args:
         tree: Any protobuf ``Message`` (``ParseResult``, ``SelectStmt``, etc.).
 

@@ -40,6 +40,7 @@ from postgast.plpgsql import parse_plpgsql
 from postgast.precedence import Assoc, Precedence, Side, needs_parens, precedence_of
 from postgast.scan import scan
 from postgast.split import split
+from postgast.summary import summary
 from postgast.walk import TypedVisitor, Visitor, unwrap_node, walk, walk_typed
 
 __all__ = [
@@ -82,6 +83,7 @@ __all__ = [
     "set_or_replace",
     "Side",
     "split",
+    "summary",
     "StatementInfo",
     "to_drop",
     "TriggerIdentity",

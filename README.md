@@ -34,6 +34,7 @@ need `protoc`. `postgast` builds its message classes at import time from a descr
 | **Fingerprint**  | [Available](openspec/specs/operations/)     | Identify structurally equivalent statements                                |
 | **Split**        | [Available](openspec/specs/operations/)     | Split multi-statement strings (respects strings, comments, dollar-quoting) |
 | **Scan**         | [Available](openspec/specs/operations/)     | Tokenize SQL with keyword classification                                   |
+| **Summary**      | [Available](openspec/specs/operations/)     | Tables with context, functions, filter columns, and query truncation       |
 | **Tree Walking** | [Available](openspec/specs/ast-navigation/) | Walk/visit AST nodes with depth-first traversal and visitor pattern        |
 | **AST Helpers**  | [Available](openspec/specs/ast-navigation/) | Extract tables, columns, functions; generate DROP from CREATE DDL          |
 | **Pretty Print** | [Available](openspec/specs/pretty-print/)   | Rudimentary SQL formatting via AST round-trip (strips comments)            |

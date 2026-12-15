@@ -100,6 +100,16 @@ class PgQueryProtobufParseResult(Structure):
     ]
 
 
+class PgQuerySummaryParseResult(Structure):
+    """Result from pg_query_summary (binary protobuf ``SummaryResult``)."""
+
+    _fields_ = [
+        ("summary", PgQueryProtobuf),
+        ("stderr_buffer", c_char_p),
+        ("error", POINTER(PgQueryError)),
+    ]
+
+
 class PgQueryNormalizeResult(Structure):
     """Result from pg_query_normalize."""
 
@@ -244,6 +254,9 @@ lib.pg_query_deparse_comments_for_query.restype = PgQueryDeparseCommentsResult
 lib.pg_query_parse_plpgsql.argtypes = [c_char_p]
 lib.pg_query_parse_plpgsql.restype = PgQueryPlpgsqlParseResult
 
+lib.pg_query_summary.argtypes = [c_char_p, c_int, c_int]
+lib.pg_query_summary.restype = PgQuerySummaryParseResult
+
 # -- Free functions --
 
 lib.pg_query_free_parse_result.argtypes = [PgQueryParseResult]
@@ -272,3 +285,6 @@ lib.pg_query_free_deparse_comments_result.restype = None
 
 lib.pg_query_free_plpgsql_parse_result.argtypes = [PgQueryPlpgsqlParseResult]
 lib.pg_query_free_plpgsql_parse_result.restype = None
+
+lib.pg_query_free_summary_parse_result.argtypes = [PgQuerySummaryParseResult]
+lib.pg_query_free_summary_parse_result.restype = None

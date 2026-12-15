@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from postgast import PgQueryError, fingerprint, normalize, parse, scan, split
+from postgast import PgQueryError, fingerprint, normalize, parse, scan, split, summary
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -25,6 +25,7 @@ _OPS: dict[str, Callable[..., Any]] = {
     "fingerprint": fingerprint,
     "split": split,
     "scan": scan,
+    "summary": summary,
 }
 
 

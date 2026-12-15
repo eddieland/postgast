@@ -13,6 +13,7 @@ EXPORTS
     pg_query_free_protobuf_parse_result
     pg_query_free_scan_result
     pg_query_free_split_result
+    pg_query_free_summary_parse_result
     pg_query_normalize
     pg_query_parse
     pg_query_parse_plpgsql
@@ -20,3 +21,4 @@ EXPORTS
     pg_query_scan
     pg_query_split_with_parser
     pg_query_split_with_scanner
+    pg_query_summary

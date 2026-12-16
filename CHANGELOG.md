@@ -11,6 +11,9 @@ last release. A change that can break existing code has a **Breaking:** label. T
 - New function `statement_locks` returns the lock that each DDL statement takes on each relation. It also tells whether
   the statement rewrites or scans the table. When the answer depends on the database, the value is `None` and a note
   tells why ([#157](https://github.com/eddieland/postgast/issues/157)).
+- New function `statement_dependencies` returns the relations, functions, and types that each statement uses. It leaves
+  out CTE names, built-in types, and the object that the statement creates. It reads `LANGUAGE sql` function bodies
+  ([#158](https://github.com/eddieland/postgast/issues/158)).
 
 ### Changed
 

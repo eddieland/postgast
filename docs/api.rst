@@ -50,6 +50,19 @@ DDL Helpers
 
 .. autofunction:: postgast.to_drop
 
+DDL Analysis
+------------
+
+.. autofunction:: postgast.statement_locks
+
+.. autoclass:: postgast.LockMode
+   :members: label, blocks_reads, blocks_writes
+
+.. autoclass:: postgast.StatementLocks
+   :members: strongest
+
+.. autoclass:: postgast.RelationLock
+
 Types
 -----
 

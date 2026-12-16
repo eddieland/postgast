@@ -4,7 +4,13 @@ This file lists the changes in each release of postgast. The top section, marked
 last release. A change that can break existing code has a **Breaking:** label. The
 [GitHub releases](https://github.com/eddieland/postgast/releases) list every pull request.
 
-## 0.3.1 (unreleased)
+## 0.4.0 (unreleased)
+
+### Added
+
+- New function `statement_locks` returns the lock that each DDL statement takes on each relation. It also tells whether
+  the statement rewrites or scans the table. When the answer depends on the database, the value is `None` and a note
+  tells why ([#157](https://github.com/eddieland/postgast/issues/157)).
 
 ### Changed
 

@@ -37,6 +37,7 @@ need `protoc`. `postgast` builds its message classes at import time from a descr
 | **Summary**      | [Available](openspec/specs/operations/)     | Tables with context, functions, filter columns, and query truncation       |
 | **Tree Walking** | [Available](openspec/specs/ast-navigation/) | Walk/visit AST nodes with depth-first traversal and visitor pattern        |
 | **AST Helpers**  | [Available](openspec/specs/ast-navigation/) | Extract tables, columns, functions; generate DROP from CREATE DDL          |
+| **DDL Locks**    | [Available](openspec/specs/ddl-analysis/)   | Lock mode, table rewrite, and full scan for each DDL statement             |
 | **Pretty Print** | [Available](openspec/specs/pretty-print/)   | Rudimentary SQL formatting via AST round-trip (strips comments)            |
 
 `postgast` uses `libpg_query` from the `18-latest` branch, the PostgreSQL 18 parser.

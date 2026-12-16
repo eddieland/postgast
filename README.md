@@ -26,18 +26,18 @@ need `protoc`. `postgast` builds its message classes at import time from a descr
 
 ## Features
 
-| Feature          | Status                                      | Description                                                                |
-| ---------------- | ------------------------------------------- | -------------------------------------------------------------------------- |
-| **Parse**        | [Available](openspec/specs/operations/)     | SQL text to protobuf AST                                                   |
-| **Deparse**      | [Available](openspec/specs/operations/)     | AST back to SQL text                                                       |
-| **Normalize**    | [Available](openspec/specs/operations/)     | Replace constants with parameter placeholders                              |
-| **Fingerprint**  | [Available](openspec/specs/operations/)     | Identify structurally equivalent statements                                |
-| **Split**        | [Available](openspec/specs/operations/)     | Split multi-statement strings (respects strings, comments, dollar-quoting) |
-| **Scan**         | [Available](openspec/specs/operations/)     | Tokenize SQL with keyword classification                                   |
-| **Summary**      | [Available](openspec/specs/operations/)     | Tables with context, functions, filter columns, and query truncation       |
-| **Tree Walking** | [Available](openspec/specs/ast-navigation/) | Walk/visit AST nodes with depth-first traversal and visitor pattern        |
-| **AST Helpers**  | [Available](openspec/specs/ast-navigation/) | Extract tables, columns, functions; generate DROP from CREATE DDL          |
-| **Pretty Print** | [Available](openspec/specs/pretty-print/)   | Rudimentary SQL formatting via AST round-trip (strips comments)            |
+| Feature          | Status    | Description                                                                |
+| ---------------- | --------- | -------------------------------------------------------------------------- |
+| **Parse**        | Available | SQL text to protobuf AST                                                   |
+| **Deparse**      | Available | AST back to SQL text                                                       |
+| **Normalize**    | Available | Replace constants with parameter placeholders                              |
+| **Fingerprint**  | Available | Identify structurally equivalent statements                                |
+| **Split**        | Available | Split multi-statement strings (respects strings, comments, dollar-quoting) |
+| **Scan**         | Available | Tokenize SQL with keyword classification                                   |
+| **Summary**      | Available | Tables with context, functions, filter columns, and query truncation       |
+| **Tree Walking** | Available | Walk/visit AST nodes with depth-first traversal and visitor pattern        |
+| **AST Helpers**  | Available | Extract tables, columns, functions; generate DROP from CREATE DDL          |
+| **Pretty Print** | Available | Rudimentary SQL formatting via AST round-trip (strips comments)            |
 
 `postgast` uses `libpg_query` from the `18-latest` branch, the PostgreSQL 18 parser.
 

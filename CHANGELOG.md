@@ -2,7 +2,7 @@
 
 This file lists the changes in each postgast release. Breaking changes before 1.0 have a **Breaking** label.
 
-## 0.3.0 (unreleased)
+## 0.3.0 (2026-12-16)
 
 ### Packaging
 

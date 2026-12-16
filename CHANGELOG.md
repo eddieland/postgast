@@ -14,6 +14,9 @@ last release. A change that can break existing code has a **Breaking:** label. T
 - New function `statement_dependencies` returns the relations, functions, and types that each statement uses. It leaves
   out CTE names, built-in types, and the object that the statement creates. It reads `LANGUAGE sql` function bodies
   ([#158](https://github.com/eddieland/postgast/issues/158)).
+- New functions `extract_matview_identity` and `extract_policy_identity` return the identity of a
+  `CREATE MATERIALIZED VIEW` and a `CREATE POLICY` statement. `to_drop` accepts `CREATE POLICY` and returns
+  `DROP POLICY name ON table` ([#159](https://github.com/eddieland/postgast/issues/159)).
 
 ### Changed
 

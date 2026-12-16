@@ -41,6 +41,10 @@ AST Helpers
 
 .. autofunction:: postgast.extract_trigger_identity
 
+.. autofunction:: postgast.extract_matview_identity
+
+.. autofunction:: postgast.extract_policy_identity
+
 DDL Helpers
 -----------
 
@@ -77,6 +81,10 @@ Types
 .. autoclass:: postgast.FunctionIdentity
 
 .. autoclass:: postgast.TriggerIdentity
+
+.. autoclass:: postgast.MatviewIdentity
+
+.. autoclass:: postgast.PolicyIdentity
 
 Exceptions
 ----------

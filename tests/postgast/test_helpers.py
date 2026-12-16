@@ -5,7 +5,9 @@ import pytest
 from postgast import (
     FunctionIdentity,
     IndexIdentity,
+    MatviewIdentity,
     ParseResult,
+    PolicyIdentity,
     SchemaIdentity,
     SequenceIdentity,
     TriggerIdentity,
@@ -17,6 +19,8 @@ from postgast import (
     extract_function_identity,
     extract_functions,
     extract_index_identity,
+    extract_matview_identity,
+    extract_policy_identity,
     extract_schema_identity,
     extract_sequence_identity,
     extract_tables,
@@ -465,6 +469,41 @@ class TestExtractViewIdentity:
         tree = parse("CREATE VIEW v1 AS SELECT 1; CREATE VIEW v2 AS SELECT 2")
         result = extract_view_identity(tree)
         assert result == ViewIdentity(schema=None, name="v1")
+
+
+class TestExtractMatviewIdentity:
+    def test_schema_qualified(self):
+        tree = parse("CREATE MATERIALIZED VIEW reports.daily AS SELECT 1")
+        assert extract_matview_identity(tree) == MatviewIdentity(schema="reports", name="daily")
+
+    def test_unqualified_with_options(self):
+        tree = parse("CREATE MATERIALIZED VIEW IF NOT EXISTS daily AS SELECT 1 WITH NO DATA")
+        assert extract_matview_identity(tree) == MatviewIdentity(schema=None, name="daily")
+
+    def test_create_table_as_does_not_match(self):
+        assert extract_matview_identity(parse("CREATE TABLE t AS SELECT 1")) is None
+
+    def test_view_does_not_match(self):
+        assert extract_matview_identity(parse("CREATE VIEW v AS SELECT 1")) is None
+
+    def test_returns_first_when_multiple(self):
+        tree = parse(
+            "CREATE TABLE t AS SELECT 1; CREATE MATERIALIZED VIEW m1 AS SELECT 1; CREATE MATERIALIZED VIEW m2 AS SELECT 2"
+        )
+        assert extract_matview_identity(tree) == MatviewIdentity(schema=None, name="m1")
+
+
+class TestExtractPolicyIdentity:
+    def test_schema_qualified(self):
+        tree = parse("CREATE POLICY own_rows ON app.orders USING (owner = current_user)")
+        assert extract_policy_identity(tree) == PolicyIdentity(policy="own_rows", schema="app", table="orders")
+
+    def test_unqualified_with_options(self):
+        tree = parse("CREATE POLICY p ON orders AS RESTRICTIVE FOR SELECT TO reader USING (true)")
+        assert extract_policy_identity(tree) == PolicyIdentity(policy="p", schema=None, table="orders")
+
+    def test_no_match(self):
+        assert extract_policy_identity(parse("ALTER POLICY p ON orders USING (false)")) is None
 
 
 class TestExtractIndexIdentity:

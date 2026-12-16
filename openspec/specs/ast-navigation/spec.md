@@ -371,6 +371,16 @@ statement.
 - **WHEN** `to_drop` is called with `CREATE OR REPLACE VIEW public.v AS SELECT 1`
 - **THEN** it SHALL return `DROP VIEW public.v`
 
+### Requirement: to_drop produces DROP POLICY from CREATE POLICY
+
+`to_drop(sql)` SHALL accept a `CREATE POLICY` statement and return the corresponding `DROP POLICY ... ON table`
+statement.
+
+#### Scenario: Schema-qualified policy
+
+- **WHEN** `to_drop` is called with `CREATE POLICY p ON s.t USING (true)`
+- **THEN** it SHALL return `DROP POLICY p ON s.t`
+
 ### Requirement: to_drop raises ValueError on unsupported input
 
 `to_drop(sql)` SHALL raise `ValueError` when the input is not a single CREATE FUNCTION, CREATE PROCEDURE, CREATE
@@ -446,6 +456,40 @@ qualified identity of a `CREATE VIEW` statement.
 
 - **WHEN** a user constructs `ViewIdentity(schema=None, name="active_users")`
 - **THEN** `.schema` is `None` and `.name` is `"active_users"`
+
+### Requirement: extract_matview_identity function
+
+The module SHALL provide an `extract_matview_identity(tree: Message) -> MatviewIdentity | None` function. It finds the
+first `CreateTableAsStmt` node with object type `OBJECT_MATVIEW` and returns a `MatviewIdentity(schema, name)`. The
+`schema` field SHALL be `None` when the materialized view is not schema-qualified.
+
+#### Scenario: Schema-qualified CREATE MATERIALIZED VIEW
+
+- **WHEN** `extract_matview_identity` is called with the `ParseResult` from
+  `"CREATE MATERIALIZED VIEW reports.daily AS SELECT 1"`
+- **THEN** it returns `MatviewIdentity(schema="reports", name="daily")`
+
+#### Scenario: CREATE TABLE AS does not match
+
+- **WHEN** `extract_matview_identity` is called with the `ParseResult` from `"CREATE TABLE t AS SELECT 1"`
+- **THEN** it returns `None`
+
+### Requirement: extract_policy_identity function
+
+The module SHALL provide an `extract_policy_identity(tree: Message) -> PolicyIdentity | None` function. It finds the
+first `CreatePolicyStmt` node and returns a `PolicyIdentity(policy, schema, table)`. The `schema` field SHALL be `None`
+when the table is not schema-qualified.
+
+#### Scenario: Schema-qualified table
+
+- **WHEN** `extract_policy_identity` is called with the `ParseResult` from
+  `"CREATE POLICY own_rows ON app.orders USING (owner = current_user)"`
+- **THEN** it returns `PolicyIdentity(policy="own_rows", schema="app", table="orders")`
+
+#### Scenario: No policy in tree
+
+- **WHEN** `extract_policy_identity` is called with the `ParseResult` from `"SELECT 1"`
+- **THEN** it returns `None`
 
 ### Requirement: extract_index_identity function
 

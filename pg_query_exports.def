@@ -1,7 +1,10 @@
 LIBRARY pg_query
 EXPORTS
+    pg_query_deparse_comments_for_query
     pg_query_deparse_protobuf
+    pg_query_deparse_protobuf_opts
     pg_query_fingerprint
+    pg_query_free_deparse_comments_result
     pg_query_free_deparse_result
     pg_query_free_fingerprint_result
     pg_query_free_normalize_result

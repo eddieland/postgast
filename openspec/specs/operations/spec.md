@@ -83,8 +83,18 @@ ______________________________________________________________________
 ### Requirement: Deparse function
 
 The module SHALL provide a `deparse(tree: ParseResult) -> str` function that converts a protobuf `ParseResult` AST back
-into a SQL string by serializing the protobuf, passing it to libpg_query's `pg_query_deparse_protobuf` C function, and
-returning the resulting SQL text.
+into a SQL string by serializing the protobuf, passing it to libpg_query's `pg_query_deparse_protobuf_opts` C function,
+and returning the resulting SQL text.
+
+`deparse` SHALL take these keyword-only options and pass them in `PostgresDeparseOpts`: `pretty_print` (default
+`False`), `indent_size` (default 4), `max_line_length` (default 80), `trailing_newline` (default `False`), and
+`commas_start_of_line` (default `False`). With every option at its default, the output SHALL equal the output of
+`pg_query_deparse_protobuf`.
+
+`deparse` SHALL take a keyword-only `comments_from: str | None` option. When it is set, `deparse` SHALL call
+`pg_query_deparse_comments_for_query` on that text, pass the comments in `PostgresDeparseOpts`, and free the comments
+result via `pg_query_free_deparse_comments_result` after the deparse call returns. A scan error in that text SHALL raise
+`PgQueryError`.
 
 The C result is freed via `pg_query_free_deparse_result`.
 
@@ -92,6 +102,17 @@ The C result is freed via `pg_query_free_deparse_result`.
 
 - **WHEN** `deparse` is called with the `ParseResult` from `parse("SELECT 1")`
 - **THEN** it returns a string containing valid SQL equivalent to `SELECT 1`
+
+#### Scenario: Comments from the source text
+
+- **WHEN** `deparse(parse(sql), comments_from=sql)` is called with `sql = "SELECT a, -- first column\n b FROM t"`
+- **THEN** the result contains `-- first column`
+- **AND** the fingerprint of the result equals `fingerprint(sql)`
+
+#### Scenario: Pretty print
+
+- **WHEN** `deparse` is called with `pretty_print=True` on a SELECT with a WHERE clause
+- **THEN** the result has more than one line and the same fingerprint as the input
 
 #### Scenario: SELECT with WHERE clause
 

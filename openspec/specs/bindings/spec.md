@@ -122,9 +122,22 @@ ______________________________________________________________________
 
 ### Requirement: Generated protobuf module
 
-The package SHALL include a generated Python protobuf module (`pg_query_pb2.py`) produced by running `protoc` against
-the vendored `vendor/libpg_query/protobuf/pg_query.proto`. The generated file SHALL be committed to the repository so
-that users installing from source do not need `protoc`.
+The package SHALL provide a `pg_query_pb2` module. At import time, the module builds its message classes from the
+committed serialized descriptor set. It uses the public `descriptor_pool`, `descriptor_pb2`, and `message_factory` APIs.
+For enum wrappers, it uses `google.protobuf.internal.enum_type_wrapper`. protoc gencode imports the same module. The
+module SHALL NOT be protoc gencode. It SHALL NOT call `google.protobuf.runtime_version.ValidateProtobufRuntimeVersion`,
+so no gencode/runtime version gate applies to it.
+
+The module SHALL expose these names at module level:
+
+- every top-level message as a class
+- every top-level enum as an `EnumTypeWrapper`
+- every top-level enum value as an integer constant
+- the file descriptor as `DESCRIPTOR`
+- the pool as `DESCRIPTOR_POOL`
+
+These names SHALL match the names that `protoc --python_out` publishes for the same schema. `pg_query_pb2.pyi` then
+stays an accurate stub.
 
 #### Scenario: Module is importable
 
@@ -136,30 +149,79 @@ that users installing from source do not need `protoc`.
 - **WHEN** the `ParseResult` message is inspected
 - **THEN** it has an `int32 version` field and a `repeated RawStmt stmts` field matching the proto schema
 
+#### Scenario: Imports on a protobuf runtime newer than the generating protoc
+
+- **WHEN** the protobuf runtime has a newer major version than the protoc release that wrote `pg_query.desc`
+- **AND** a user imports the module
+- **THEN** the import succeeds with no error and no version warning
+
+#### Scenario: Imports on the declared minimum protobuf runtime
+
+- **WHEN** a user imports the module on the lowest installable protobuf version that `dependencies` permits
+- **THEN** the import succeeds and message classes are usable
+
+#### Scenario: Top-level enum values are module constants
+
+- **WHEN** user code reads `pg_query_pb2.AEXPR_OP`, `pg_query_pb2.SORTBY_ASC`, or `pg_query_pb2.AT_AddColumn`
+- **THEN** each resolves to the integer value declared for it in the proto schema
+
+#### Scenario: Enum wrappers behave as protoc enums
+
+- **WHEN** user code calls `pg_query_pb2.A_Expr_Kind.Name(pg_query_pb2.AEXPR_OP)`
+- **THEN** it returns `"AEXPR_OP"`, and `.Value("AEXPR_OP")` returns the same integer
+
+#### Scenario: Nested types are reachable on their parent class
+
+- **WHEN** user code accesses `pg_query_pb2.SummaryResult.Table` or `pg_query_pb2.SummaryResult.Context`
+- **THEN** the nested message class and nested enum are available as attributes of the parent class
+
+#### Scenario: Every descriptor entry is published
+
+- **WHEN** the file descriptor is walked for top-level messages, top-level enums, and enum value names
+- **THEN** a module attribute exists for each one
+
 ### Requirement: Protobuf runtime dependency
 
-The package SHALL declare `protobuf>=5.29` as a runtime dependency in `pyproject.toml` `dependencies`. This is the
-official Google protobuf library.
+The package SHALL declare `protobuf>=5.29` as a runtime dependency in `pyproject.toml` `dependencies`. The declaration
+SHALL have no upper version bound. `protobuf` is the official Google protobuf library. The declared floor SHALL be a
+version that can import `pg_query_pb2`.
 
 #### Scenario: Dependency is installed automatically
 
 - **WHEN** a user runs `pip install postgast`
 - **THEN** the `protobuf` package is installed as a dependency
 
+#### Scenario: Declared floor is importable
+
+- **WHEN** the lowest protobuf version permitted by `dependencies` is installed
+- **THEN** `import postgast` succeeds
+
+#### Scenario: No upper bound blocks new majors
+
+- **WHEN** a protobuf release with a newer major version than the one used during development is installed
+- **THEN** the dependency declaration permits it and `import postgast` succeeds
+
 ### Requirement: Makefile regeneration target
 
-The project SHALL provide a `make proto` target that regenerates `pg_query_pb2.py` from the vendored proto file. This
-target is used by maintainers when the vendored `pg_query.proto` is updated.
+The project SHALL provide a `make proto` target that regenerates the committed descriptor set and type stub from the
+vendored proto file, invoking protoc with `--descriptor_set_out`, `--include_imports`, and `--pyi_out`. The target SHALL
+NOT use `--python_out`, because `pg_query_pb2.py` is hand-written source rather than generated output. Maintainers use
+this target when they update the vendored `pg_query.proto`.
 
 #### Scenario: Regeneration produces identical output
 
 - **WHEN** `make proto` is run without modifying the vendored proto file
-- **THEN** the generated `pg_query_pb2.py` is byte-identical to the committed version
+- **THEN** the generated `pg_query.desc` and `pg_query_pb2.pyi` are byte-identical to the committed versions
 
 #### Scenario: Regeneration reflects proto changes
 
 - **WHEN** the vendored `pg_query.proto` is updated and `make proto` is run
-- **THEN** the generated `pg_query_pb2.py` reflects the updated proto definitions
+- **THEN** `pg_query.desc` and `pg_query_pb2.pyi` reflect the updated proto definitions
+
+#### Scenario: Loader is not overwritten
+
+- **WHEN** `make proto` is run
+- **THEN** `src/postgast/pg_query_pb2.py` is left untouched
 
 ### Requirement: Protobuf module re-export
 
@@ -170,6 +232,57 @@ access AST node types (e.g., `from postgast.pg_query_pb2 import ParseResult, Nod
 
 - **WHEN** user code runs `from postgast import pg_query_pb2`
 - **THEN** the module is accessible and contains protobuf message classes
+
+### Requirement: Committed descriptor set
+
+The package SHALL include a serialized `FileDescriptorSet` at `src/postgast/pg_query.desc`. protoc writes the file from
+the vendored `vendor/libpg_query/protobuf/pg_query.proto` with `--include_imports`. The repository SHALL hold the file.
+The wheel and the sdist SHALL both ship it as package data, so users who install from either do not need `protoc`.
+
+#### Scenario: Descriptor ships in the installed package
+
+- **WHEN** the package is installed from a wheel or an sdist
+- **THEN** `pg_query.desc` is next to the `postgast` package modules
+- **AND** `importlib.resources` can read it
+
+#### Scenario: Descriptor set is self-contained
+
+- **WHEN** a tool parses the descriptor set
+- **THEN** the set holds every file that it references
+- **AND** each file comes after the files that it depends on
+
+#### Scenario: Descriptor matches the vendored schema
+
+- **WHEN** a maintainer compares the committed descriptor set with the vendored `pg_query.proto`
+- **THEN** the message and field definitions match
+- **AND** parse results from the native library deserialize correctly
+
+### Requirement: Isolated descriptor pool
+
+The `pg_query_pb2` module SHALL register its descriptors in a private `DescriptorPool`, not in the default pool. It
+SHALL expose that pool as `pg_query_pb2.DESCRIPTOR_POOL`. An import of postgast SHALL NOT add `pg_query.proto` to the
+default descriptor pool. postgast can then coexist with any other package that registers the same schema.
+
+#### Scenario: Default pool is left untouched
+
+- **WHEN** `postgast` is imported
+- **THEN** `descriptor_pool.Default()` does not contain a file named `pg_query.proto`
+
+#### Scenario: Coexists with another registration of the same schema
+
+- **WHEN** another module registers its own `pg_query.proto` in the default pool in the same process
+- **THEN** importing postgast succeeds without a duplicate-file conflict
+
+#### Scenario: Pool is reachable for advanced callers
+
+- **WHEN** user code needs descriptor lookup by fully-qualified name
+- **THEN** `pg_query_pb2.DESCRIPTOR_POOL.FindMessageTypeByName("pg_query.Node")` resolves
+
+#### Scenario: Wire compatibility across pools
+
+- **WHEN** a message built from postgast's pool is serialized and parsed by a class built from a different pool for the
+  same schema
+- **THEN** the field values round-trip identically
 
 ______________________________________________________________________
 

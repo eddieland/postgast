@@ -113,3 +113,63 @@ ensure the `vendor/libpg_query` submodule is available and git-tag-based version
 
 - **WHEN** a `test` matrix job starts
 - **THEN** the `vendor/libpg_query/` directory SHALL exist and contain the libpg_query source code
+
+### Requirement: Protobuf version compatibility job
+
+The CI workflow SHALL include a job that runs the test suite against both ends of the declared protobuf range. One end
+is the floor in `pyproject.toml` `dependencies`. The other end is the newest published protobuf release. The workflow
+SHALL NOT contain either version as a literal. The job SHALL read both versions from the dependency declaration at run
+time. The job then follows `pyproject.toml` with no workflow edit, and CI fails when the floor no longer imports.
+
+Each leg SHALL change only the protobuf version. It SHALL resolve every other dependency the same way as the `test` job.
+A failed leg then always points to protobuf, not to the floor of another dependency. The job SHALL NOT apply
+`--resolution lowest-direct` to every direct dependency. That setting makes a failure ambiguous. It also forces lower
+bounds on unrelated packages only to keep the resolution installable.
+
+The floor leg SHALL resolve the protobuf specifier from `pyproject.toml` downward. It SHALL select the lowest
+*installable* version in the declared range, so it skips yanked releases. The latest leg SHALL select the newest
+published release. Both legs SHALL print the resolved protobuf version before they run the suite, so a failure names the
+version that caused it. Both legs SHALL run the suite without a second resolution of the version that they pinned.
+
+The latest leg has no pin, so its result can change over time. A new protobuf release can make the leg fail with no
+change to the repository. That failure is the intended early warning that a protobuf release broke postgast. The
+workflow SHALL NOT pin the version to stop the failure. The job SHALL NOT use `continue-on-error`, because a failure
+that does not fail CI gives no warning.
+
+#### Scenario: Floor is exercised
+
+- **WHEN** the compatibility job runs its floor leg
+- **THEN** it resolves the lowest installable protobuf version that `dependencies` permits and prints it
+- **AND** the test suite passes
+
+#### Scenario: Latest release is exercised
+
+- **WHEN** the compatibility job runs its latest leg
+- **THEN** it resolves the newest protobuf release for the Python version of the job and prints it
+- **AND** the test suite passes
+
+#### Scenario: Neither version is hardcoded
+
+- **WHEN** the protobuf floor in `pyproject.toml` `dependencies` is changed
+- **THEN** the compatibility job exercises the new floor without any edit to the workflow file
+
+#### Scenario: Only protobuf is moved
+
+- **WHEN** either leg resolves its protobuf version
+- **THEN** every other dependency stays at the version that the `test` job resolves
+- **AND** no unrelated package needs a lower bound only to keep this job installable
+
+#### Scenario: Mismatched floor fails CI
+
+- **WHEN** the declared floor is lower than the protobuf version required to import `pg_query_pb2`
+- **THEN** the floor leg fails
+
+#### Scenario: A breaking protobuf release fails CI
+
+- **WHEN** a newly published protobuf release cannot load the committed descriptor set
+- **THEN** the latest leg fails rather than being skipped or downgraded to a warning
+
+#### Scenario: Job runs on a single OS
+
+- **WHEN** the compatibility job is scheduled
+- **THEN** it runs on Linux only, since protobuf runtime compatibility is not platform-dependent

@@ -8,6 +8,7 @@ the same formatted output), and ``pretty`` (the canonical formatted string).
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Final
 
 import pytest
 
@@ -15,7 +16,7 @@ from postgast import format_sql
 
 from .conftest import load_yaml_cases
 
-_CASES_DIR = Path(__file__).parent / "format_cases"
+_CASES_DIR: Final = Path(__file__).parent / "format_cases"
 
 
 def _load_format_cases() -> list[tuple[str, str, str]]:
@@ -36,7 +37,7 @@ def _load_format_cases() -> list[tuple[str, str, str]]:
     return cases
 
 
-FORMAT_CASES = _load_format_cases()
+FORMAT_CASES: Final = _load_format_cases()
 
 
 @pytest.mark.parametrize(

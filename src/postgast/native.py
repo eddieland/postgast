@@ -9,8 +9,9 @@ import ctypes.util
 import platform
 from ctypes import POINTER, Structure, c_bool, c_char_p, c_int, c_size_t, c_uint64, c_void_p
 from pathlib import Path
+from typing import Final
 
-_VENDORED_LIB_NAMES = {
+_VENDORED_LIB_NAMES: Final = {
     "Linux": "libpg_query.so",
     "Darwin": "libpg_query.dylib",
     "Windows": "pg_query.dll",

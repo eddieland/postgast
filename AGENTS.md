@@ -12,7 +12,7 @@ All `make` targets use `uv run` to execute within the project virtualenv.
 
 ```bash
 make install       # uv sync --all-groups
-make fmt           # mdformat, codespell, ruff check --fix, ruff format
+make fmt           # mdformat, codespell, brash, ruff check --fix, ruff format
 make lint          # fmt + basedpyright
 make test          # pytest
 make coverage      # pytest-cov + HTML report (htmlcov/)
@@ -32,8 +32,14 @@ uv run pytest tests/test_foo.py::test_bar -v  # single test
 
 - New modules: plain names (`split.py`), not underscore-prefixed.
 - The `__init__.py` re-exports and `__all__` define the public API. Module prefixes do not.
-- Annotate module-level constants with `typing.Final` (e.g., `TIMEOUT: Final = 30`). No automated rule enforces this yet
-  ([ruff#10137](https://github.com/astral-sh/ruff/issues/10137)). Treat it as a manual convention.
+- [brash](https://github.com/eddieland/brash) codemods hold the code to some conventions. `make fmt` applies them, and
+  CI fails with the diff where one would still change a file. `[tool.brash]` in `pyproject.toml` configures them. brash
+  needs Python 3.12 or later.
+  - `final-constants` annotates every `UPPER_CASE` module constant with `typing.Final` (`TIMEOUT: Final = 30`).
+  - `doc-comments` writes a comment directly above a constant as a `#:` doc comment. A note on why the code is so keeps
+    a plain `#` and a blank line below it.
+  - `general-params` widens a `list`, `dict`, or `set` parameter that a function only reads (`Iterable`, `Mapping`).
+  - `empty-collections` annotates an empty `[]`, `{}`, or `set()` that a function fills.
 - Ruff: line-length 120, Google-style docstrings. Type checker: BasedPyright. Python 3.10+.
 - Always use `uv run`. Never use bare `pip install` or manual venv activation.
 - `uv add <pkg>` adds a core dependency. Keep the core list small.

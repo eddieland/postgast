@@ -54,6 +54,9 @@ jobs:
           uv run ruff check src tests recipes
           uv run ruff format --check src tests recipes
 
+      - name: Check codemods (brash)
+        run: uv run brash --check src tests recipes
+
       - name: Type check (basedpyright)
         run: uv run basedpyright --stats src tests recipes
 

@@ -28,9 +28,11 @@ build-native: ## Build libpg_query and copy into src for local dev
 $(NATIVE_LIB):
 	$(MAKE) build-native
 
+# brash runs before ruff. A codemod adds an import unsorted, and ruff then sorts and formats it.
 fmt: ## Run autoformatters and autofixers
 	uv run mdformat $(DOC_PATHS)
 	uv run codespell --write-changes $(SRC_PATHS) $(DOC_PATHS)
+	uv run brash $(SRC_PATHS)
 	uv run ruff check --fix $(SRC_PATHS)
 	uv run ruff format $(SRC_PATHS)
 

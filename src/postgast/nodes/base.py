@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Final
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -32,7 +32,7 @@ class AstNode:
         return id(self._pb)
 
 
-_REGISTRY: dict[str, type[AstNode]] = {}
+_REGISTRY: Final[dict[str, type[AstNode]]] = {}
 
 
 def _wrap(pb: Message) -> AstNode:

@@ -1,5 +1,7 @@
 """Roundtrip tests: parse → deparse → re-parse equivalence."""
 
+from typing import Final
+
 import pytest
 
 from postgast import deparse, fingerprint, parse
@@ -8,7 +10,7 @@ from .conftest import assert_roundtrip
 
 # -- SELECT -------------------------------------------------------------------
 
-SELECT_CASES = [
+SELECT_CASES: Final = [
     "SELECT 1",
     "SELECT a, b, c FROM t",
     "SELECT * FROM t WHERE x = 1 AND y = 2",
@@ -50,7 +52,7 @@ class TestSelectRoundtrip:
 
 # -- DML ----------------------------------------------------------------------
 
-DML_CASES = [
+DML_CASES: Final = [
     # INSERT
     "INSERT INTO t (a, b) VALUES (1, 2)",
     "INSERT INTO t (a, b) VALUES (1, 2), (3, 4)",
@@ -77,7 +79,7 @@ class TestDmlRoundtrip:
 
 # -- DDL ----------------------------------------------------------------------
 
-DDL_CASES = [
+DDL_CASES: Final = [
     # CREATE TABLE
     "CREATE TABLE t (id integer PRIMARY KEY, name text NOT NULL)",
     "CREATE TABLE t (id serial, val numeric DEFAULT 0)",
@@ -148,7 +150,7 @@ class TestDdlRoundtrip:
 
 # -- Utility ------------------------------------------------------------------
 
-UTILITY_CASES = [
+UTILITY_CASES: Final = [
     "EXPLAIN SELECT * FROM t",
     "EXPLAIN ANALYZE SELECT * FROM t",
     "SET search_path TO public",
@@ -165,7 +167,7 @@ class TestUtilityRoundtrip:
 
 # -- Edge cases ---------------------------------------------------------------
 
-EDGE_CASES = [
+EDGE_CASES: Final = [
     # Quoted identifiers
     'SELECT "MixedCase" FROM "MyTable"',
     'SELECT "select" FROM "from"',
@@ -191,7 +193,7 @@ class TestEdgeCaseRoundtrip:
         assert_roundtrip(sql)
 
 
-ALL_CASES = SELECT_CASES + DML_CASES + DDL_CASES + UTILITY_CASES + EDGE_CASES
+ALL_CASES: Final = SELECT_CASES + DML_CASES + DDL_CASES + UTILITY_CASES + EDGE_CASES
 
 
 class TestPrettyPrintRoundtrip:

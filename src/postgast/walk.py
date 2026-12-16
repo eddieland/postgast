@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Final
 
 from google.protobuf.descriptor import FieldDescriptor
 from google.protobuf.message import Message
@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
     from postgast.nodes.base import AstNode
 
-_NODE_ONEOF = "node"
+_NODE_ONEOF: Final = "node"
 
 
 def unwrap_node(node: Message) -> Message:

@@ -817,7 +817,7 @@ class StatementInfo(typing.NamedTuple):
     node_name: str
 
 
-# Mapping from protobuf oneof field name to (action, object_type).
+#: Mapping from protobuf oneof field name to (action, object_type).
 _STATEMENT_CLASSIFICATION: Final[Mapping[str, tuple[str, str | None]]] = {
     # DML
     "select_stmt": ("SELECT", None),
@@ -943,7 +943,7 @@ _STATEMENT_CLASSIFICATION: Final[Mapping[str, tuple[str, str | None]]] = {
     "replica_identity_stmt": ("ALTER", "TABLE"),
 }
 
-# Mapping from DropStmt.remove_type to human-readable object type.
+#: Mapping from DropStmt.remove_type to human-readable object type.
 _DROP_OBJECT_TYPES: Final[Mapping[int, str]] = {
     OBJECT_TABLE: "TABLE",
     OBJECT_VIEW: "VIEW",

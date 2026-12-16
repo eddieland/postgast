@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from typing import Final
+
 import pytest
 
 from postgast import PgQueryError, deparse, format_sql, parse
 
 # ── Round-trip: formatting preserves semantics ─────────────────────
 
-ROUND_TRIP_CASES = [
+ROUND_TRIP_CASES: Final = [
     "SELECT 1",
     "SELECT a, b, c FROM t",
     "SELECT * FROM t WHERE x = 1",

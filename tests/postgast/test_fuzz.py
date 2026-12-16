@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import os
 import random
+from typing import Final
 
 import pytest
 from hypothesis import given, settings
@@ -21,13 +22,13 @@ pytestmark = pytest.mark.fuzz
 # Configuration
 # ---------------------------------------------------------------------------
 
-MAX_EXAMPLES = int(os.environ.get("HYPOTHESIS_MAX_EXAMPLES", "1000"))
+MAX_EXAMPLES: Final = int(os.environ.get("HYPOTHESIS_MAX_EXAMPLES", "1000"))
 
 # ---------------------------------------------------------------------------
 # SQL-biased input strategy
 # ---------------------------------------------------------------------------
 
-_SQL_KEYWORDS = [
+_SQL_KEYWORDS: Final = [
     "SELECT",
     "FROM",
     "WHERE",
@@ -91,9 +92,9 @@ _SQL_KEYWORDS = [
     "RETURNING",
 ]
 
-_SQL_OPERATORS = ["=", "<>", "!=", "<", ">", "<=", ">=", "||", "+", "-", "*", "/", "%", "~", "!~", "::"]
+_SQL_OPERATORS: Final = ["=", "<>", "!=", "<", ">", "<=", ">=", "||", "+", "-", "*", "/", "%", "~", "!~", "::"]
 
-_SQL_PUNCTUATION = [";", "(", ")", ",", ".", "'", '"', "$", "@", "#", "{", "}", "[", "]", "\\"]
+_SQL_PUNCTUATION: Final = [";", "(", ")", ",", ".", "'", '"', "$", "@", "#", "{", "}", "[", "]", "\\"]
 
 _sql_keyword = st.sampled_from(_SQL_KEYWORDS)
 _sql_operator = st.sampled_from(_SQL_OPERATORS)
@@ -130,7 +131,7 @@ sql_input = st.one_of(
 # Pool of valid SQL for deparse tests
 # ---------------------------------------------------------------------------
 
-_VALID_SQL_POOL = [
+_VALID_SQL_POOL: Final = [
     "SELECT 1",
     "SELECT * FROM t",
     "SELECT a, b FROM t WHERE x = 1",

@@ -104,7 +104,8 @@ dependency list short.
 `postgast` vendors `libpg_query` as a Git submodule under `vendor/libpg_query`. A hatchling build hook compiles that
 submodule at build time. The hook produces a platform-specific shared library (`libpg_query.so`, `.dylib`, or `.dll`)
 and places it inside the wheel. PyPI carries pre-built wheels for the common platforms, so most users need no C
-compiler.
+compiler. Each platform has one wheel, tagged `py3-none-<platform>`. The wheel holds no Python extension module, so the
+same wheel installs on every Python version from 3.10.
 
 At runtime, `postgast` loads the vendored shared library. It calls the `libpg_query` C functions through Python's
 `ctypes` module. `libpg_query` returns each parse result as serialized protobuf. `postgast` deserializes that result

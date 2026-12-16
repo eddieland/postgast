@@ -7,6 +7,7 @@ import os
 import platform
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -78,8 +79,9 @@ class CustomBuildHook(BuildHookInterface):
         # Include the shared library in the wheel alongside the postgast package.
         build_data["force_include"][str(lib_path)] = f"postgast/{lib_name}"
 
-        # Mark as platform-specific wheel (not pure Python).
-        build_data["infer_tag"] = True
+        # The wheel holds a shared library but no CPython extension module, so one wheel serves every Python 3 version.
+        # Tag it py3-none-<platform> instead of letting hatchling infer a cpXY-cpXY-<platform> tag.
+        build_data["tag"] = f"py3-none-{_platform_tag()}"
         build_data["pure_python"] = False
 
     def _build_windows_dll(self, root: Path, libpg_query_dir: Path) -> None:
@@ -191,3 +193,16 @@ class CustomBuildHook(BuildHookInterface):
             obj_dir = libpg_query_dir / "obj"
             if obj_dir.exists():
                 shutil.rmtree(obj_dir)
+
+
+def _platform_tag() -> str:
+    """Return the platform part of the wheel tag, with the same rules that hatchling uses for ``infer_tag``."""
+    from packaging.tags import sys_tags
+
+    # auditwheel sets the manylinux or musllinux tag later, so start from the plain linux_<arch> tag.
+    tag = next(t for t in sys_tags() if "manylinux" not in t.platform and "musllinux" not in t.platform)
+    if sys.platform == "darwin":
+        from hatchling.builders.macos import process_macos_plat_tag
+
+        return process_macos_plat_tag(tag.platform, compat=False)
+    return tag.platform

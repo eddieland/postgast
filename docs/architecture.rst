@@ -25,7 +25,9 @@ protobuf deserialization. Three results follow.
 - **A smaller CI matrix.** Each platform build compiles one C library,
   ``libpg_query``. There is no second compilation step for a Python extension
   module. That removes a class of ABI compatibility problems, such as the
-  limited API, the stable ABI, and per-interpreter builds.
+  limited API, the stable ABI, and per-interpreter builds. Each platform gets
+  one wheel, tagged ``py3-none-<platform>``, and that wheel installs on every
+  Python version from 3.10, including versions released after the wheel.
 - **Easier debugging.** Every line between the C boundary and the public API
   is Python that you can read. You can step through ``native.py`` with a
   normal debugger. No mixed C and Python stack frames appear.

@@ -2,6 +2,7 @@
 
 from postgast import pg_query_pb2
 from postgast.deparse import deparse
+from postgast.dependencies import ObjectRef, StatementDependencies, statement_dependencies
 from postgast.errors import PgQueryError
 from postgast.fingerprint import FingerprintResult, fingerprint
 from postgast.format import format_sql
@@ -70,6 +71,7 @@ __all__ = [
     "LockMode",
     "needs_parens",
     "normalize",
+    "ObjectRef",
     "parse_plpgsql",
     "parse",
     "ParseResult",
@@ -86,6 +88,8 @@ __all__ = [
     "set_or_replace",
     "Side",
     "split",
+    "StatementDependencies",
+    "statement_dependencies",
     "StatementInfo",
     "statement_locks",
     "StatementLocks",

@@ -90,3 +90,65 @@ then tell what the answer depends on.
 
 - **WHEN** `statement_locks` reads `ALTER TABLE t ADD COLUMN c int DEFAULT my_fn()`
 - **THEN** `t` has `rewrite` `None` and a note that names `my_fn()`
+
+## statement_dependencies
+
+### Requirement: Dependencies for each statement
+
+The module SHALL provide `statement_dependencies(tree: ParseResult) -> list[StatementDependencies]`. The list has one
+`StatementDependencies` for each statement in `tree.stmts`, in the same order.
+
+`StatementDependencies` is a `NamedTuple` with `node_name`, `relations`, `functions`, `types`, and `notes`. Each of
+`relations`, `functions`, and `types` is a tuple of unique `ObjectRef(schema, name)` values in the order that the
+statement names them.
+
+#### Scenario: View over views
+
+- **WHEN** `statement_dependencies` reads `CREATE VIEW s.v2 AS SELECT * FROM s.v1 JOIN t USING (id)`
+- **THEN** `relations` equals `(ObjectRef("s", "v1"), ObjectRef(None, "t"))`
+
+#### Scenario: CTE names
+
+- **WHEN** a statement selects from a CTE named `c`
+- **THEN** `relations` does not hold `c`
+
+#### Scenario: Created object
+
+- **WHEN** `statement_dependencies` reads `CREATE TABLE s.t (parent int REFERENCES s.t)`
+- **THEN** `relations` does not hold `s.t`
+
+#### Scenario: Sequences
+
+- **WHEN** a statement calls `nextval('s.seq')`
+- **THEN** `relations` holds `ObjectRef("s", "seq")`
+
+#### Scenario: Trigger function
+
+- **WHEN** `statement_dependencies` reads `CREATE TRIGGER tr BEFORE INSERT ON s.t FOR EACH ROW EXECUTE FUNCTION s.trg()`
+- **THEN** `relations` holds `s.t` and `functions` holds `s.trg`
+
+### Requirement: Built-in names
+
+The result SHALL leave out functions and types that the parser qualifies with `pg_catalog`. It SHALL also leave out
+built-in types without a schema, such as `text` and `uuid`. Unqualified built-in functions, such as `now()`, stay in
+`functions`.
+
+#### Scenario: Built-in types
+
+- **WHEN** `statement_dependencies` reads `CREATE TABLE t (a text, b int, d mood)`
+- **THEN** `types` equals `(ObjectRef(None, "mood"),)`
+
+### Requirement: Function bodies
+
+The helper SHALL read the body of a `LANGUAGE sql` function, both as a `BEGIN ATOMIC` block and as a string. For a body
+in another language, `notes` SHALL name the language and say that postgast does not read the body.
+
+#### Scenario: String body
+
+- **WHEN** `statement_dependencies` reads `CREATE FUNCTION f() RETURNS int LANGUAGE sql AS 'SELECT count(*) FROM t'`
+- **THEN** `relations` holds `t`
+
+#### Scenario: PL/pgSQL body
+
+- **WHEN** `statement_dependencies` reads a `LANGUAGE plpgsql` function
+- **THEN** `notes` holds `"The function body is in language plpgsql. postgast does not read it."`

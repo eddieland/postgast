@@ -153,6 +153,24 @@ on the database, for example the old type in ``ALTER COLUMN TYPE``. Then the
 value is ``None``, and ``notes`` tells what the answer depends on. A statement
 without a rule has ``known`` set to ``False``.
 
+Dependencies
+------------
+
+Find the relations, functions, and types that each statement uses:
+
+.. code-block:: python
+
+   tree = postgast.parse("CREATE VIEW s.v2 AS SELECT s.f(id)::s.money_t FROM s.v1")
+   (result,) = postgast.statement_dependencies(tree)
+   result.relations  # (ObjectRef(schema='s', name='v1'),)
+   result.functions  # (ObjectRef(schema='s', name='f'),)
+   result.types  # (ObjectRef(schema='s', name='money_t'),)
+
+A migration tool can use the result to run each statement after the objects
+that it uses. The result leaves out CTE names, built-in types, and the object
+that the statement creates. The helper reads ``LANGUAGE sql`` function bodies.
+It does not read PL/pgSQL bodies, and ``notes`` then says so.
+
 Tree Walking
 ------------
 

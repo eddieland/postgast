@@ -63,6 +63,12 @@ DDL Analysis
 
 .. autoclass:: postgast.RelationLock
 
+.. autofunction:: postgast.statement_dependencies
+
+.. autoclass:: postgast.StatementDependencies
+
+.. autoclass:: postgast.ObjectRef
+
 Types
 -----
 

@@ -28,10 +28,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout (with submodule metadata)
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Detect current and latest versions
         id: versions
@@ -138,6 +139,12 @@ jobs:
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "| Key | Value |" >> "$GITHUB_STEP_SUMMARY"
           echo "|-----|-------|" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Current submodule | \`${{ steps.versions.outputs.current_tag }}\` (\`${{ steps.versions.outputs.submodule_sha }}\`) |" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Latest upstream | \`${{ steps.versions.outputs.latest_tag }}\` (\`${{ steps.versions.outputs.latest_tag_sha }}\`) |" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Up to date? | \`${{ steps.versions.outputs.up_to_date }}\` |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Current submodule | \`${STEPS_VERSIONS_OUTPUTS_CURRENT_TAG}\` (\`${STEPS_VERSIONS_OUTPUTS_SUBMODULE_SHA}\`) |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Latest upstream | \`${STEPS_VERSIONS_OUTPUTS_LATEST_TAG}\` (\`${STEPS_VERSIONS_OUTPUTS_LATEST_TAG_SHA}\`) |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Up to date? | \`${STEPS_VERSIONS_OUTPUTS_UP_TO_DATE}\` |" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          STEPS_VERSIONS_OUTPUTS_CURRENT_TAG: ${{ steps.versions.outputs.current_tag }}
+          STEPS_VERSIONS_OUTPUTS_SUBMODULE_SHA: ${{ steps.versions.outputs.submodule_sha }}
+          STEPS_VERSIONS_OUTPUTS_LATEST_TAG: ${{ steps.versions.outputs.latest_tag }}
+          STEPS_VERSIONS_OUTPUTS_LATEST_TAG_SHA: ${{ steps.versions.outputs.latest_tag_sha }}
+          STEPS_VERSIONS_OUTPUTS_UP_TO_DATE: ${{ steps.versions.outputs.up_to_date }}

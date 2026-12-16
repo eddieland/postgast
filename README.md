@@ -5,7 +5,7 @@
 [![Docs](https://readthedocs.org/projects/postgast/badge/?version=latest)](https://postgast.readthedocs.io)
 [![PyPI](https://img.shields.io/pypi/v/postgast)](https://pypi.org/project/postgast/)
 [![Python versions](https://img.shields.io/pypi/pyversions/postgast)](https://pypi.org/project/postgast/)
-[![License](https://img.shields.io/github/license/eddieland/postgast)](LICENSE)
+[![License](https://img.shields.io/github/license/eddieland/postgast)](https://github.com/eddieland/postgast/blob/main/LICENSE)
 [![Downloads](https://img.shields.io/pypi/dm/postgast)](https://pypi.org/project/postgast/)
 
 BSD-licensed Python bindings to [libpg_query](https://github.com/pganalyze/libpg_query). `libpg_query` is the PostgreSQL

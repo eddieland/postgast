@@ -4,7 +4,7 @@ import os
 import pathlib
 import subprocess
 import sys
-from typing import cast
+from typing import Final, cast
 
 from google.protobuf import descriptor_pb2, descriptor_pool, message_factory
 from google.protobuf.internal import enum_type_wrapper
@@ -14,10 +14,11 @@ from postgast import parse, pg_query_pb2
 # The loader publishes DESCRIPTOR_POOL beyond what protoc --python_out emits, so the generated .pyi — the stub type
 # checkers see for this module — does not declare it. Reach it through the module namespace rather than hand-editing
 # generated output that `make proto` would overwrite.
-DESCRIPTOR_POOL: descriptor_pool.DescriptorPool = vars(pg_query_pb2)["DESCRIPTOR_POOL"]
 
-_LOADER_PATH = pathlib.Path(pg_query_pb2.__file__ or "")
-_DESCRIPTOR_PATH = _LOADER_PATH.parent / "pg_query.desc"
+DESCRIPTOR_POOL: Final[descriptor_pool.DescriptorPool] = vars(pg_query_pb2)["DESCRIPTOR_POOL"]
+
+_LOADER_PATH: Final = pathlib.Path(pg_query_pb2.__file__ or "")
+_DESCRIPTOR_PATH: Final = _LOADER_PATH.parent / "pg_query.desc"
 
 
 def _called_names(source: str) -> set[str]:

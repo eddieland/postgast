@@ -42,7 +42,7 @@ git checkout -b my-feature upstream/main
 ### Running Checks
 
 ```bash
-make fmt          # Autoformat (mdformat, codespell, ruff)
+make fmt          # Autoformat (mdformat, codespell, brash, ruff)
 make lint         # Format + type-check (basedpyright)
 make test-unit    # Unit tests (no Docker)
 make test         # All tests including integration (requires Docker)

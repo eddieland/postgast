@@ -56,6 +56,9 @@ test = [
 dev = [
     { include-group = "test" },
     "basedpyright>=1.38.0",
+    # Codemods that hold the code to its conventions, such as Final on every module constant. `make fmt` applies them
+    # and CI checks them. brash needs Python 3.12 or later. The [tool.brash] table below configures it.
+    "brash>=0.3.0 ; python_full_version >= '3.12'",
     "codespell>=2.4.1",
     "grpcio-tools>=1.70",
     "mdformat-frontmatter>=2.0.0",
@@ -108,6 +111,12 @@ exclude = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/postgast"]
+
+[tool.brash]
+# The oldest Python that postgast supports. Codemods that write newer syntax (`type` statements) do not run.
+target-version = "py310"
+# The schema owns the namespace of pg_query_pb2.py, so its imports keep their underscore aliases.
+exclude = ["src/postgast/pg_query_pb2.py"]
 
 [tool.ruff]
 line-length = 120

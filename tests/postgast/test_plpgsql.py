@@ -1,5 +1,6 @@
 import contextlib
 from pathlib import Path
+from typing import Final
 
 import pytest
 
@@ -7,8 +8,8 @@ from postgast import PgQueryError, parse_plpgsql
 
 from .conftest import assert_pg_query_error, load_yaml_cases
 
-# Simple PL/pgSQL function used across multiple tests.
-SIMPLE_FUNC = """\
+#: Simple PL/pgSQL function used across multiple tests.
+SIMPLE_FUNC: Final = """\
 CREATE FUNCTION add(a int, b int) RETURNS int AS $$
 BEGIN
     RETURN a + b;
@@ -16,7 +17,7 @@ END;
 $$ LANGUAGE plpgsql;
 """
 
-FUNC_WITH_DECLARE = """\
+FUNC_WITH_DECLARE: Final = """\
 CREATE FUNCTION greet(name text) RETURNS text AS $$
 DECLARE
     greeting text;
@@ -27,7 +28,7 @@ END;
 $$ LANGUAGE plpgsql;
 """
 
-FUNC_WITH_IF = """\
+FUNC_WITH_IF: Final = """\
 CREATE FUNCTION abs_val(x int) RETURNS int AS $$
 BEGIN
     IF x < 0 THEN
@@ -39,7 +40,7 @@ END;
 $$ LANGUAGE plpgsql;
 """
 
-FUNC_WITH_SQL = """\
+FUNC_WITH_SQL: Final = """\
 CREATE FUNCTION get_user_name(uid int) RETURNS text AS $$
 DECLARE
     result text;
@@ -50,7 +51,7 @@ END;
 $$ LANGUAGE plpgsql;
 """
 
-FUNC_WITH_LOOP = """\
+FUNC_WITH_LOOP: Final = """\
 CREATE FUNCTION sum_to(n int) RETURNS int AS $$
 DECLARE
     total int := 0;
@@ -126,13 +127,13 @@ class TestParsePlpgsql:
 
 # -- YAML-driven error / edge-case data -------------------------------------
 
-_CASES_DIR = Path(__file__).parent / "plpgsql_error_cases"
-_YAML_CASES = load_yaml_cases(_CASES_DIR)
-_ERROR_CASES = [(c["label"], c["sql"]) for c in _YAML_CASES if c["expect"] == "error"]
-_NO_CRASH_CASES = [(c["label"], c["sql"]) for c in _YAML_CASES if c["expect"] == "no_crash"]
+_CASES_DIR: Final = Path(__file__).parent / "plpgsql_error_cases"
+_YAML_CASES: Final = load_yaml_cases(_CASES_DIR)
+_ERROR_CASES: Final = [(c["label"], c["sql"]) for c in _YAML_CASES if c["expect"] == "error"]
+_NO_CRASH_CASES: Final = [(c["label"], c["sql"]) for c in _YAML_CASES if c["expect"] == "no_crash"]
 
-# Control characters cannot be represented in YAML, so they stay in Python.
-_CONTROL_CHARS: list[tuple[str, str]] = [
+#: Control characters. YAML cannot represent them, so they stay in Python.
+_CONTROL_CHARS: Final[list[tuple[str, str]]] = [
     ("tab", "\t"),
     ("vertical_tab", "\v"),
     ("form_feed", "\f"),

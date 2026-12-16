@@ -111,7 +111,7 @@ DOT: Final = 20  # .
 _Op: TypeAlias = Literal[
     ">", "<", "=", "<=", ">=", "<>", "!=", "+", "-", "*", "/", "%", "^", "||", "&", "|", "#", "~", "<<", ">>"
 ]
-# Maps operator symbol strings to (precedence, associativity).
+#: Maps operator symbol strings to (precedence, associativity).
 _OP_TABLE: Final[Mapping[_Op, tuple[int, Assoc]]] = {
     # Comparison operators  (gram.y: '<' '>' '=' LESS_EQUALS ...)
     "<": (COMPARISON, Assoc.NONE),

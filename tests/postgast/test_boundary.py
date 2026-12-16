@@ -6,7 +6,7 @@ These tests are fast (small inputs) and should always run — no special marker.
 from __future__ import annotations
 
 import contextlib
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Final
 
 import pytest
 
@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 # 3.1  Null-byte tests
 # ---------------------------------------------------------------------------
 
-_OPS: dict[str, Callable[..., Any]] = {
+_OPS: Final[dict[str, Callable[..., Any]]] = {
     "parse": parse,
     "normalize": normalize,
     "fingerprint": fingerprint,
@@ -51,7 +51,7 @@ class TestNullBytes:
 # 3.2  Control-character tests
 # ---------------------------------------------------------------------------
 
-_CONTROL_CHARS: list[tuple[str, str]] = [
+_CONTROL_CHARS: Final[list[tuple[str, str]]] = [
     ("tab", "\t"),
     ("vertical_tab", "\v"),
     ("form_feed", "\f"),
@@ -111,7 +111,7 @@ class TestUnicodeEdgeCases:
 # 3.4  Malformed-SQL tests
 # ---------------------------------------------------------------------------
 
-_MALFORMED_PARSE_INPUTS: list[tuple[str, str]] = [
+_MALFORMED_PARSE_INPUTS: Final[list[tuple[str, str]]] = [
     ("unterminated_string", "SELECT 'unterminated"),
     ("unterminated_block_comment", "SELECT /* never closed"),
     ("mismatched_parens", "SELECT ((1)"),

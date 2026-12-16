@@ -79,6 +79,23 @@ file that holds it.
 - Open with filler such as "This ticket aims to", "In order to", or "As part of our ongoing effort". State the point
   first.
 
+## Changelog
+
+`CHANGELOG.md` lists the changes in each release. alembic-pg-autogen and postgast use the same format.
+
+- Each released version has a section `## X.Y.Z (YYYY-MM-DD)`. The newest release is first.
+- The top section is `## X.Y.Z (unreleased)`. `X.Y.Z` is the version of the next release.
+- Add an entry to the top section for each change that a user of the package can see. Put the entry under `### Added`,
+  `### Changed`, `### Fixed`, or `### Removed`. End the entry with a link to the issue or pull request.
+- Start the entry for a change that can break existing code with `**Breaking:**`.
+- Raise the version in the top heading when a change needs a larger release. Before 1.0, a new feature or a breaking
+  change raises the minor version. A fix raises the patch version.
+- Do not edit the sections of released versions. The exception is a fix to a mistake.
+- The Tag workflow (`.github/workflows/tag.yml`) reads the version in the top heading before it creates the tag. If the
+  tag has another version, the workflow stops and creates no tag. The heading can end in `(unreleased)` or a date.
+- After the release, one pull request writes the release date in place of `unreleased`. The same pull request adds a new
+  empty `## X.Y.Z (unreleased)` section with the next patch version.
+
 ## Scripts
 
 **`scripts/`** holds standalone helper scripts for common DevOps tasks that any developer on the project may need.

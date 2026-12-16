@@ -1,6 +1,15 @@
 # Changelog
 
-This file lists the changes in each postgast release. Breaking changes before 1.0 have a **Breaking** label.
+This file lists the changes in each release of postgast. The top section, marked unreleased, lists the changes since the
+last release. A change that can break existing code has a **Breaking:** label. The
+[GitHub releases](https://github.com/eddieland/postgast/releases) list every pull request.
+
+## 0.3.1 (unreleased)
+
+### Changed
+
+- The `Changelog` link in the package metadata opens `CHANGELOG.md` in place of the GitHub releases page
+  ([#156](https://github.com/eddieland/postgast/pull/156)).
 
 ## 0.3.0 (2026-12-16)
 
@@ -8,31 +17,34 @@ This file lists the changes in each postgast release. Breaking changes before 1.
 
 - Each platform now has one wheel, tagged `py3-none-<platform>`, in place of one wheel per CPython version. The same
   wheel installs on Python 3.10 and later, including Python versions released after this release. The release build
-  tests each wheel on Python 3.10 through 3.15. (#141)
-- New wheels for Linux armv7l, macOS x86_64, and Windows ARM64. (#127)
-- The sdist holds only source files. A source build on another architecture, such as piwheels on armv7l, now works.
-  (#127)
-- The package metadata uses `e@eddie.land` as the author email. (#135)
+  tests each wheel on Python 3.10 through 3.15 ([#141](https://github.com/eddieland/postgast/pull/141)).
+- New wheels for Linux armv7l, macOS x86_64, and Windows ARM64 ([#127](https://github.com/eddieland/postgast/pull/127)).
+- The sdist holds only source files. A source build on another architecture, such as piwheels on armv7l, now works
+  ([#127](https://github.com/eddieland/postgast/pull/127)).
+- The package metadata uses `e@eddie.land` as the author email ([#135](https://github.com/eddieland/postgast/pull/135)).
 
 ### Parser
 
-- Update `libpg_query` to 18.1.0. (#134)
+- Update `libpg_query` to 18.1.0 ([#134](https://github.com/eddieland/postgast/pull/134)).
 
 ### Deparse
 
 - `deparse` takes keyword options for the `libpg_query` deparser: `pretty_print`, `comments_from`, `indent_size`,
   `max_line_length`, `trailing_newline`, and `commas_start_of_line`. With `comments_from`, the comments in the original
-  SQL text appear in the output. Calls without options return the same text as before. (#137)
+  SQL text appear in the output. Calls without options return the same text as before
+  ([#137](https://github.com/eddieland/postgast/issues/137)).
 
 ### Summary
 
 - New function `summary` binds `pg_query_summary`. It returns the tables that a query uses, each with a context
   (`Select`, `DML`, `DDL`, or `Call`). It also returns aliases, CTE names, functions, filter columns, statement types,
-  and an optional truncated query. Unlike `extract_tables`, it does not list CTE references as tables. (#136)
+  and an optional truncated query. Unlike `extract_tables`, it does not list CTE references as tables
+  ([#136](https://github.com/eddieland/postgast/issues/136)).
 
 ### Documentation
 
-- The `split()` docs state that only `method="scanner"` keeps the whitespace and comments before each statement. (#142)
+- The `split()` docs state that only `method="scanner"` keeps the whitespace and comments before each statement
+  ([#142](https://github.com/eddieland/postgast/pull/142)).
 
 ## 0.2.0 (2026-09-23)
 

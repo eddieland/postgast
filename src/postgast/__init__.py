@@ -32,6 +32,7 @@ from postgast.helpers import (
     set_or_replace,
     to_drop,
 )
+from postgast.locks import LockMode, RelationLock, StatementLocks, statement_locks
 from postgast.nodes import AstNode, wrap
 from postgast.normalize import normalize
 from postgast.parse import parse
@@ -66,6 +67,7 @@ __all__ = [
     "format_sql",
     "FunctionIdentity",
     "IndexIdentity",
+    "LockMode",
     "needs_parens",
     "normalize",
     "parse_plpgsql",
@@ -75,6 +77,7 @@ __all__ = [
     "PgQueryError",
     "precedence_of",
     "Precedence",
+    "RelationLock",
     "scan",
     "SchemaIdentity",
     "SequenceIdentity",
@@ -83,8 +86,10 @@ __all__ = [
     "set_or_replace",
     "Side",
     "split",
-    "summary",
     "StatementInfo",
+    "statement_locks",
+    "StatementLocks",
+    "summary",
     "to_drop",
     "TriggerIdentity",
     "TypedVisitor",

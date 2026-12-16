@@ -134,6 +134,25 @@ Set ``truncate_limit`` to get a short form of the query in
    result = postgast.summary("SELECT a, b, c, d, e, f FROM xyz WHERE a = b", truncate_limit=40)
    result.truncated_query  # 'SELECT ... FROM xyz WHERE a = b'
 
+Lock Levels
+-----------
+
+Find the lock that each DDL statement takes, and whether it rewrites the table:
+
+.. code-block:: python
+
+   tree = postgast.parse("ALTER TABLE users ADD COLUMN token uuid DEFAULT gen_random_uuid()")
+   (result,) = postgast.statement_locks(tree)
+   for lock in result.relations:
+       print(lock.name, lock.mode.label, lock.rewrite, lock.scan)  # users ACCESS EXCLUSIVE True True
+
+``statement_locks`` returns one result for each statement. ``rewrite`` is
+``True`` when PostgreSQL writes a new copy of the table. ``scan`` is ``True``
+when PostgreSQL reads every row while it holds the lock. Some answers depend
+on the database, for example the old type in ``ALTER COLUMN TYPE``. Then the
+value is ``None``, and ``notes`` tells what the answer depends on. A statement
+without a rule has ``known`` set to ``False``.
+
 Tree Walking
 ------------
 

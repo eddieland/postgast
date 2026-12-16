@@ -72,6 +72,11 @@ The ``method`` parameter selects one of two methods:
 .. code-block:: python
 
    postgast.split("SELECT 1; SELECT 2;", method="scanner")
+   # => ["SELECT 1", " SELECT 2"]
+
+The ``"parser"`` method returns each statement without the whitespace and
+comments before it. The ``"scanner"`` method keeps them. Call ``str.strip`` on
+each statement to remove the whitespace.
 
 Scanning
 --------

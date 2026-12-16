@@ -4,7 +4,19 @@ This file lists the changes in each release of postgast. The top section, marked
 last release. A change that can break existing code has a **Breaking:** label. The
 [GitHub releases](https://github.com/eddieland/postgast/releases) list every pull request.
 
-## 0.3.1 (unreleased)
+## 0.4.0 (unreleased)
+
+### Added
+
+- New function `statement_locks` returns the lock that each DDL statement takes on each relation. It also tells whether
+  the statement rewrites or scans the table. When the answer depends on the database, the value is `None` and a note
+  tells why ([#157](https://github.com/eddieland/postgast/issues/157)).
+- New function `statement_dependencies` returns the relations, functions, and types that each statement uses. It leaves
+  out CTE names, built-in types, and the object that the statement creates. It reads `LANGUAGE sql` function bodies
+  ([#158](https://github.com/eddieland/postgast/issues/158)).
+- New functions `extract_matview_identity` and `extract_policy_identity` return the identity of a
+  `CREATE MATERIALIZED VIEW` and a `CREATE POLICY` statement. `to_drop` accepts `CREATE POLICY` and returns
+  `DROP POLICY name ON table` ([#159](https://github.com/eddieland/postgast/issues/159)).
 
 ### Changed
 

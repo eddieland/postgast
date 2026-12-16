@@ -2,12 +2,15 @@
 
 from postgast import pg_query_pb2
 from postgast.deparse import deparse
+from postgast.dependencies import ObjectRef, StatementDependencies, statement_dependencies
 from postgast.errors import PgQueryError
 from postgast.fingerprint import FingerprintResult, fingerprint
 from postgast.format import format_sql
 from postgast.helpers import (
     FunctionIdentity,
     IndexIdentity,
+    MatviewIdentity,
+    PolicyIdentity,
     SchemaIdentity,
     SequenceIdentity,
     StatementInfo,
@@ -21,6 +24,8 @@ from postgast.helpers import (
     extract_function_identity,
     extract_functions,
     extract_index_identity,
+    extract_matview_identity,
+    extract_policy_identity,
     extract_schema_identity,
     extract_sequence_identity,
     extract_tables,
@@ -32,6 +37,7 @@ from postgast.helpers import (
     set_or_replace,
     to_drop,
 )
+from postgast.locks import LockMode, RelationLock, StatementLocks, statement_locks
 from postgast.nodes import AstNode, wrap
 from postgast.normalize import normalize
 from postgast.parse import parse
@@ -55,6 +61,8 @@ __all__ = [
     "extract_function_identity",
     "extract_functions",
     "extract_index_identity",
+    "extract_matview_identity",
+    "extract_policy_identity",
     "extract_schema_identity",
     "extract_sequence_identity",
     "extract_tables",
@@ -66,15 +74,20 @@ __all__ = [
     "format_sql",
     "FunctionIdentity",
     "IndexIdentity",
+    "LockMode",
+    "MatviewIdentity",
     "needs_parens",
     "normalize",
+    "ObjectRef",
     "parse_plpgsql",
     "parse",
     "ParseResult",
     "pg_query_pb2",
     "PgQueryError",
+    "PolicyIdentity",
     "precedence_of",
     "Precedence",
+    "RelationLock",
     "scan",
     "SchemaIdentity",
     "SequenceIdentity",
@@ -83,8 +96,12 @@ __all__ = [
     "set_or_replace",
     "Side",
     "split",
-    "summary",
+    "StatementDependencies",
+    "statement_dependencies",
     "StatementInfo",
+    "statement_locks",
+    "StatementLocks",
+    "summary",
     "to_drop",
     "TriggerIdentity",
     "TypedVisitor",

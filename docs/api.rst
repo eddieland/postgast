@@ -41,6 +41,10 @@ AST Helpers
 
 .. autofunction:: postgast.extract_trigger_identity
 
+.. autofunction:: postgast.extract_matview_identity
+
+.. autofunction:: postgast.extract_policy_identity
+
 DDL Helpers
 -----------
 
@@ -50,6 +54,25 @@ DDL Helpers
 
 .. autofunction:: postgast.to_drop
 
+DDL Analysis
+------------
+
+.. autofunction:: postgast.statement_locks
+
+.. autoclass:: postgast.LockMode
+   :members: label, blocks_reads, blocks_writes
+
+.. autoclass:: postgast.StatementLocks
+   :members: strongest
+
+.. autoclass:: postgast.RelationLock
+
+.. autofunction:: postgast.statement_dependencies
+
+.. autoclass:: postgast.StatementDependencies
+
+.. autoclass:: postgast.ObjectRef
+
 Types
 -----
 
@@ -58,6 +81,10 @@ Types
 .. autoclass:: postgast.FunctionIdentity
 
 .. autoclass:: postgast.TriggerIdentity
+
+.. autoclass:: postgast.MatviewIdentity
+
+.. autoclass:: postgast.PolicyIdentity
 
 Exceptions
 ----------

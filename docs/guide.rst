@@ -134,6 +134,43 @@ Set ``truncate_limit`` to get a short form of the query in
    result = postgast.summary("SELECT a, b, c, d, e, f FROM xyz WHERE a = b", truncate_limit=40)
    result.truncated_query  # 'SELECT ... FROM xyz WHERE a = b'
 
+Lock Levels
+-----------
+
+Find the lock that each DDL statement takes, and whether it rewrites the table:
+
+.. code-block:: python
+
+   tree = postgast.parse("ALTER TABLE users ADD COLUMN token uuid DEFAULT gen_random_uuid()")
+   (result,) = postgast.statement_locks(tree)
+   for lock in result.relations:
+       print(lock.name, lock.mode.label, lock.rewrite, lock.scan)  # users ACCESS EXCLUSIVE True True
+
+``statement_locks`` returns one result for each statement. ``rewrite`` is
+``True`` when PostgreSQL writes a new copy of the table. ``scan`` is ``True``
+when PostgreSQL reads every row while it holds the lock. Some answers depend
+on the database, for example the old type in ``ALTER COLUMN TYPE``. Then the
+value is ``None``, and ``notes`` tells what the answer depends on. A statement
+without a rule has ``known`` set to ``False``.
+
+Dependencies
+------------
+
+Find the relations, functions, and types that each statement uses:
+
+.. code-block:: python
+
+   tree = postgast.parse("CREATE VIEW s.v2 AS SELECT s.f(id)::s.money_t FROM s.v1")
+   (result,) = postgast.statement_dependencies(tree)
+   result.relations  # (ObjectRef(schema='s', name='v1'),)
+   result.functions  # (ObjectRef(schema='s', name='f'),)
+   result.types  # (ObjectRef(schema='s', name='money_t'),)
+
+A migration tool can use the result to run each statement after the objects
+that it uses. The result leaves out CTE names, built-in types, and the object
+that the statement creates. The helper reads ``LANGUAGE sql`` function bodies.
+It does not read PL/pgSQL bodies, and ``notes`` then says so.
+
 Tree Walking
 ------------
 

@@ -65,6 +65,15 @@ class TestDropView:
         assert to_drop("CREATE OR REPLACE VIEW public.v AS SELECT 1") == "DROP VIEW public.v"
 
 
+class TestDropPolicy:
+    def test_schema_qualified(self):
+        assert to_drop("CREATE POLICY p ON s.t USING (true)") == "DROP POLICY p ON s.t"
+
+    def test_unqualified_with_options(self):
+        sql = 'CREATE POLICY "Own Rows" ON t AS RESTRICTIVE FOR UPDATE TO bob USING (true) WITH CHECK (true)'
+        assert to_drop(sql) == 'DROP POLICY "Own Rows" ON t'
+
+
 class TestDropTable:
     def test_schema_qualified(self):
         assert to_drop("CREATE TABLE public.users (id int)") == "DROP TABLE public.users"

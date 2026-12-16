@@ -8,7 +8,8 @@ last release. A change that can break existing code has a **Breaking:** label. T
 
 ### Changed
 
-- The `Changelog` link in the package metadata opens `CHANGELOG.md` in place of the GitHub releases page.
+- The `Changelog` link in the package metadata opens `CHANGELOG.md` in place of the GitHub releases page
+  ([#156](https://github.com/eddieland/postgast/pull/156)).
 
 ## 0.3.0 (2026-12-16)
 

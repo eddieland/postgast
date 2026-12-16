@@ -50,10 +50,10 @@ jobs:
         run: make build-native
 
       - name: Check formatting (mdformat)
-        run: uv run mdformat --check README.md CLAUDE.md AGENTS.md openspec/
+        run: uv run mdformat --check README.md CLAUDE.md AGENTS.md
 
       - name: Check spelling (codespell)
-        run: uv run codespell src tests recipes README.md CLAUDE.md AGENTS.md openspec/
+        run: uv run codespell src tests recipes README.md CLAUDE.md AGENTS.md
 
       - name: Lint (ruff)
         run: |

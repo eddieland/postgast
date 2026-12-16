@@ -51,9 +51,8 @@ uv run pytest tests/test_foo.py::test_bar -v  # single test
 
 ## Documentation Style
 
-This style applies to every piece of prose the project produces. That includes documentation, docstrings, OpenSpec
-artifacts, commit messages, PR titles and bodies, and review comments. It does not apply to code, identifiers, or quoted
-tool output.
+This style applies to every piece of prose the project produces. That includes documentation, docstrings, issues, commit
+messages, PR titles and bodies, and review comments. It does not apply to code, identifiers, or quoted tool output.
 
 The rules below follow the principles of ASD-STE100 (Simplified Technical English), applied informally. The rules are
 authoritative. Write for readers whose first language is not English. Fix prose that breaks a rule when you edit the
@@ -119,7 +118,15 @@ Add every new test dependency to **both** lists: `[dependency-groups] test` and 
 
 ## README Feature Matrix
 
-Keep the feature matrix in `README.md` current. Update the matrix after you finish apply or archive a change. Set the
-status to `Available` and add a spec link (e.g., `[Available](openspec/specs/feature/)`). Add rows only for the main
-library features (parse, deparse, normalize, split). Do not add rows for small helpers. Do not update the matrix during
-intermediate steps.
+Keep the feature matrix in `README.md` current. Add a row with the status `Available` when a main library feature ships.
+Main library features include parse, deparse, normalize, and split. Do not add rows for small helpers.
+
+## Design Before Code
+
+This project keeps no specification files. The tests and the docstrings describe the behavior.
+
+Write the design for a larger change in the GitHub issue before you write the code. A larger change adds a feature or
+changes public behavior. State the problem, the approach, and the decisions that a reviewer can question. Put prototype
+results in the same issue. A small fix needs no design text.
+
+Link the issue from the pull request. Describe the behavior change in the pull request body and in `CHANGELOG.md`.

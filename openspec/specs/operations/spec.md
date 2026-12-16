@@ -2,9 +2,9 @@
 
 ## Purpose
 
-Public functions that call libpg_query's C API to parse, deparse, normalize, fingerprint, split, and scan PostgreSQL
-SQL. Each function follows a common pattern: encode input, call the C function, extract the result, free the C memory,
-and raise `PgQueryError` on failure.
+Public functions that call libpg_query's C API to parse, deparse, normalize, fingerprint, split, scan, and summarize
+PostgreSQL SQL. Each function follows a common pattern: encode input, call the C function, extract the result, free the
+C memory, and raise `PgQueryError` on failure.
 
 ## Common Requirements
 
@@ -26,7 +26,7 @@ Every operation SHALL free the C result struct returned by its corresponding lib
 ### Requirement: Public API export
 
 All operation functions SHALL be importable directly from the `postgast` package (e.g.,
-`from postgast import parse, deparse, normalize, fingerprint, split, scan`).
+`from postgast import parse, deparse, normalize, fingerprint, split, scan, summary`).
 
 ______________________________________________________________________
 
@@ -400,3 +400,49 @@ data containing null bytes, rather than relying on `c_char_p` auto-conversion.
 
 - **WHEN** a SQL query produces a protobuf encoding that contains `\x00` bytes
 - **THEN** the full binary payload is extracted without truncation and deserialized correctly
+
+______________________________________________________________________
+
+## summary
+
+### Requirement: Summary function
+
+The module SHALL provide a `summary(query: str, *, truncate_limit: int = -1) -> SummaryResult` function. The function
+calls libpg_query's `pg_query_summary` C function with `parser_options` set to `0`. It deserializes the binary output
+into a protobuf `SummaryResult` message.
+
+The C result is freed via `pg_query_free_summary_parse_result`. `pg_query_exports.def` exports `pg_query_summary` and
+`pg_query_free_summary_parse_result`.
+
+#### Scenario: CTE references are not tables
+
+- **WHEN** `summary` is called with `"WITH c AS (SELECT 1) SELECT * FROM c JOIN public.users u ON true"`
+- **THEN** `tables` holds only `public.users`, with `schema_name` set to `"public"` and `table_name` set to `"users"`
+- **AND** `cte_names` equals `["c"]`
+
+#### Scenario: Table context
+
+- **WHEN** `summary` is called with `"INSERT INTO a SELECT * FROM b"`
+- **THEN** `tables` holds `a` with context `DML` and `b` with context `Select`
+
+#### Scenario: DDL context
+
+- **WHEN** `summary` is called with `"ALTER TABLE t ADD COLUMN x int"`
+- **THEN** `tables` holds `t` with context `DDL`
+
+#### Scenario: Filter columns
+
+- **WHEN** `summary` is called with `"SELECT * FROM x WHERE x.y = 1 AND z = 2"`
+- **THEN** `filter_columns` holds one entry with `table_name` `"x"` and `column` `"y"`
+- **AND** one entry with an empty `table_name` and `column` `"z"`
+
+#### Scenario: Truncated query
+
+- **WHEN** `summary` is called with `"SELECT a, b, c, d, e, f FROM xyz WHERE a = b"` and `truncate_limit=40`
+- **THEN** `truncated_query` equals `"SELECT ... FROM xyz WHERE a = b"`
+- **AND** with the default `truncate_limit`, `truncated_query` is empty
+
+#### Scenario: Syntax error
+
+- **WHEN** `summary` is called with `"SELECT FROM WHERE"`
+- **THEN** it raises `PgQueryError`

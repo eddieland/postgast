@@ -16,6 +16,8 @@ Core Functions
 
 .. autofunction:: postgast.scan
 
+.. autofunction:: postgast.summary
+
 Tree Walking
 ------------
 

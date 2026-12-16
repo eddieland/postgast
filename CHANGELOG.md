@@ -24,6 +24,12 @@ This file lists the changes in each postgast release. Breaking changes before 1.
   `max_line_length`, `trailing_newline`, and `commas_start_of_line`. With `comments_from`, the comments in the original
   SQL text appear in the output. Calls without options return the same text as before. (#137)
 
+### Summary
+
+- New function `summary` binds `pg_query_summary`. It returns the tables that a query uses, each with a context
+  (`Select`, `DML`, `DDL`, or `Call`). It also returns aliases, CTE names, functions, filter columns, statement types,
+  and an optional truncated query. Unlike `extract_tables`, it does not list CTE references as tables. (#136)
+
 ### Documentation
 
 - The `split()` docs state that only `method="scanner"` keeps the whitespace and comments before each statement. (#142)

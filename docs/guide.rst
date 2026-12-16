@@ -109,6 +109,31 @@ Tokenize a SQL string:
    for token in result.tokens:
        print(token.token, token.keyword_kind, token.start, token.end)
 
+Summarizing
+-----------
+
+Summarize the tables, functions, and filter columns that a query uses:
+
+.. code-block:: python
+
+   result = postgast.summary("WITH c AS (SELECT 1) SELECT * FROM c JOIN public.users u ON true")
+   for table in result.tables:
+       print(table.schema_name, table.table_name, table.context)  # public users Select
+   print(list(result.cte_names))  # ['c']
+
+Unlike ``extract_tables``, ``summary`` does not list CTE references as tables.
+Each table has a context: ``Select``, ``DML``, ``DDL``, or ``Call``. The result
+also holds ``aliases``, ``functions``, ``filter_columns``, and
+``statement_types``.
+
+Set ``truncate_limit`` to get a short form of the query in
+``truncated_query``:
+
+.. code-block:: python
+
+   result = postgast.summary("SELECT a, b, c, d, e, f FROM xyz WHERE a = b", truncate_limit=40)
+   result.truncated_query  # 'SELECT ... FROM xyz WHERE a = b'
+
 Tree Walking
 ------------
 

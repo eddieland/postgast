@@ -40,6 +40,9 @@ last release. A change that can break existing code has a **Breaking:** label. T
 - New argument `format_sql(sql, check=True)` parses the output and compares its tree with the input tree. If the trees
   differ, `format_sql` raises the new `FormatCheckError`, which holds both texts
   ([#171](https://github.com/eddieland/postgast/issues/171)).
+- New `postgast` command, also available as `python -m postgast`. Its commands are `format`, `normalize`, `fingerprint`,
+  `parse`, and `split`. A syntax error gives exit status 1 and the line and column of the error
+  ([#170](https://github.com/eddieland/postgast/issues/170)).
 
 ### Changed
 

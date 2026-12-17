@@ -42,7 +42,7 @@ git checkout -b my-feature upstream/main
 ### Running Checks
 
 ```bash
-make fmt          # Autoformat (mdformat, codespell, brash, ruff)
+make fmt          # Autoformat (rumdl, codespell, brash, ruff)
 make lint         # Format + type-check (basedpyright)
 make test-unit    # Unit tests (no Docker)
 make test         # All tests including integration (requires Docker)
@@ -60,7 +60,7 @@ uv run pytest tests/test_foo.py::test_bar -v
 - **Formatter/Linter**: [Ruff](https://docs.astral.sh/ruff/) (line-length 120, Google-style docstrings)
 - **Type checker**: [BasedPyright](https://docs.basedpyright.com/)
 - **Spell checker**: [codespell](https://github.com/codespell-project/codespell)
-- **Markdown formatter**: [mdformat](https://github.com/executablebooks/mdformat)
+- **Markdown formatter and linter**: [rumdl](https://github.com/rvben/rumdl)
 - Minimum Python version: 3.10
 
 `make fmt` fixes most formatting problems. CI runs the same checks. Run `make lint` on your machine before you push to

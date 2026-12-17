@@ -49,8 +49,8 @@ jobs:
       - name: Build native library
         run: make build-native
 
-      - name: Check formatting (mdformat)
-        run: uv run mdformat --check README.md CLAUDE.md AGENTS.md
+      - name: Check Markdown (rumdl)
+        run: uv run rumdl check .
 
       - name: Check spelling (codespell)
         run: uv run codespell src tests recipes README.md CLAUDE.md AGENTS.md

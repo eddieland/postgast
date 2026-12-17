@@ -43,8 +43,8 @@ jobs:
         env:
           POSTGAST_SKIP_NATIVE_BUILD: "1"
 
-      - name: Check formatting (mdformat)
-        run: uv run mdformat --check README.md CHANGELOG.md CLAUDE.md AGENTS.md
+      - name: Check Markdown (rumdl)
+        run: uv run rumdl check .
 
       - name: Check spelling (codespell)
         run: uv run codespell src tests recipes README.md CHANGELOG.md CLAUDE.md AGENTS.md

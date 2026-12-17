@@ -12,7 +12,7 @@ All `make` targets use `uv run` to execute within the project virtualenv.
 
 ```bash
 make install       # uv sync --all-groups
-make fmt           # mdformat, codespell, brash, ruff check --fix, ruff format
+make fmt           # rumdl, codespell, brash, ruff check --fix, ruff format
 make lint          # fmt + basedpyright
 make test          # pytest
 make coverage      # pytest-cov + HTML report (htmlcov/)

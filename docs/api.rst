@@ -6,6 +6,10 @@ Core Functions
 
 .. autofunction:: postgast.parse
 
+.. autoclass:: postgast.ParseMode
+   :members:
+   :undoc-members:
+
 .. autofunction:: postgast.deparse
 
 .. autofunction:: postgast.normalize
@@ -13,6 +17,8 @@ Core Functions
 .. autofunction:: postgast.fingerprint
 
 .. autofunction:: postgast.split
+
+.. autofunction:: postgast.split_slices
 
 .. autofunction:: postgast.scan
 
@@ -73,6 +79,14 @@ DDL Analysis
 
 .. autoclass:: postgast.ObjectRef
 
+Positions
+---------
+
+.. autoclass:: postgast.OffsetMap
+   :members:
+
+.. autofunction:: postgast.char_index
+
 Version
 -------
 
@@ -126,4 +140,7 @@ Exceptions
 ----------
 
 .. autoclass:: postgast.PgQueryError
+   :members:
+
+.. autoclass:: postgast.FormatCheckError
    :members:

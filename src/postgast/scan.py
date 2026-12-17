@@ -15,6 +15,9 @@ def scan(sql: str) -> ScanResult:
     Calls libpg_query's ``pg_query_scan`` to tokenize the input and returns the deserialized ``ScanResult`` protobuf
     message containing a list of ``ScanToken`` objects with token type, keyword kind, and byte positions.
 
+    ``start`` and ``end`` of each token are 0-based byte offsets into the UTF-8 encoding of *sql*. They equal string
+    indexes only for ASCII text. Use :class:`~postgast.OffsetMap` to convert them.
+
     Args:
         sql: A SQL string to tokenize.
 

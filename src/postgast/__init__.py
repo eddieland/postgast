@@ -3,7 +3,7 @@
 from postgast import pg_query_pb2
 from postgast.deparse import deparse
 from postgast.dependencies import ObjectRef, StatementDependencies, statement_dependencies
-from postgast.errors import PgQueryError
+from postgast.errors import FormatCheckError, PgQueryError
 from postgast.fingerprint import FingerprintResult, fingerprint
 from postgast.format import format_sql
 from postgast.helpers import (
@@ -40,12 +40,14 @@ from postgast.helpers import (
 from postgast.locks import LockMode, RelationLock, StatementLocks, statement_locks
 from postgast.nodes import AstNode, wrap
 from postgast.normalize import normalize
+from postgast.offsets import OffsetMap, char_index
+from postgast.options import ParseMode
 from postgast.parse import parse
 from postgast.pg_query_pb2 import ParseResult
 from postgast.plpgsql import parse_plpgsql
 from postgast.precedence import Assoc, Precedence, Side, needs_parens, precedence_of
 from postgast.scan import scan
-from postgast.split import split
+from postgast.split import split, split_slices
 from postgast.summary import summary
 from postgast.version import (
     LIBPG_QUERY_PATH,
@@ -62,6 +64,7 @@ __all__ = [
     "__version__",
     "Assoc",
     "AstNode",
+    "char_index",
     "classify_statement",
     "deparse",
     "ensure_if_exists",
@@ -81,6 +84,7 @@ __all__ = [
     "find_nodes",
     "fingerprint",
     "FingerprintResult",
+    "FormatCheckError",
     "format_sql",
     "FunctionIdentity",
     "IndexIdentity",
@@ -91,8 +95,10 @@ __all__ = [
     "needs_parens",
     "normalize",
     "ObjectRef",
+    "OffsetMap",
     "parse_plpgsql",
     "parse",
+    "ParseMode",
     "ParseResult",
     "pg_query_pb2",
     "PG_VERSION",
@@ -110,6 +116,7 @@ __all__ = [
     "set_or_replace",
     "Side",
     "split",
+    "split_slices",
     "StatementDependencies",
     "statement_dependencies",
     "StatementInfo",

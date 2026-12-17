@@ -228,11 +228,20 @@ lib.pg_query_parse.restype = PgQueryParseResult
 lib.pg_query_parse_protobuf.argtypes = [c_char_p]
 lib.pg_query_parse_protobuf.restype = PgQueryProtobufParseResult
 
+lib.pg_query_parse_protobuf_opts.argtypes = [c_char_p, c_int]
+lib.pg_query_parse_protobuf_opts.restype = PgQueryProtobufParseResult
+
 lib.pg_query_normalize.argtypes = [c_char_p]
 lib.pg_query_normalize.restype = PgQueryNormalizeResult
 
+lib.pg_query_normalize_utility.argtypes = [c_char_p]
+lib.pg_query_normalize_utility.restype = PgQueryNormalizeResult
+
 lib.pg_query_fingerprint.argtypes = [c_char_p]
 lib.pg_query_fingerprint.restype = PgQueryFingerprintResult
+
+lib.pg_query_fingerprint_opts.argtypes = [c_char_p, c_int, c_int]
+lib.pg_query_fingerprint_opts.restype = PgQueryFingerprintResult
 
 lib.pg_query_scan.argtypes = [c_char_p]
 lib.pg_query_scan.restype = PgQueryScanResult

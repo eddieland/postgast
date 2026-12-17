@@ -69,6 +69,7 @@ stmts = postgast.split("SELECT 1; SELECT 2;")
 | **DDL Locks**    | Lock mode, table rewrite, and full scan for each DDL statement             |
 | **Dependencies** | Relations, functions, and types that each statement uses                   |
 | **Pretty Print** | Rudimentary SQL formatting via AST round-trip (strips comments)            |
+| **Command Line** | `postgast` command: format, normalize, fingerprint, parse, split           |
 
 `postgast` uses `libpg_query` from the `18-latest` branch, the PostgreSQL 18 parser.
 
@@ -108,6 +109,33 @@ print(postgast.deparse(postgast.parse(sql), pretty_print=True, comments_from=sql
 The formatter changes more often than the rest of the library. It handles the common cases today. Treat the formatting
 rules, the output style, and the supported syntax as unstable. Pin your `postgast` version if you depend on the exact
 output.
+
+Pass `check=True` when you write the output to a file. `format_sql` then parses its output and compares the tree with
+the input tree. If the trees differ, it raises `FormatCheckError`, and you can keep the input text:
+
+```python
+try:
+    formatted = postgast.format_sql(sql, check=True)
+except postgast.FormatCheckError:
+    formatted = sql
+```
+
+## Command Line
+
+The `postgast` command reads SQL from a file, or from standard input when you give no file or `-`. `python -m postgast`
+runs the same command.
+
+```bash
+postgast format query.sql         # pretty-print with the libpg_query printer (keeps comments)
+postgast format < query.sql       # read standard input
+postgast normalize query.sql      # replace constants with $1, $2, ...
+postgast fingerprint query.sql    # print the fingerprint as hexadecimal
+postgast parse query.sql          # print the parse tree as JSON
+postgast split -0 schema.sql      # end each statement with NUL, for xargs -0
+```
+
+`postgast COMMAND --help` lists the options of each command. A syntax error gives exit status 1 and a message in the
+form `file:line:column: error: message`. A file that cannot be read gives exit status 2.
 
 ## Motivation
 

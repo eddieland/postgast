@@ -23,9 +23,35 @@ last release. A change that can break existing code has a **Breaking:** label. T
 - New function `version_info` returns the versions of postgast, PostgreSQL, libpg_query, `protobuf`, and Python, with
   the platform. New constant `LIBPG_QUERY_PATH` holds the path of the loaded libpg_query library
   ([#177](https://github.com/eddieland/postgast/pull/177)).
+- New class `OffsetMap` and function `char_index` convert UTF-8 byte offsets to `str` indexes. Node `location` fields,
+  `RawStmt.stmt_location`, and scan token `start` and `end` are byte offsets
+  ([#166](https://github.com/eddieland/postgast/issues/166)).
+- New argument `normalize(sql, utility_only=True)` calls `pg_query_normalize_utility`. It replaces only the constants
+  that can hold a secret in utility statements, such as role passwords and subscription connection strings. It leaves
+  DML unchanged ([#167](https://github.com/eddieland/postgast/issues/167)).
+- New function `split_slices` returns the position of each statement as a `slice` of the input `str`. The slices use
+  character indexes, so `sql[s]` returns the text that `split` returns
+  ([#168](https://github.com/eddieland/postgast/issues/168)).
+- `parse` and `summary` take new keyword arguments. `mode` takes a `ParseMode` value and parses a PL/pgSQL expression, a
+  PL/pgSQL assignment, or a type name. `standard_conforming_strings`, `backslash_quote`, and `escape_string_warning` set
+  the PostgreSQL settings that change how string literals are read
+  ([#175](https://github.com/eddieland/postgast/issues/175)).
+- `fingerprint` takes new keyword arguments `ignore_aliases`, `include_schema`, and `full_relname`. They change how the
+  fingerprint treats table references. `ignore_aliases=True, include_schema=True` gives the fingerprint of libpg_query
+  17 and earlier. `fingerprint` also takes the parser arguments of `parse`
+  ([#176](https://github.com/eddieland/postgast/issues/176)).
+- New argument `format_sql(sql, check=True)` parses the output and compares its tree with the input tree. If the trees
+  differ, `format_sql` raises the new `FormatCheckError`, which holds both texts
+  ([#171](https://github.com/eddieland/postgast/issues/171)).
+- New `postgast` command, also available as `python -m postgast`. Its commands are `format`, `normalize`, `fingerprint`,
+  `parse`, and `split`. A syntax error gives exit status 1 and the line and column of the error
+  ([#170](https://github.com/eddieland/postgast/issues/170)).
 
 ### Changed
 
+- The `PgQueryError` docs now say that `cursorpos` counts characters, not bytes. The old docs showed a byte conversion
+  that gave the wrong position for SQL text with multibyte characters
+  ([#166](https://github.com/eddieland/postgast/issues/166)).
 - The `Changelog` link in the package metadata opens `CHANGELOG.md` in place of the GitHub releases page
   ([#156](https://github.com/eddieland/postgast/pull/156)).
 

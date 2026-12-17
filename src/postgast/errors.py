@@ -21,20 +21,18 @@ class PgQueryError(Exception):
     same structured fields that the C library provides, so callers can build precise diagnostics (e.g., underlining the
     offending token) without parsing the message string.
 
-    ``cursorpos`` is a **1-based byte offset** into the original SQL string pointing to the token where the error was
-    detected. When it is ``0`` the position is unknown. Because it counts *bytes*, ``e.cursorpos - 1`` only equals the
-    corresponding Python string index when the SQL is pure ASCII. For SQL containing multibyte UTF-8 characters
-    (e.g., Unicode identifiers or string literals), index into the UTF-8-encoded ``bytes`` representation instead::
-
-        pos = sql.encode("utf-8")[: e.cursorpos - 1].decode("utf-8")
-        char_offset = len(pos)
+    ``cursorpos`` is a **1-based character offset** into the SQL string. It points to the token where the parser
+    detected the error. When it is ``0``, the position is unknown. PostgreSQL counts characters for this value, so
+    ``sql[e.cursorpos - 1]`` is the first character of the token, also when the SQL text holds multibyte characters.
+    Other positions are byte offsets: the ``location`` field of a parse tree node, ``stmt_location`` of a ``RawStmt``,
+    and ``start`` and ``end`` of a ``ScanToken``. Use :class:`~postgast.OffsetMap` to convert those values.
 
     The ``funcname``, ``filename``, and ``lineno`` fields refer to the *internal C source* of
     libpg_query / PostgreSQL's parser, not to your Python code. They are mainly useful for filing upstream bug reports.
 
     Attributes:
         message: Human-readable error description from the PostgreSQL parser.
-        cursorpos: 1-based byte offset in the SQL string where the error was detected
+        cursorpos: 1-based character offset in the SQL string where the error was detected
             (``0`` when the position is unavailable).
         context: Additional context from the parser (e.g., PL/pgSQL function name), or ``None``.
         funcname: Internal C function name where the error originated, or ``None``.
@@ -51,10 +49,11 @@ class PgQueryError(Exception):
         ...     print(e.cursorpos)
         12
 
-        Use ``cursorpos`` to highlight the error location (ASCII-safe shortcut):
+        Use ``cursorpos`` to highlight the error location. The value counts characters, so it is correct for
+        non-ASCII text too:
 
         >>> from postgast import parse, PgQueryError
-        >>> sql = "SELECT * FORM users"
+        >>> sql = "SELECT 'ü' FROM WHERE"
         >>> try:
         ...     parse(sql)
         ... except PgQueryError as e:
@@ -62,20 +61,9 @@ class PgQueryError(Exception):
         ...     print(sql)
         ...     print(" " * idx + "^")
         ...     print(e.message)
-        SELECT * FORM users
-                 ^
-        syntax error at or near "FORM"
-
-        For SQL that may contain non-ASCII characters, convert via the encoded bytes to get the correct
-        character offset::
-
-            sql = "SELECT '\u00fc' FORM t"
-            try:
-                parse(sql)
-            except PgQueryError as e:
-                idx = len(sql.encode("utf-8")[: e.cursorpos - 1].decode("utf-8"))
-                print(sql)
-                print(" " * idx + "^")
+        SELECT 'ü' FROM WHERE
+                        ^
+        syntax error at or near "WHERE"
     """
 
     def __init__(
@@ -92,7 +80,7 @@ class PgQueryError(Exception):
 
         Args:
             message: Human-readable error description.
-            cursorpos: 1-based position in the SQL string where the error was detected.
+            cursorpos: 1-based character offset in the SQL string where the error was detected.
             context: Additional parser context.
             funcname: Internal C function name where the error originated.
             filename: Internal C source file.
@@ -105,6 +93,29 @@ class PgQueryError(Exception):
         self.funcname = funcname
         self.filename = filename
         self.lineno = lineno
+
+
+class FormatCheckError(Exception):
+    """Error raised when :func:`~postgast.format_sql` output does not parse to the input tree.
+
+    :func:`~postgast.format_sql` raises this error only when you call it with ``check=True``. The error means that the
+    formatter has a defect. Report the input text upstream, and use the input text unchanged.
+
+    Attributes:
+        original: The input SQL text. When the input is a ``ParseResult``, this is the deparsed text of that tree.
+        formatted: The text that the formatter produced.
+    """
+
+    def __init__(self, original: str, formatted: str) -> None:
+        """Create a FormatCheckError.
+
+        Args:
+            original: The input SQL text.
+            formatted: The text that the formatter produced.
+        """
+        super().__init__("format_sql output does not parse to the same tree as the input")
+        self.original = original
+        self.formatted = formatted
 
 
 def check_error(result: Structure) -> None:

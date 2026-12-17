@@ -46,6 +46,16 @@ last release. A change that can break existing code has a **Breaking:** label. T
 - New `postgast` command, also available as `python -m postgast`. Its commands are `format`, `normalize`, `fingerprint`,
   `parse`, and `split`. A syntax error gives exit status 1 and the line and column of the error
   ([#170](https://github.com/eddieland/postgast/issues/170)).
+- New sets `UNRESERVED_KEYWORDS`, `COL_NAME_KEYWORDS`, `TYPE_FUNC_NAME_KEYWORDS`, `RESERVED_KEYWORDS`, and
+  `ALL_KEYWORDS` hold the PostgreSQL keywords by category. `scripts/generate_keywords.py` generates them from the
+  vendored `kwlist.h`. New function `quote_ident` quotes an identifier only when PostgreSQL requires it, with the rules
+  of the PostgreSQL `quote_ident()` function ([#174](https://github.com/eddieland/postgast/issues/174)).
+- New class `Transformer` changes a parse tree in place. A `visit_<TypeName>` method can change the node, replace it,
+  remove it, or skip its children. The `ancestors` property and `find_ancestor` method give the path to the node
+  ([#169](https://github.com/eddieland/postgast/issues/169)).
+- The typed wrappers in `postgast.nodes` take keyword arguments, for example `RangeVar(relname="t", inh=True)`. Each
+  property has a setter that writes to the protobuf message. New method `AstNode.to_dict()` returns the tree as plain
+  `dict` and `list` values ([#173](https://github.com/eddieland/postgast/issues/173)).
 
 ### Changed
 

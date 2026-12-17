@@ -126,6 +126,7 @@ jobs:
           - [ ] Update the submodule: \`git -C vendor/libpg_query fetch && git -C vendor/libpg_query checkout ${LATEST_TAG}\`
           - [ ] Regenerate protobuf bindings: \`make proto\`
           - [ ] Regenerate typed node wrappers: \`uv run scripts/generate_nodes.py\`
+          - [ ] Regenerate keyword sets: \`make generate-keywords\`
           - [ ] Run the full test suite: \`make all\`
           - [ ] Update the README if the PostgreSQL major version changed
 

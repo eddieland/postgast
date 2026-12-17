@@ -196,6 +196,86 @@ Or use the visitor pattern:
    collector.visit(tree)
    print(collector.tables)
 
+Rewriting a Tree
+----------------
+
+Subclass ``Transformer`` to change a tree in place. A ``visit_`` method can
+change the node, return a new node, or return ``self.REMOVE``:
+
+.. code-block:: python
+
+   class AddSchema(postgast.Transformer):
+       def visit_RangeVar(self, node):
+           if not node.schemaname:
+               node.schemaname = "app"
+
+       def visit_ResTarget(self, node):
+           if self.find_ancestor(postgast.pg_query_pb2.SelectStmt) and node.name == "secret":
+               return self.REMOVE
+
+   tree = AddSchema().transform(postgast.parse("SELECT id, 1 AS secret FROM users"))
+   postgast.deparse(tree)  # 'SELECT id FROM app.users'
+
+Return ``self.SKIP`` to keep a node and not visit its children. The
+``ancestors`` property holds the path from the root to the node.
+
+Typed Nodes
+-----------
+
+``postgast.wrap`` puts a typed wrapper from ``postgast.nodes`` around a
+protobuf tree. Each field is a property. A ``Node`` field gives the wrapper of
+the inner node:
+
+.. code-block:: python
+
+   from postgast.nodes import Alias, ColumnRef, ParseResult, RangeVar, RawStmt, ResTarget, SelectStmt, String
+
+   tree = postgast.parse("SELECT * FROM users")
+   stmt = postgast.wrap(tree).stmts[0].stmt
+   stmt.from_clause[0].relname  # 'users'
+
+Set a property to change the tree. The new value goes into the protobuf
+message below the wrapper:
+
+.. code-block:: python
+
+   table = stmt.from_clause[0]
+   table.relname = "accounts"
+   table.alias = Alias(aliasname="a")
+   stmt.target_list = [*stmt.target_list, ResTarget(val=ColumnRef(fields=[String(sval="id")]))]
+   postgast.deparse(tree)  # 'SELECT *, id FROM accounts a'
+
+Build a new tree from keyword arguments:
+
+.. code-block:: python
+
+   tree = ParseResult(stmts=[RawStmt(stmt=SelectStmt(
+       target_list=[ResTarget(val=ColumnRef(fields=[String(sval="id")]))],
+       from_clause=[RangeVar(relname="t", inh=True)],
+   ))])
+   postgast.deparse(tree)  # 'SELECT id FROM t'
+
+Some rules apply to edits:
+
+- A setter copies the value into the tree. Later changes to the wrapper that
+  you assigned do not change the tree. Read the property again to get a
+  wrapper on the copy.
+- A list property returns a new list. ``append`` on that list does not change
+  the tree. Assign a whole list instead.
+- A setter checks the type of a node. A ``Node`` field takes any node. A field
+  of one message type, such as ``RangeVar.alias``, takes only that type.
+  Protobuf checks the type of a scalar value.
+- The parser sets some fields that a new message does not have. For example,
+  ``RangeVar(inh=True)`` is ``t``, but ``RangeVar()`` is ``ONLY t``.
+
+``to_dict()`` returns the tree as plain ``dict`` and ``list`` values, for
+tests and debug output:
+
+.. code-block:: python
+
+   RangeVar(relname="t", inh=True).to_dict()
+   # {'_type': 'RangeVar', 'relname': 't', 'inh': True}
+
 AST Helpers
 -----------
 

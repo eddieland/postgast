@@ -37,6 +37,13 @@ from postgast.helpers import (
     set_or_replace,
     to_drop,
 )
+from postgast.keywords import (
+    ALL_KEYWORDS,
+    COL_NAME_KEYWORDS,
+    RESERVED_KEYWORDS,
+    TYPE_FUNC_NAME_KEYWORDS,
+    UNRESERVED_KEYWORDS,
+)
 from postgast.locks import LockMode, RelationLock, StatementLocks, statement_locks
 from postgast.nodes import AstNode, wrap
 from postgast.normalize import normalize
@@ -46,9 +53,11 @@ from postgast.parse import parse
 from postgast.pg_query_pb2 import ParseResult
 from postgast.plpgsql import parse_plpgsql
 from postgast.precedence import Assoc, Precedence, Side, needs_parens, precedence_of
+from postgast.quote import quote_ident
 from postgast.scan import scan
 from postgast.split import split, split_slices
 from postgast.summary import summary
+from postgast.transform import Ancestor, Transformer
 from postgast.version import (
     LIBPG_QUERY_PATH,
     LIBPG_QUERY_VERSION,
@@ -62,10 +71,13 @@ from postgast.walk import TypedVisitor, Visitor, unwrap_node, walk, walk_typed
 
 __all__ = [
     "__version__",
+    "ALL_KEYWORDS",
+    "Ancestor",
     "Assoc",
     "AstNode",
     "char_index",
     "classify_statement",
+    "COL_NAME_KEYWORDS",
     "deparse",
     "ensure_if_exists",
     "ensure_if_not_exists",
@@ -107,7 +119,9 @@ __all__ = [
     "PolicyIdentity",
     "precedence_of",
     "Precedence",
+    "quote_ident",
     "RelationLock",
+    "RESERVED_KEYWORDS",
     "scan",
     "SchemaIdentity",
     "SequenceIdentity",
@@ -124,8 +138,11 @@ __all__ = [
     "StatementLocks",
     "summary",
     "to_drop",
+    "Transformer",
     "TriggerIdentity",
+    "TYPE_FUNC_NAME_KEYWORDS",
     "TypedVisitor",
+    "UNRESERVED_KEYWORDS",
     "unwrap_node",
     "version_info",
     "VersionInfo",

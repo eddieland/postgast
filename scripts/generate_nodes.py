@@ -434,6 +434,14 @@ def _field_python_type(fd: FieldDescriptor) -> str:
     return scalar
 
 
+def _setter_python_type(fd: FieldDescriptor) -> str:
+    """Return the Python type annotation for the value of a field setter."""
+    getter = _field_python_type(fd)
+    if fd.label == _LABEL_REPEATED:
+        return "Iterable[" + getter.removeprefix("list[")
+    return getter
+
+
 def _pb_attr(name: str) -> str:
     """Return the expression for accessing a protobuf field, using getattr for keywords."""
     if keyword.iskeyword(name):
@@ -475,6 +483,10 @@ def _generate_oneof_property(oneof_name: str, oneof_fields: list[FieldDescriptor
         lines.append("        return _wrap(inner)")
     else:
         lines.append("        return inner")
+    lines.append("")
+    lines.append(f"    @{oneof_name}.setter")
+    lines.append(f"    def {oneof_name}(self, value: AstNode | None) -> None:")
+    lines.append(f"        _set_oneof(self._pb, {oneof_name!r}, value)")
     return "\n".join(lines)
 
 
@@ -530,6 +542,10 @@ def _generate_class(desc: Descriptor) -> str:
         lines.append("    @property")
         lines.append(f"    def {prop_name}(self) -> {ptype}:")
         lines.append(f"        {body}")
+        lines.append("")
+        lines.append(f"    @{prop_name}.setter")
+        lines.append(f"    def {prop_name}(self, value: {_setter_python_type(fd)}) -> None:")
+        lines.append(f"        _set_field(self._pb, {fd.name!r}, value)")
 
     # Oneof properties (like A_Const.val)
     for oneof_name, oneof_fields in non_node_oneofs:
@@ -560,9 +576,19 @@ def _generate_generated(all_descs: list[Descriptor]) -> str:
 
         from typing import TYPE_CHECKING
 
-        from postgast.nodes.base import AstNode, _REGISTRY, _wrap, _wrap_list, _wrap_node_optional
+        from postgast.nodes.base import (
+            _REGISTRY,
+            AstNode,
+            _set_field,
+            _set_oneof,
+            _wrap,
+            _wrap_list,
+            _wrap_node_optional,
+        )
 
         if TYPE_CHECKING:
+            from collections.abc import Iterable
+
             import postgast.pg_query_pb2 as pg_query_pb2
     """)
     )
@@ -680,9 +706,10 @@ def main() -> None:
         path = OUTPUT_DIR / filename
         path.write_text(content)
 
-    # Format with ruff
+    # Sort imports and format with ruff, as `make fmt` does, so `make check-nodes` compares like with like.
     import subprocess
 
+    subprocess.run(["ruff", "check", "--fix", "--quiet", str(OUTPUT_DIR)], check=False)
     subprocess.run(["ruff", "format", str(OUTPUT_DIR)], check=True)
 
     # Count classes

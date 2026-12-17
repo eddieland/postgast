@@ -2,20 +2,27 @@
 
 from __future__ import annotations
 
+import pytest
+
 import postgast
+import postgast.pg_query_pb2 as pb
 from postgast.nodes import (
     A_Const,
     A_Expr,
+    Alias,
     AstNode,
     ColumnRef,
     CreateStmt,
     DeleteStmt,
     FuncCall,
     InsertStmt,
+    Integer,
+    ParseResult,
     RangeVar,
     RawStmt,
     ResTarget,
     SelectStmt,
+    String,
     UpdateStmt,
     wrap,
 )
@@ -240,3 +247,185 @@ class TestRoundtrip:
         wrapped = _parse_wrap("SELECT 1")
         double_wrapped = wrap(wrapped)
         assert double_wrapped is wrapped
+
+
+class TestConstruct:
+    """Wrappers can be built from keyword arguments."""
+
+    def test_build_select(self) -> None:
+        tree = ParseResult(
+            stmts=[
+                RawStmt(
+                    stmt=SelectStmt(
+                        target_list=[ResTarget(val=ColumnRef(fields=[String(sval="id")]))],
+                        from_clause=[RangeVar(relname="t", inh=True)],
+                    )
+                )
+            ]
+        )
+        assert postgast.deparse(tree) == "SELECT id FROM t"
+
+    def test_new_message_has_defaults(self) -> None:
+        node = RangeVar()
+        assert isinstance(node._pb, pb.RangeVar)
+        assert node.relname == ""
+        assert node.alias is None
+
+    def test_wrap_existing_message_shares_it(self) -> None:
+        message = pb.RangeVar(relname="t")
+        node = RangeVar(message)
+        node.relname = "u"
+        assert message.relname == "u"
+
+    def test_message_and_keywords(self) -> None:
+        with pytest.raises(TypeError, match="not both"):
+            RangeVar(pb.RangeVar(), relname="t")
+
+    def test_unknown_keyword(self) -> None:
+        with pytest.raises(TypeError, match="unexpected keyword argument 'nope'"):
+            RangeVar(nope=1)
+
+    def test_keyword_field_name(self) -> None:
+        from postgast.nodes import CreateConversionStmt
+
+        stmt = CreateConversionStmt(def_=True)
+        assert stmt.def_
+        assert stmt._pb.ListFields()[0][0].name == "def"
+        assert stmt.to_dict() == {"_type": "CreateConversionStmt", "def_": True}
+
+    def test_base_class_needs_message(self) -> None:
+        with pytest.raises(TypeError, match="no protobuf message type"):
+            AstNode()
+
+    def test_nested_message_type(self) -> None:
+        from postgast.nodes import SummaryResult_Table
+
+        table = SummaryResult_Table(name="t")
+        assert table.name == "t"
+
+    def test_oneof_value(self) -> None:
+        const = A_Const(val=Integer(ival=2))
+        assert isinstance(const.val, Integer)
+        assert const.val.ival == 2
+        const.val = String(sval="x")
+        assert isinstance(const.val, String)
+        const.val = None
+        assert const.val is None
+
+    def test_oneof_wrong_type(self) -> None:
+        with pytest.raises(TypeError, match="A_Const.val takes one of Integer"):
+            A_Const(val=RangeVar())
+
+
+class TestEdit:
+    """Setters write to the protobuf message below the wrapper."""
+
+    def test_rename_table(self) -> None:
+        tree = postgast.parse("SELECT * FROM users WHERE x = 1")
+        stmt = wrap(tree).stmts[0].stmt
+        stmt.from_clause[0].relname = "accounts"
+        assert postgast.deparse(tree) == "SELECT * FROM accounts WHERE x = 1"
+
+    def test_clear_node_field(self) -> None:
+        tree = postgast.parse("SELECT * FROM t WHERE x = 1")
+        stmt = wrap(tree).stmts[0].stmt
+        stmt.where_clause = None
+        assert stmt.where_clause is None
+        assert postgast.deparse(tree) == "SELECT * FROM t"
+
+    def test_replace_list(self) -> None:
+        tree = postgast.parse("SELECT a FROM t")
+        stmt = wrap(tree).stmts[0].stmt
+        stmt.target_list = [*stmt.target_list, ResTarget(val=A_Const(val=Integer(ival=2)))]
+        assert postgast.deparse(tree) == "SELECT a, 2 FROM t"
+
+    def test_reorder_list(self) -> None:
+        tree = postgast.parse("SELECT a, b FROM t")
+        stmt = wrap(tree).stmts[0].stmt
+        stmt.target_list = list(reversed(stmt.target_list))
+        assert postgast.deparse(tree) == "SELECT b, a FROM t"
+
+    def test_scalar_list(self) -> None:
+        from postgast.nodes import RTEPermissionInfo
+
+        info = RTEPermissionInfo(selected_cols=[1, 2])
+        info.selected_cols = [*info.selected_cols, 3]
+        assert info.selected_cols == [1, 2, 3]
+
+    def test_set_concrete_message_field(self) -> None:
+        tree = postgast.parse("SELECT * FROM t")
+        table = wrap(tree).stmts[0].stmt.from_clause[0]
+        table.alias = Alias(aliasname="z")
+        assert postgast.deparse(tree) == "SELECT * FROM t z"
+
+    def test_assignment_copies(self) -> None:
+        tree = postgast.parse("SELECT * FROM t")
+        table = wrap(tree).stmts[0].stmt.from_clause[0]
+        alias = Alias(aliasname="z")
+        table.alias = alias
+        alias.aliasname = "q"
+        assert table.alias.aliasname == "z"
+
+    def test_assign_own_child(self) -> None:
+        tree = postgast.parse("SELECT * FROM t z")
+        table = wrap(tree).stmts[0].stmt.from_clause[0]
+        table.alias = table.alias
+        assert postgast.deparse(tree) == "SELECT * FROM t z"
+
+    def test_raw_message_accepted(self) -> None:
+        tree = postgast.parse("SELECT * FROM t")
+        stmt = wrap(tree).stmts[0].stmt
+        stmt.where_clause = pb.Node(column_ref=pb.ColumnRef(fields=[pb.Node(string=pb.String(sval="ok"))]))
+        assert postgast.deparse(tree) == "SELECT * FROM t WHERE ok"
+
+    def test_wrong_concrete_type(self) -> None:
+        table = RangeVar()
+        with pytest.raises(TypeError, match="RangeVar.alias takes Alias, not RangeVar"):
+            table.alias = RangeVar()
+
+    def test_not_a_node(self) -> None:
+        stmt = SelectStmt()
+        with pytest.raises(TypeError, match="where_clause takes a node, not str"):
+            stmt.where_clause = "x"
+
+    def test_list_field_rejects_single_node(self) -> None:
+        stmt = SelectStmt()
+        with pytest.raises(TypeError, match="takes a list, not ResTarget"):
+            stmt.target_list = ResTarget()
+
+    def test_failed_list_assignment_keeps_old_list(self) -> None:
+        tree = postgast.parse("SELECT a FROM t")
+        stmt = wrap(tree).stmts[0].stmt
+        with pytest.raises(TypeError):
+            stmt.target_list = [ResTarget(), "x"]
+        assert postgast.deparse(tree) == "SELECT a FROM t"
+
+    def test_scalar_type_checked_by_protobuf(self) -> None:
+        with pytest.raises(TypeError):
+            RangeVar(relname=1)
+
+
+class TestToDict:
+    """to_dict() converts a wrapper tree to plain values."""
+
+    def test_select(self) -> None:
+        stmt = _first_stmt("SELECT id FROM t")
+        assert stmt.to_dict() == {
+            "_type": "SelectStmt",
+            "target_list": [
+                {
+                    "_type": "ResTarget",
+                    "val": {
+                        "_type": "ColumnRef",
+                        "fields": [{"_type": "String", "sval": "id"}],
+                        "location": 7,
+                    },
+                    "location": 7,
+                }
+            ],
+            "from_clause": [
+                {"_type": "RangeVar", "relname": "t", "inh": True, "relpersistence": "p", "location": 15},
+            ],
+            "limit_option": "LIMIT_OPTION_DEFAULT",
+            "op": "SETOP_NONE",
+        }

@@ -240,6 +240,9 @@ lib.pg_query_normalize_utility.restype = PgQueryNormalizeResult
 lib.pg_query_fingerprint.argtypes = [c_char_p]
 lib.pg_query_fingerprint.restype = PgQueryFingerprintResult
 
+lib.pg_query_fingerprint_opts.argtypes = [c_char_p, c_int, c_int]
+lib.pg_query_fingerprint_opts.restype = PgQueryFingerprintResult
+
 lib.pg_query_scan.argtypes = [c_char_p]
 lib.pg_query_scan.restype = PgQueryScanResult
 

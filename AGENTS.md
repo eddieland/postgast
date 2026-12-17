@@ -118,8 +118,8 @@ Add every new test dependency to **both** lists: `[dependency-groups] test` and 
 
 ## README Feature Matrix
 
-Keep the feature matrix in `README.md` current. Add a row with the status `Available` when a main library feature ships.
-Main library features include parse, deparse, normalize, and split. Do not add rows for small helpers.
+Keep the feature matrix in `README.md` current. Add a row when a main library feature ships. Main library features
+include parse, deparse, normalize, and split. Do not add rows for small helpers.
 
 ## Design Before Code
 

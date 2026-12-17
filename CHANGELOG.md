@@ -37,6 +37,9 @@ last release. A change that can break existing code has a **Breaking:** label. T
   fingerprint treats table references. `ignore_aliases=True, include_schema=True` gives the fingerprint of libpg_query
   17 and earlier. `fingerprint` also takes the parser arguments of `parse`
   ([#176](https://github.com/eddieland/postgast/issues/176)).
+- New argument `format_sql(sql, check=True)` parses the output and compares its tree with the input tree. If the trees
+  differ, `format_sql` raises the new `FormatCheckError`, which holds both texts
+  ([#171](https://github.com/eddieland/postgast/issues/171)).
 
 ### Changed
 

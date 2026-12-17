@@ -109,6 +109,16 @@ The formatter changes more often than the rest of the library. It handles the co
 rules, the output style, and the supported syntax as unstable. Pin your `postgast` version if you depend on the exact
 output.
 
+Pass `check=True` when you write the output to a file. `format_sql` then parses its output and compares the tree with
+the input tree. If the trees differ, it raises `FormatCheckError`, and you can keep the input text:
+
+```python
+try:
+    formatted = postgast.format_sql(sql, check=True)
+except postgast.FormatCheckError:
+    formatted = sql
+```
+
 ## Motivation
 
 [pglast](https://github.com/lelit/pglast) also wraps `libpg_query` for Python. `pglast` uses the GPLv3 license. That

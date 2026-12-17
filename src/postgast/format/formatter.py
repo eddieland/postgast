@@ -6,6 +6,8 @@ from typing import TYPE_CHECKING, Any, cast
 
 import postgast.pg_query_pb2 as pb
 from postgast.deparse import deparse
+from postgast.errors import FormatCheckError
+from postgast.format.check import same_tree
 from postgast.format.constants import (
     FRAMEOPTION_BETWEEN,
     FRAMEOPTION_END_CURRENT_ROW,
@@ -39,20 +41,33 @@ if TYPE_CHECKING:
     from postgast.pg_query_pb2 import ParseResult
 
 
-def format_sql(sql: str | ParseResult, *, line_width: int = 88) -> str:
+def format_sql(sql: str | ParseResult, *, line_width: int = 88, check: bool = False) -> str:
     """Format a SQL string or ParseResult into a canonical, readable layout.
 
     Args:
         sql: A SQL string or an already-parsed ``ParseResult``.
         line_width: Target maximum line width (default 88).  Lists that fit within the
             budget are rendered inline; longer ones are expanded to one-item-per-line.
+        check: When ``True``, parse the output and compare its tree with the input tree. The comparison ignores
+            byte offsets. It also ignores the changes that the formatter makes by design: it removes the
+            ``pg_catalog`` schema from function and type names, and it can write a function call in another form.
+            Use this argument when you write the output to a file. The check parses the SQL a second time.
 
     Returns:
         A pretty-printed SQL string with uppercase keywords, clause-per-line layout, and indented bodies. Each statement
         ends with a semicolon.
 
     Raises:
-        PgQueryError: If *sql* is a string that cannot be parsed.
+        PgQueryError: If *sql* is a string that cannot be parsed, or if *check* is ``True`` and the output cannot be
+            parsed.
+        FormatCheckError: If *check* is ``True`` and the output parses to another tree.
+
+    Examples:
+        >>> from postgast import format_sql
+        >>> print(format_sql("select a, b from t where a > 1", check=True))
+        SELECT a, b
+        FROM t
+        WHERE a > 1;
     """
     tree: ParseResult = parse(sql) if isinstance(sql, str) else sql
     formatter = _SqlFormatter(line_width=line_width)
@@ -62,7 +77,11 @@ def format_sql(sql: str | ParseResult, *, line_width: int = 88) -> str:
         formatter.reset()
         formatter.visit(stmt)
         parts.append(formatter.get_output())
-    return ";\n\n".join(parts) + ";" if parts else ""
+    output = ";\n\n".join(parts) + ";" if parts else ""
+    if check and not same_tree(tree, parse(output)):
+        original = sql if isinstance(sql, str) else deparse(sql)
+        raise FormatCheckError(original, output)
+    return output
 
 
 class _SqlFormatter(Visitor):

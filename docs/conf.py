@@ -39,10 +39,8 @@ html_theme_options = {
 autodoc_member_order = "bysource"
 autodoc_typehints = "description"
 
-# Mock the native ctypes module that loads the C library at import time.
-# This allows Sphinx to document the pure-Python API without requiring
-# the compiled libpg_query shared library.
-autodoc_mock_imports = ["postgast.native"]
+# Autodoc imports postgast with the real libpg_query library. Run `make build-native` before the build. Do not mock
+# postgast.native: postgast/version.py calls parse() at import time, and that call never returns on a mock.
 
 # Intersphinx
 intersphinx_mapping = {

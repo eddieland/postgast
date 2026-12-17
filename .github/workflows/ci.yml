@@ -223,6 +223,39 @@ jobs:
       - name: Run tests
         run: uv run --no-sync pytest -m "not fuzz"
 
+  docs:
+    name: Docs
+    needs: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.10.2"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+          python-version: "3.12"
+
+      - name: Set up Python
+        run: uv python install
+
+      # Same steps as .readthedocs.yaml, so a docs build that fails on Read the Docs also fails here.
+      - name: Install docs dependencies
+        run: uv sync --frozen --group docs --no-install-project
+
+      - name: Build native library
+        run: make build-native
+
+      - name: Build docs
+        run: uv run --no-sync sphinx-build -W --keep-going -b html docs docs/_build/html
+
   zizmor:
     name: zizmor
     runs-on: ubuntu-latest
@@ -241,7 +274,7 @@ jobs:
   # The rulesets require only this check. It passes when every job in `needs` passes. Add each new job to `needs`.
   ci-passed:
     if: ${{ always() }}
-    needs: [lint, test, protobuf-compat, zizmor]
+    needs: [lint, test, protobuf-compat, docs, zizmor]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

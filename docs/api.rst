@@ -156,6 +156,17 @@ Version
    The libpg_query release that postgast vendors and builds into each wheel, such as ``"18.1.0"``. The library does not
    report this value. A libpg_query that the system provides in place of the bundled one can have another version.
 
+.. py:data:: postgast.LIBPG_QUERY_PATH
+   :type: str
+
+   The path of the libpg_query library that postgast loaded. The value is a file path for the bundled library. For a
+   library that the system provides, the value is the name or the path that ``ctypes.util.find_library`` returns.
+
+.. autofunction:: postgast.version_info
+
+.. autoclass:: postgast.VersionInfo
+   :members:
+
 Types
 -----
 

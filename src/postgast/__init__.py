@@ -58,7 +58,15 @@ from postgast.scan import scan
 from postgast.split import split, split_slices
 from postgast.summary import summary
 from postgast.transform import Ancestor, Transformer
-from postgast.version import LIBPG_QUERY_VERSION, PG_VERSION, PG_VERSION_NUM, __version__
+from postgast.version import (
+    LIBPG_QUERY_PATH,
+    LIBPG_QUERY_VERSION,
+    PG_VERSION,
+    PG_VERSION_NUM,
+    VersionInfo,
+    __version__,
+    version_info,
+)
 from postgast.walk import TypedVisitor, Visitor, unwrap_node, walk, walk_typed
 
 __all__ = [
@@ -92,6 +100,7 @@ __all__ = [
     "format_sql",
     "FunctionIdentity",
     "IndexIdentity",
+    "LIBPG_QUERY_PATH",
     "LIBPG_QUERY_VERSION",
     "LockMode",
     "MatviewIdentity",
@@ -135,6 +144,8 @@ __all__ = [
     "TypedVisitor",
     "UNRESERVED_KEYWORDS",
     "unwrap_node",
+    "version_info",
+    "VersionInfo",
     "ViewIdentity",
     "Visitor",
     "walk_typed",

@@ -76,8 +76,9 @@ docs = [
     "furo>=2024.8",
     "sphinx-copybutton>=0.5",
     "sphinx-autodoc-typehints>=2.0",
-    "sphinx-llm>=0.3",
+    "sphinx-llms-txt>=0.7",
     "sphinxext-opengraph>=0.9",
+    "myst-parser>=4.0",
 ]
 recipes = [
     "marimo>=0.10",

@@ -74,7 +74,7 @@ proto: ## Regenerate protobuf descriptor set and type stub from vendored pg_quer
 	uv run python -m grpc_tools.protoc --descriptor_set_out=src/postgast/pg_query.desc --include_imports --pyi_out=src/postgast --proto_path=vendor/libpg_query/protobuf pg_query.proto
 
 docs: ## Build Sphinx documentation
-	uv run --group docs sphinx-build -b html docs docs/_build/html
+	uv run --group docs sphinx-build --fail-on-warning --keep-going -b html docs docs/_build/html
 
 ##@ Build & Release
 

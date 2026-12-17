@@ -41,6 +41,7 @@ from postgast.locks import LockMode, RelationLock, StatementLocks, statement_loc
 from postgast.nodes import AstNode, wrap
 from postgast.normalize import normalize
 from postgast.offsets import OffsetMap, char_index
+from postgast.options import ParseMode
 from postgast.parse import parse
 from postgast.pg_query_pb2 import ParseResult
 from postgast.plpgsql import parse_plpgsql
@@ -87,6 +88,7 @@ __all__ = [
     "OffsetMap",
     "parse_plpgsql",
     "parse",
+    "ParseMode",
     "ParseResult",
     "pg_query_pb2",
     "PG_VERSION",

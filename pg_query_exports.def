@@ -19,6 +19,7 @@ EXPORTS
     pg_query_parse
     pg_query_parse_plpgsql
     pg_query_parse_protobuf
+    pg_query_parse_protobuf_opts
     pg_query_scan
     pg_query_split_with_parser
     pg_query_split_with_scanner

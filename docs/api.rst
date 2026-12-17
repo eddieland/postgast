@@ -37,6 +37,14 @@ Tree Walking
 
 .. autoclass:: postgast.Ancestor
 
+Typed Nodes
+-----------
+
+.. autofunction:: postgast.wrap
+
+.. autoclass:: postgast.AstNode
+   :members:
+
 AST Helpers
 -----------
 

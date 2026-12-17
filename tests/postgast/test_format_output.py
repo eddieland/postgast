@@ -45,6 +45,6 @@ FORMAT_CASES: Final = _load_format_cases()
     FORMAT_CASES,
     ids=[c[0] for c in FORMAT_CASES],
 )
-def test_format_output(label: str, input_sql: str, expected: str) -> None:  # pyright: ignore[reportUnusedParameter]
+def test_format_output(label: str, input_sql: str, expected: str) -> None:
     """format_sql(input_sql) produces exactly the expected output."""
     assert format_sql(input_sql) == expected

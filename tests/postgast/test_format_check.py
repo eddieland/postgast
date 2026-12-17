@@ -9,7 +9,7 @@ from postgast.format import formatter
 
 from .test_format_output import FORMAT_CASES
 
-_terminate = formatter._terminate  # pyright: ignore[reportPrivateUsage]
+_terminate = formatter._terminate
 
 
 def _fixed_output(text: str) -> object:
@@ -24,7 +24,7 @@ def _fixed_output(text: str) -> object:
     FORMAT_CASES,
     ids=[c[0] for c in FORMAT_CASES],
 )
-def test_check_passes_for_format_cases(label: str, input_sql: str, expected: str) -> None:  # pyright: ignore[reportUnusedParameter]
+def test_check_passes_for_format_cases(label: str, input_sql: str, expected: str) -> None:
     assert format_sql(input_sql, check=True) == expected
 
 

@@ -49,7 +49,7 @@ def _make_a_expr(op: str, kind: int = pb.AEXPR_OP, *, unary: bool = False) -> pb
     """Build a minimal A_Expr node with the given operator."""
     name_node = pb.Node(string=pb.String(sval=op))
     expr = pb.A_Expr(
-        kind=kind,  # pyright: ignore[reportArgumentType]
+        kind=kind,  # pyrefly: ignore[bad-argument-type]
         name=[name_node],
     )
     if not unary:

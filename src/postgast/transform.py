@@ -44,7 +44,9 @@ class _Action(Enum):
 
 #: Name of each ``Node`` oneof field, by message type name. For example ``"RangeVar"`` gives ``"range_var"``.
 _NODE_FIELD_BY_TYPE: Final = {
-    field.message_type.name: field.name for field in pb.Node.DESCRIPTOR.oneofs_by_name["node"].fields
+    field.message_type.name: field.name
+    for field in pb.Node.DESCRIPTOR.oneofs_by_name["node"].fields
+    if field.message_type is not None
 }
 
 
@@ -113,7 +115,7 @@ class Transformer:
             TypeError: If the ``visit_`` method of the root returns a message of another type.
         """
         self._path = []
-        root = unwrap_node(node._pb if isinstance(node, AstNode) else node)  # pyright: ignore[reportPrivateUsage]
+        root = unwrap_node(node._pb if isinstance(node, AstNode) else node)
         result = self._visit(root)
         if result is self.REMOVE:
             msg = "the root of the tree cannot be removed"
@@ -169,7 +171,7 @@ class Transformer:
         )
         result = handler(node)
         if isinstance(result, AstNode):
-            return result._pb  # pyright: ignore[reportPrivateUsage]
+            return result._pb
         if result is None:
             self.generic_visit(node)
         return result

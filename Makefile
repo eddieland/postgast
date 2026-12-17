@@ -36,8 +36,8 @@ fmt: ## Run autoformatters and autofixers
 	uv run ruff check --fix $(SRC_PATHS)
 	uv run ruff format $(SRC_PATHS)
 
-lint: fmt ## Format, then type-check (basedpyright)
-	uv run basedpyright --stats $(SRC_PATHS)
+lint: fmt ## Format, then type-check (pyrefly)
+	uv run pyrefly check
 
 test: $(NATIVE_LIB) ## Run tests
 	uv run pytest -m "not fuzz"

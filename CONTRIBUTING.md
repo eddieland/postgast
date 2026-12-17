@@ -43,7 +43,7 @@ git checkout -b my-feature upstream/main
 
 ```bash
 make fmt          # Autoformat (rumdl, codespell, brash, ruff)
-make lint         # Format + type-check (basedpyright)
+make lint         # Format + type-check (pyrefly)
 make test-unit    # Unit tests (no Docker)
 make test         # All tests including integration (requires Docker)
 make all          # install + lint + test
@@ -58,7 +58,7 @@ uv run pytest tests/test_foo.py::test_bar -v
 ### Code Style
 
 - **Formatter/Linter**: [Ruff](https://docs.astral.sh/ruff/) (line-length 120, Google-style docstrings)
-- **Type checker**: [BasedPyright](https://docs.basedpyright.com/)
+- **Type checker**: [pyrefly](https://pyrefly.org/), strict preset
 - **Spell checker**: [codespell](https://github.com/codespell-project/codespell)
 - **Markdown formatter and linter**: [rumdl](https://github.com/rvben/rumdl)
 - Minimum Python version: 3.10

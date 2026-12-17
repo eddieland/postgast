@@ -59,4 +59,5 @@ These files follow the `llms.txt standard <https://llmstxt.org/>`_.
    api
    architecture
    upgrade-policy
+   changelog
    contributing

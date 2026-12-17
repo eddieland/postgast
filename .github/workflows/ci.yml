@@ -233,6 +233,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true
+          # The docs show the version, which comes from the latest git tag.
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Install uv
@@ -248,7 +250,9 @@ jobs:
 
       # Same steps as .readthedocs.yaml, so a docs build that fails on Read the Docs also fails here.
       - name: Install docs dependencies
-        run: uv sync --frozen --group docs --no-install-project
+        run: uv sync --locked --no-default-groups --group docs
+        env:
+          POSTGAST_SKIP_NATIVE_BUILD: "1"
 
       - name: Build native library
         run: make build-native

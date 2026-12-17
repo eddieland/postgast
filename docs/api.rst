@@ -32,6 +32,11 @@ Tree Walking
 .. autoclass:: postgast.Visitor
    :members:
 
+.. autoclass:: postgast.Transformer
+   :members:
+
+.. autoclass:: postgast.Ancestor
+
 AST Helpers
 -----------
 

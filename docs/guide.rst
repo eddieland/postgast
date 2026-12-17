@@ -196,6 +196,29 @@ Or use the visitor pattern:
    collector.visit(tree)
    print(collector.tables)
 
+Rewriting a Tree
+----------------
+
+Subclass ``Transformer`` to change a tree in place. A ``visit_`` method can
+change the node, return a new node, or return ``self.REMOVE``:
+
+.. code-block:: python
+
+   class AddSchema(postgast.Transformer):
+       def visit_RangeVar(self, node):
+           if not node.schemaname:
+               node.schemaname = "app"
+
+       def visit_ResTarget(self, node):
+           if self.find_ancestor(postgast.pg_query_pb2.SelectStmt) and node.name == "secret":
+               return self.REMOVE
+
+   tree = AddSchema().transform(postgast.parse("SELECT id, 1 AS secret FROM users"))
+   postgast.deparse(tree)  # 'SELECT id FROM app.users'
+
+Return ``self.SKIP`` to keep a node and not visit its children. The
+``ancestors`` property holds the path from the root to the node.
+
 AST Helpers
 -----------
 

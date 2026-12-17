@@ -3,6 +3,11 @@
 
 version: 2
 
+# Fetch the libpg_query sources. The docs import postgast, and postgast loads libpg_query at import time.
+submodules:
+  include:
+    - vendor/libpg_query
+
 build:
   os: ubuntu-24.04
   tools:
@@ -16,6 +21,8 @@ build:
       - uv venv "${READTHEDOCS_VIRTUALENV_PATH}"
     install:
       - UV_PROJECT_ENVIRONMENT="${READTHEDOCS_VIRTUALENV_PATH}" uv sync --frozen --group docs --no-install-project
+    pre_build:
+      - make build-native
 
 sphinx:
   configuration: docs/conf.py

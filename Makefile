@@ -51,6 +51,9 @@ coverage: $(NATIVE_LIB) ## Run tests with coverage and generate HTML report
 generate-nodes: ## Regenerate typed AST wrapper classes from protobuf descriptor
 	uv run python scripts/generate_nodes.py
 
+generate-keywords: ## Regenerate keyword sets from the vendored kwlist.h
+	uv run python scripts/generate_keywords.py
+
 check-nodes: ## Verify generated nodes are up to date (CI freshness check)
 	@echo "Checking nodes freshness..."
 	@tmpdir=$$(mktemp -d) && \
@@ -103,4 +106,4 @@ help: ## Show this help
 		/^[a-zA-Z_-]+:.*?## / { printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 	@echo
 
-.PHONY: all install fmt lint test fuzz coverage generate-nodes check-nodes docs build build-native proto upgrade clean help
+.PHONY: all install fmt lint test fuzz coverage generate-nodes generate-keywords check-nodes docs build build-native proto upgrade clean help

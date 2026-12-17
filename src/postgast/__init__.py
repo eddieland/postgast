@@ -57,12 +57,14 @@ from postgast.quote import quote_ident
 from postgast.scan import scan
 from postgast.split import split, split_slices
 from postgast.summary import summary
+from postgast.transform import Ancestor, Transformer
 from postgast.version import LIBPG_QUERY_VERSION, PG_VERSION, PG_VERSION_NUM, __version__
 from postgast.walk import TypedVisitor, Visitor, unwrap_node, walk, walk_typed
 
 __all__ = [
     "__version__",
     "ALL_KEYWORDS",
+    "Ancestor",
     "Assoc",
     "AstNode",
     "char_index",
@@ -127,6 +129,7 @@ __all__ = [
     "StatementLocks",
     "summary",
     "to_drop",
+    "Transformer",
     "TriggerIdentity",
     "TYPE_FUNC_NAME_KEYWORDS",
     "TypedVisitor",

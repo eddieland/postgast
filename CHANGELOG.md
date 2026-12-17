@@ -47,6 +47,9 @@ last release. A change that can break existing code has a **Breaking:** label. T
   `ALL_KEYWORDS` hold the PostgreSQL keywords by category. `scripts/generate_keywords.py` generates them from the
   vendored `kwlist.h`. New function `quote_ident` quotes an identifier only when PostgreSQL requires it, with the rules
   of the PostgreSQL `quote_ident()` function ([#174](https://github.com/eddieland/postgast/issues/174)).
+- New class `Transformer` changes a parse tree in place. A `visit_<TypeName>` method can change the node, replace it,
+  remove it, or skip its children. The `ancestors` property and `find_ancestor` method give the path to the node
+  ([#169](https://github.com/eddieland/postgast/issues/169)).
 
 ### Changed
 

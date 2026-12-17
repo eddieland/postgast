@@ -66,7 +66,7 @@ class VersionInfo(NamedTuple):
     platform: str
     """The operating system and the machine type, such as ``"Linux-6.8.0-x86_64-with-glibc2.39"``."""
 
-    def __str__(self) -> str:  # pyright: ignore[reportImplicitOverride]
+    def __str__(self) -> str:
         """Return one ``name: value`` line for each field."""
         return "\n".join(f"{name}: {value}" for name, value in self._asdict().items())
 

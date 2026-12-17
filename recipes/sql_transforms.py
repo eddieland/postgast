@@ -183,22 +183,22 @@ def _(
     # Transform 1: Add schema prefix
     _tree1 = parse(_sql)
     for _rv in find_nodes(_tree1, _RangeVar):
-        _rv.schemaname = "public"  # pyright: ignore[reportAttributeAccessIssue]
+        _rv.schemaname = "public"  # pyrefly: ignore[missing-attribute]
     _schema_prefixed = deparse(_tree1)
 
     # Transform 2: Rename table
     _tree2 = parse(_sql)
     for _rv in find_nodes(_tree2, _RangeVar):
-        if _rv.relname == "users":  # pyright: ignore[reportUnknownMemberType, reportAttributeAccessIssue]
-            _rv.relname = "app_users"  # pyright: ignore[reportAttributeAccessIssue]
+        if _rv.relname == "users":  # pyrefly: ignore[missing-attribute]
+            _rv.relname = "app_users"  # pyrefly: ignore[missing-attribute]
     _renamed = deparse(_tree2)
 
     # Transform 3: Both
     _tree3 = parse(_sql)
     for _rv in find_nodes(_tree3, _RangeVar):
-        _rv.schemaname = "myapp"  # pyright: ignore[reportAttributeAccessIssue]
-        if _rv.relname == "users":  # pyright: ignore[reportUnknownMemberType, reportAttributeAccessIssue]
-            _rv.relname = "app_users"  # pyright: ignore[reportAttributeAccessIssue]
+        _rv.schemaname = "myapp"  # pyrefly: ignore[missing-attribute]
+        if _rv.relname == "users":  # pyrefly: ignore[missing-attribute]
+            _rv.relname = "app_users"  # pyrefly: ignore[missing-attribute]
     _both = deparse(_tree3)
 
     mo.md(

@@ -253,7 +253,7 @@ class TestSkip:
 
 def test_subclass_without_super_init() -> None:
     class NoInit(Transformer):
-        def __init__(self) -> None:  # pyright: ignore[reportMissingSuperCall]
+        def __init__(self) -> None:
             self.names: list[str] = []
 
         def visit_RangeVar(self, node: pb.RangeVar) -> None:

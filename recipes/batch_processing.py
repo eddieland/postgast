@@ -252,11 +252,11 @@ def _(
         if _stmt_type != "create_stmt":
             continue
         _node = getattr(_tree.stmts[0].stmt, _stmt_type)
-        _table_name: str = _node.relation.relname  # pyright: ignore[reportUnknownMemberType, reportAttributeAccessIssue]
+        _table_name: str = _node.relation.relname
         _fk_refs: set[str] = set()
         for _constraint in find_nodes(_node, _Constraint):
-            if _constraint.HasField("pktable") and _constraint.pktable.relname:  # pyright: ignore[reportUnknownMemberType, reportAttributeAccessIssue]
-                _fk_refs.add(_constraint.pktable.relname)  # pyright: ignore[reportUnknownMemberType, reportUnknownArgumentType, reportAttributeAccessIssue]
+            if _constraint.HasField("pktable") and _constraint.pktable.relname:  # pyrefly: ignore[missing-attribute]
+                _fk_refs.add(_constraint.pktable.relname)  # pyrefly: ignore[missing-attribute]
         _deps[_table_name] = _fk_refs
 
     # Topological sort (Kahn's algorithm)
@@ -431,7 +431,7 @@ def _(
 
     _rows: list[str] = []
     for _entry in _plan:
-        _tbl_str = ", ".join(f"`{t}`" for t in set(_entry["tables"])) or "---"  # pyright: ignore[reportUnknownVariableType, reportArgumentType]
+        _tbl_str = ", ".join(f"`{t}`" for t in set(_entry["tables"])) or "---"  # pyrefly: ignore[bad-argument-type]
         _rows.append(
             f"| {_entry['num']} | **{_entry['risk']}** | `{_entry['type']}` | {_tbl_str} | `{_entry['sql']}` |"
         )

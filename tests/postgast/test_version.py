@@ -18,7 +18,7 @@ def test_version_matches_package_metadata():
 
 def test_version_without_package_metadata():
     with patch.object(version_module, "version", side_effect=PackageNotFoundError):
-        assert version_module._package_version() == "0.0.0+unknown"  # pyright: ignore[reportPrivateUsage]
+        assert version_module._package_version() == "0.0.0+unknown"
 
 
 def test_pg_version_num_matches_parse_result():

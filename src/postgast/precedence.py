@@ -155,15 +155,15 @@ class Precedence:
         self.level = level
         self.assoc = assoc
 
-    def __repr__(self) -> str:  # pyright: ignore[reportImplicitOverride]  # noqa: D105
+    def __repr__(self) -> str:  # noqa: D105
         return f"Precedence(level={self.level}, assoc={self.assoc!r})"
 
-    def __eq__(self, other: object) -> bool:  # pyright: ignore[reportImplicitOverride]  # noqa: D105
+    def __eq__(self, other: object) -> bool:  # noqa: D105
         if not isinstance(other, Precedence):
             return NotImplemented
         return self.level == other.level and self.assoc == other.assoc
 
-    def __hash__(self) -> int:  # pyright: ignore[reportImplicitOverride]  # noqa: D105
+    def __hash__(self) -> int:  # noqa: D105
         return hash((self.level, self.assoc))
 
 

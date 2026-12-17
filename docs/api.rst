@@ -73,6 +73,25 @@ DDL Analysis
 
 .. autoclass:: postgast.ObjectRef
 
+Version
+-------
+
+.. py:data:: postgast.__version__
+   :type: str
+
+   The postgast release, such as ``"0.4.0"``.
+
+.. py:data:: postgast.PG_VERSION
+   :type: str
+
+   The version of the PostgreSQL parser as a string, such as ``"18.6"``.
+
+.. py:data:: postgast.PG_VERSION_NUM
+   :type: int
+
+   The version of the PostgreSQL parser as an integer, such as ``180006`` for PostgreSQL 18.6. The loaded libpg_query
+   library reports this value. Compare it with the ``server_version_num`` setting of a PostgreSQL server.
+
 Types
 -----
 

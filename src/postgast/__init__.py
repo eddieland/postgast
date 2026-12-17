@@ -47,9 +47,11 @@ from postgast.precedence import Assoc, Precedence, Side, needs_parens, precedenc
 from postgast.scan import scan
 from postgast.split import split
 from postgast.summary import summary
+from postgast.version import PG_VERSION, PG_VERSION_NUM, __version__
 from postgast.walk import TypedVisitor, Visitor, unwrap_node, walk, walk_typed
 
 __all__ = [
+    "__version__",
     "Assoc",
     "AstNode",
     "classify_statement",
@@ -83,6 +85,8 @@ __all__ = [
     "parse",
     "ParseResult",
     "pg_query_pb2",
+    "PG_VERSION",
+    "PG_VERSION_NUM",
     "PgQueryError",
     "PolicyIdentity",
     "precedence_of",

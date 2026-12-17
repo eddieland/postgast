@@ -50,6 +50,9 @@ last release. A change that can break existing code has a **Breaking:** label. T
 - New class `Transformer` changes a parse tree in place. A `visit_<TypeName>` method can change the node, replace it,
   remove it, or skip its children. The `ancestors` property and `find_ancestor` method give the path to the node
   ([#169](https://github.com/eddieland/postgast/issues/169)).
+- The typed wrappers in `postgast.nodes` take keyword arguments, for example `RangeVar(relname="t", inh=True)`. Each
+  property has a setter that writes to the protobuf message. New method `AstNode.to_dict()` returns the tree as plain
+  `dict` and `list` values ([#173](https://github.com/eddieland/postgast/issues/173)).
 
 ### Changed
 

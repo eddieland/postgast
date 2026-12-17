@@ -8,9 +8,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from postgast.nodes.base import _REGISTRY, AstNode, _wrap, _wrap_list, _wrap_node_optional
+from postgast.nodes.base import (
+    _REGISTRY,
+    AstNode,
+    _set_field,
+    _set_oneof,
+    _wrap,
+    _wrap_list,
+    _wrap_node_optional,
+)
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable
+
     import postgast.pg_query_pb2 as pg_query_pb2
 
 
@@ -32,33 +42,65 @@ class ATAlterConstraint(AstNode):
     def conname(self) -> str:
         return self._pb.conname
 
+    @conname.setter
+    def conname(self, value: str) -> None:
+        _set_field(self._pb, "conname", value)
+
     @property
     def alter_enforceability(self) -> bool:
         return self._pb.alter_enforceability
+
+    @alter_enforceability.setter
+    def alter_enforceability(self, value: bool) -> None:
+        _set_field(self._pb, "alter_enforceability", value)
 
     @property
     def is_enforced(self) -> bool:
         return self._pb.is_enforced
 
+    @is_enforced.setter
+    def is_enforced(self, value: bool) -> None:
+        _set_field(self._pb, "is_enforced", value)
+
     @property
     def alter_deferrability(self) -> bool:
         return self._pb.alter_deferrability
+
+    @alter_deferrability.setter
+    def alter_deferrability(self, value: bool) -> None:
+        _set_field(self._pb, "alter_deferrability", value)
 
     @property
     def deferrable(self) -> bool:
         return self._pb.deferrable
 
+    @deferrable.setter
+    def deferrable(self, value: bool) -> None:
+        _set_field(self._pb, "deferrable", value)
+
     @property
     def initdeferred(self) -> bool:
         return self._pb.initdeferred
+
+    @initdeferred.setter
+    def initdeferred(self, value: bool) -> None:
+        _set_field(self._pb, "initdeferred", value)
 
     @property
     def alter_inheritability(self) -> bool:
         return self._pb.alter_inheritability
 
+    @alter_inheritability.setter
+    def alter_inheritability(self, value: bool) -> None:
+        _set_field(self._pb, "alter_inheritability", value)
+
     @property
     def noinherit(self) -> bool:
         return self._pb.noinherit
+
+    @noinherit.setter
+    def noinherit(self, value: bool) -> None:
+        _set_field(self._pb, "noinherit", value)
 
 
 class A_ArrayExpr(AstNode):
@@ -76,17 +118,33 @@ class A_ArrayExpr(AstNode):
     def elements(self) -> list[AstNode]:
         return _wrap_list(self._pb.elements)
 
+    @elements.setter
+    def elements(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "elements", value)
+
     @property
     def list_start(self) -> int:
         return self._pb.list_start
+
+    @list_start.setter
+    def list_start(self, value: int) -> None:
+        _set_field(self._pb, "list_start", value)
 
     @property
     def list_end(self) -> int:
         return self._pb.list_end
 
+    @list_end.setter
+    def list_end(self, value: int) -> None:
+        _set_field(self._pb, "list_end", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class A_Const(AstNode):
@@ -103,9 +161,17 @@ class A_Const(AstNode):
     def isnull(self) -> bool:
         return self._pb.isnull
 
+    @isnull.setter
+    def isnull(self, value: bool) -> None:
+        _set_field(self._pb, "isnull", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
     @property
     def val(self) -> AstNode | int | float | bool | str | None:
@@ -114,6 +180,10 @@ class A_Const(AstNode):
             return None
         inner = getattr(self._pb, which)
         return _wrap(inner)
+
+    @val.setter
+    def val(self, value: AstNode | None) -> None:
+        _set_oneof(self._pb, "val", value)
 
 
 class A_Expr(AstNode):
@@ -134,29 +204,57 @@ class A_Expr(AstNode):
     def kind(self) -> int:
         return self._pb.kind
 
+    @kind.setter
+    def kind(self, value: int) -> None:
+        _set_field(self._pb, "kind", value)
+
     @property
     def name(self) -> list[AstNode]:
         return _wrap_list(self._pb.name)
+
+    @name.setter
+    def name(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "name", value)
 
     @property
     def lexpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.lexpr)
 
+    @lexpr.setter
+    def lexpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "lexpr", value)
+
     @property
     def rexpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.rexpr)
+
+    @rexpr.setter
+    def rexpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "rexpr", value)
 
     @property
     def rexpr_list_start(self) -> int:
         return self._pb.rexpr_list_start
 
+    @rexpr_list_start.setter
+    def rexpr_list_start(self, value: int) -> None:
+        _set_field(self._pb, "rexpr_list_start", value)
+
     @property
     def rexpr_list_end(self) -> int:
         return self._pb.rexpr_list_end
 
+    @rexpr_list_end.setter
+    def rexpr_list_end(self, value: int) -> None:
+        _set_field(self._pb, "rexpr_list_end", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class A_Indices(AstNode):
@@ -174,13 +272,25 @@ class A_Indices(AstNode):
     def is_slice(self) -> bool:
         return self._pb.is_slice
 
+    @is_slice.setter
+    def is_slice(self, value: bool) -> None:
+        _set_field(self._pb, "is_slice", value)
+
     @property
     def lidx(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.lidx)
 
+    @lidx.setter
+    def lidx(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "lidx", value)
+
     @property
     def uidx(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.uidx)
+
+    @uidx.setter
+    def uidx(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "uidx", value)
 
 
 class A_Indirection(AstNode):
@@ -197,9 +307,17 @@ class A_Indirection(AstNode):
     def arg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.arg)
 
+    @arg.setter
+    def arg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "arg", value)
+
     @property
     def indirection(self) -> list[AstNode]:
         return _wrap_list(self._pb.indirection)
+
+    @indirection.setter
+    def indirection(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "indirection", value)
 
 
 class A_Star(AstNode):
@@ -225,9 +343,17 @@ class AccessPriv(AstNode):
     def priv_name(self) -> str:
         return self._pb.priv_name
 
+    @priv_name.setter
+    def priv_name(self, value: str) -> None:
+        _set_field(self._pb, "priv_name", value)
+
     @property
     def cols(self) -> list[AstNode]:
         return _wrap_list(self._pb.cols)
+
+    @cols.setter
+    def cols(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "cols", value)
 
 
 class Aggref(AstNode):
@@ -260,77 +386,153 @@ class Aggref(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def aggfnoid(self) -> int:
         return self._pb.aggfnoid
+
+    @aggfnoid.setter
+    def aggfnoid(self, value: int) -> None:
+        _set_field(self._pb, "aggfnoid", value)
 
     @property
     def aggtype(self) -> int:
         return self._pb.aggtype
 
+    @aggtype.setter
+    def aggtype(self, value: int) -> None:
+        _set_field(self._pb, "aggtype", value)
+
     @property
     def aggcollid(self) -> int:
         return self._pb.aggcollid
+
+    @aggcollid.setter
+    def aggcollid(self, value: int) -> None:
+        _set_field(self._pb, "aggcollid", value)
 
     @property
     def inputcollid(self) -> int:
         return self._pb.inputcollid
 
+    @inputcollid.setter
+    def inputcollid(self, value: int) -> None:
+        _set_field(self._pb, "inputcollid", value)
+
     @property
     def aggargtypes(self) -> list[AstNode]:
         return _wrap_list(self._pb.aggargtypes)
+
+    @aggargtypes.setter
+    def aggargtypes(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "aggargtypes", value)
 
     @property
     def aggdirectargs(self) -> list[AstNode]:
         return _wrap_list(self._pb.aggdirectargs)
 
+    @aggdirectargs.setter
+    def aggdirectargs(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "aggdirectargs", value)
+
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
+
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
 
     @property
     def aggorder(self) -> list[AstNode]:
         return _wrap_list(self._pb.aggorder)
 
+    @aggorder.setter
+    def aggorder(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "aggorder", value)
+
     @property
     def aggdistinct(self) -> list[AstNode]:
         return _wrap_list(self._pb.aggdistinct)
+
+    @aggdistinct.setter
+    def aggdistinct(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "aggdistinct", value)
 
     @property
     def aggfilter(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.aggfilter)
 
+    @aggfilter.setter
+    def aggfilter(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "aggfilter", value)
+
     @property
     def aggstar(self) -> bool:
         return self._pb.aggstar
+
+    @aggstar.setter
+    def aggstar(self, value: bool) -> None:
+        _set_field(self._pb, "aggstar", value)
 
     @property
     def aggvariadic(self) -> bool:
         return self._pb.aggvariadic
 
+    @aggvariadic.setter
+    def aggvariadic(self, value: bool) -> None:
+        _set_field(self._pb, "aggvariadic", value)
+
     @property
     def aggkind(self) -> str:
         return self._pb.aggkind
+
+    @aggkind.setter
+    def aggkind(self, value: str) -> None:
+        _set_field(self._pb, "aggkind", value)
 
     @property
     def agglevelsup(self) -> int:
         return self._pb.agglevelsup
 
+    @agglevelsup.setter
+    def agglevelsup(self, value: int) -> None:
+        _set_field(self._pb, "agglevelsup", value)
+
     @property
     def aggsplit(self) -> int:
         return self._pb.aggsplit
+
+    @aggsplit.setter
+    def aggsplit(self, value: int) -> None:
+        _set_field(self._pb, "aggsplit", value)
 
     @property
     def aggno(self) -> int:
         return self._pb.aggno
 
+    @aggno.setter
+    def aggno(self, value: int) -> None:
+        _set_field(self._pb, "aggno", value)
+
     @property
     def aggtransno(self) -> int:
         return self._pb.aggtransno
 
+    @aggtransno.setter
+    def aggtransno(self, value: int) -> None:
+        _set_field(self._pb, "aggtransno", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class Alias(AstNode):
@@ -347,9 +549,17 @@ class Alias(AstNode):
     def aliasname(self) -> str:
         return self._pb.aliasname
 
+    @aliasname.setter
+    def aliasname(self, value: str) -> None:
+        _set_field(self._pb, "aliasname", value)
+
     @property
     def colnames(self) -> list[AstNode]:
         return _wrap_list(self._pb.colnames)
+
+    @colnames.setter
+    def colnames(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "colnames", value)
 
 
 class AlterCollationStmt(AstNode):
@@ -363,6 +573,10 @@ class AlterCollationStmt(AstNode):
     def collname(self) -> list[AstNode]:
         return _wrap_list(self._pb.collname)
 
+    @collname.setter
+    def collname(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "collname", value)
+
 
 class AlterDatabaseRefreshCollStmt(AstNode):
     """``ALTER DATABASE … REFRESH COLLATION VERSION`` statement."""
@@ -374,6 +588,10 @@ class AlterDatabaseRefreshCollStmt(AstNode):
     @property
     def dbname(self) -> str:
         return self._pb.dbname
+
+    @dbname.setter
+    def dbname(self, value: str) -> None:
+        _set_field(self._pb, "dbname", value)
 
 
 class AlterDatabaseSetStmt(AstNode):
@@ -390,9 +608,17 @@ class AlterDatabaseSetStmt(AstNode):
     def dbname(self) -> str:
         return self._pb.dbname
 
+    @dbname.setter
+    def dbname(self, value: str) -> None:
+        _set_field(self._pb, "dbname", value)
+
     @property
     def setstmt(self) -> VariableSetStmt | None:
         return _REGISTRY["VariableSetStmt"](self._pb.setstmt) if self._pb.HasField("setstmt") else None
+
+    @setstmt.setter
+    def setstmt(self, value: VariableSetStmt | None) -> None:
+        _set_field(self._pb, "setstmt", value)
 
 
 class AlterDatabaseStmt(AstNode):
@@ -409,9 +635,17 @@ class AlterDatabaseStmt(AstNode):
     def dbname(self) -> str:
         return self._pb.dbname
 
+    @dbname.setter
+    def dbname(self, value: str) -> None:
+        _set_field(self._pb, "dbname", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
 
 class AlterDefaultPrivilegesStmt(AstNode):
@@ -428,9 +662,17 @@ class AlterDefaultPrivilegesStmt(AstNode):
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
 
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
+
     @property
     def action(self) -> GrantStmt | None:
         return _REGISTRY["GrantStmt"](self._pb.action) if self._pb.HasField("action") else None
+
+    @action.setter
+    def action(self, value: GrantStmt | None) -> None:
+        _set_field(self._pb, "action", value)
 
 
 class AlterDomainStmt(AstNode):
@@ -451,25 +693,49 @@ class AlterDomainStmt(AstNode):
     def subtype(self) -> str:
         return self._pb.subtype
 
+    @subtype.setter
+    def subtype(self, value: str) -> None:
+        _set_field(self._pb, "subtype", value)
+
     @property
     def type_name(self) -> list[AstNode]:
         return _wrap_list(self._pb.type_name)
+
+    @type_name.setter
+    def type_name(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "type_name", value)
 
     @property
     def name(self) -> str:
         return self._pb.name
 
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
+
     @property
     def def_(self) -> AstNode | None:
         return _wrap_node_optional(getattr(self._pb, "def"))
+
+    @def_.setter
+    def def_(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "def", value)
 
     @property
     def behavior(self) -> int:
         return self._pb.behavior
 
+    @behavior.setter
+    def behavior(self, value: int) -> None:
+        _set_field(self._pb, "behavior", value)
+
     @property
     def missing_ok(self) -> bool:
         return self._pb.missing_ok
+
+    @missing_ok.setter
+    def missing_ok(self, value: bool) -> None:
+        _set_field(self._pb, "missing_ok", value)
 
 
 class AlterEnumStmt(AstNode):
@@ -490,25 +756,49 @@ class AlterEnumStmt(AstNode):
     def type_name(self) -> list[AstNode]:
         return _wrap_list(self._pb.type_name)
 
+    @type_name.setter
+    def type_name(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "type_name", value)
+
     @property
     def old_val(self) -> str:
         return self._pb.old_val
+
+    @old_val.setter
+    def old_val(self, value: str) -> None:
+        _set_field(self._pb, "old_val", value)
 
     @property
     def new_val(self) -> str:
         return self._pb.new_val
 
+    @new_val.setter
+    def new_val(self, value: str) -> None:
+        _set_field(self._pb, "new_val", value)
+
     @property
     def new_val_neighbor(self) -> str:
         return self._pb.new_val_neighbor
+
+    @new_val_neighbor.setter
+    def new_val_neighbor(self, value: str) -> None:
+        _set_field(self._pb, "new_val_neighbor", value)
 
     @property
     def new_val_is_after(self) -> bool:
         return self._pb.new_val_is_after
 
+    @new_val_is_after.setter
+    def new_val_is_after(self, value: bool) -> None:
+        _set_field(self._pb, "new_val_is_after", value)
+
     @property
     def skip_if_new_val_exists(self) -> bool:
         return self._pb.skip_if_new_val_exists
+
+    @skip_if_new_val_exists.setter
+    def skip_if_new_val_exists(self, value: bool) -> None:
+        _set_field(self._pb, "skip_if_new_val_exists", value)
 
 
 class AlterEventTrigStmt(AstNode):
@@ -525,9 +815,17 @@ class AlterEventTrigStmt(AstNode):
     def trigname(self) -> str:
         return self._pb.trigname
 
+    @trigname.setter
+    def trigname(self, value: str) -> None:
+        _set_field(self._pb, "trigname", value)
+
     @property
     def tgenabled(self) -> str:
         return self._pb.tgenabled
+
+    @tgenabled.setter
+    def tgenabled(self, value: str) -> None:
+        _set_field(self._pb, "tgenabled", value)
 
 
 class AlterExtensionContentsStmt(AstNode):
@@ -546,17 +844,33 @@ class AlterExtensionContentsStmt(AstNode):
     def extname(self) -> str:
         return self._pb.extname
 
+    @extname.setter
+    def extname(self, value: str) -> None:
+        _set_field(self._pb, "extname", value)
+
     @property
     def action(self) -> int:
         return self._pb.action
+
+    @action.setter
+    def action(self, value: int) -> None:
+        _set_field(self._pb, "action", value)
 
     @property
     def objtype(self) -> int:
         return self._pb.objtype
 
+    @objtype.setter
+    def objtype(self, value: int) -> None:
+        _set_field(self._pb, "objtype", value)
+
     @property
     def object(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.object)
+
+    @object.setter
+    def object(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "object", value)
 
 
 class AlterExtensionStmt(AstNode):
@@ -573,9 +887,17 @@ class AlterExtensionStmt(AstNode):
     def extname(self) -> str:
         return self._pb.extname
 
+    @extname.setter
+    def extname(self, value: str) -> None:
+        _set_field(self._pb, "extname", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
 
 class AlterFdwStmt(AstNode):
@@ -593,13 +915,25 @@ class AlterFdwStmt(AstNode):
     def fdwname(self) -> str:
         return self._pb.fdwname
 
+    @fdwname.setter
+    def fdwname(self, value: str) -> None:
+        _set_field(self._pb, "fdwname", value)
+
     @property
     def func_options(self) -> list[AstNode]:
         return _wrap_list(self._pb.func_options)
 
+    @func_options.setter
+    def func_options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "func_options", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
 
 class AlterForeignServerStmt(AstNode):
@@ -618,17 +952,33 @@ class AlterForeignServerStmt(AstNode):
     def servername(self) -> str:
         return self._pb.servername
 
+    @servername.setter
+    def servername(self, value: str) -> None:
+        _set_field(self._pb, "servername", value)
+
     @property
     def version(self) -> str:
         return self._pb.version
+
+    @version.setter
+    def version(self, value: str) -> None:
+        _set_field(self._pb, "version", value)
 
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
 
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
+
     @property
     def has_version(self) -> bool:
         return self._pb.has_version
+
+    @has_version.setter
+    def has_version(self, value: bool) -> None:
+        _set_field(self._pb, "has_version", value)
 
 
 class AlterFunctionStmt(AstNode):
@@ -646,13 +996,25 @@ class AlterFunctionStmt(AstNode):
     def objtype(self) -> int:
         return self._pb.objtype
 
+    @objtype.setter
+    def objtype(self, value: int) -> None:
+        _set_field(self._pb, "objtype", value)
+
     @property
     def func(self) -> ObjectWithArgs | None:
         return _REGISTRY["ObjectWithArgs"](self._pb.func) if self._pb.HasField("func") else None
 
+    @func.setter
+    def func(self, value: ObjectWithArgs | None) -> None:
+        _set_field(self._pb, "func", value)
+
     @property
     def actions(self) -> list[AstNode]:
         return _wrap_list(self._pb.actions)
+
+    @actions.setter
+    def actions(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "actions", value)
 
 
 class AlterObjectDependsStmt(AstNode):
@@ -672,21 +1034,41 @@ class AlterObjectDependsStmt(AstNode):
     def object_type(self) -> int:
         return self._pb.object_type
 
+    @object_type.setter
+    def object_type(self, value: int) -> None:
+        _set_field(self._pb, "object_type", value)
+
     @property
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
+
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
 
     @property
     def object(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.object)
 
+    @object.setter
+    def object(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "object", value)
+
     @property
     def extname(self) -> String | None:
         return _REGISTRY["String"](self._pb.extname) if self._pb.HasField("extname") else None
 
+    @extname.setter
+    def extname(self, value: String | None) -> None:
+        _set_field(self._pb, "extname", value)
+
     @property
     def remove(self) -> bool:
         return self._pb.remove
+
+    @remove.setter
+    def remove(self, value: bool) -> None:
+        _set_field(self._pb, "remove", value)
 
 
 class AlterObjectSchemaStmt(AstNode):
@@ -706,21 +1088,41 @@ class AlterObjectSchemaStmt(AstNode):
     def object_type(self) -> int:
         return self._pb.object_type
 
+    @object_type.setter
+    def object_type(self, value: int) -> None:
+        _set_field(self._pb, "object_type", value)
+
     @property
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
+
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
 
     @property
     def object(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.object)
 
+    @object.setter
+    def object(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "object", value)
+
     @property
     def newschema(self) -> str:
         return self._pb.newschema
 
+    @newschema.setter
+    def newschema(self, value: str) -> None:
+        _set_field(self._pb, "newschema", value)
+
     @property
     def missing_ok(self) -> bool:
         return self._pb.missing_ok
+
+    @missing_ok.setter
+    def missing_ok(self, value: bool) -> None:
+        _set_field(self._pb, "missing_ok", value)
 
 
 class AlterOpFamilyStmt(AstNode):
@@ -739,17 +1141,33 @@ class AlterOpFamilyStmt(AstNode):
     def opfamilyname(self) -> list[AstNode]:
         return _wrap_list(self._pb.opfamilyname)
 
+    @opfamilyname.setter
+    def opfamilyname(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "opfamilyname", value)
+
     @property
     def amname(self) -> str:
         return self._pb.amname
+
+    @amname.setter
+    def amname(self, value: str) -> None:
+        _set_field(self._pb, "amname", value)
 
     @property
     def is_drop(self) -> bool:
         return self._pb.is_drop
 
+    @is_drop.setter
+    def is_drop(self, value: bool) -> None:
+        _set_field(self._pb, "is_drop", value)
+
     @property
     def items(self) -> list[AstNode]:
         return _wrap_list(self._pb.items)
+
+    @items.setter
+    def items(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "items", value)
 
 
 class AlterOperatorStmt(AstNode):
@@ -766,9 +1184,17 @@ class AlterOperatorStmt(AstNode):
     def opername(self) -> ObjectWithArgs | None:
         return _REGISTRY["ObjectWithArgs"](self._pb.opername) if self._pb.HasField("opername") else None
 
+    @opername.setter
+    def opername(self, value: ObjectWithArgs | None) -> None:
+        _set_field(self._pb, "opername", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
 
 class AlterOwnerStmt(AstNode):
@@ -787,17 +1213,33 @@ class AlterOwnerStmt(AstNode):
     def object_type(self) -> int:
         return self._pb.object_type
 
+    @object_type.setter
+    def object_type(self, value: int) -> None:
+        _set_field(self._pb, "object_type", value)
+
     @property
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
+
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
 
     @property
     def object(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.object)
 
+    @object.setter
+    def object(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "object", value)
+
     @property
     def newowner(self) -> RoleSpec | None:
         return _REGISTRY["RoleSpec"](self._pb.newowner) if self._pb.HasField("newowner") else None
+
+    @newowner.setter
+    def newowner(self, value: RoleSpec | None) -> None:
+        _set_field(self._pb, "newowner", value)
 
 
 class AlterPolicyStmt(AstNode):
@@ -817,21 +1259,41 @@ class AlterPolicyStmt(AstNode):
     def policy_name(self) -> str:
         return self._pb.policy_name
 
+    @policy_name.setter
+    def policy_name(self, value: str) -> None:
+        _set_field(self._pb, "policy_name", value)
+
     @property
     def table(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.table) if self._pb.HasField("table") else None
+
+    @table.setter
+    def table(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "table", value)
 
     @property
     def roles(self) -> list[AstNode]:
         return _wrap_list(self._pb.roles)
 
+    @roles.setter
+    def roles(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "roles", value)
+
     @property
     def qual(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.qual)
 
+    @qual.setter
+    def qual(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "qual", value)
+
     @property
     def with_check(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.with_check)
+
+    @with_check.setter
+    def with_check(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "with_check", value)
 
 
 class AlterPublicationStmt(AstNode):
@@ -851,21 +1313,41 @@ class AlterPublicationStmt(AstNode):
     def pubname(self) -> str:
         return self._pb.pubname
 
+    @pubname.setter
+    def pubname(self, value: str) -> None:
+        _set_field(self._pb, "pubname", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
     @property
     def pubobjects(self) -> list[AstNode]:
         return _wrap_list(self._pb.pubobjects)
 
+    @pubobjects.setter
+    def pubobjects(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "pubobjects", value)
+
     @property
     def for_all_tables(self) -> bool:
         return self._pb.for_all_tables
 
+    @for_all_tables.setter
+    def for_all_tables(self, value: bool) -> None:
+        _set_field(self._pb, "for_all_tables", value)
+
     @property
     def action(self) -> int:
         return self._pb.action
+
+    @action.setter
+    def action(self, value: int) -> None:
+        _set_field(self._pb, "action", value)
 
 
 class AlterRoleSetStmt(AstNode):
@@ -883,13 +1365,25 @@ class AlterRoleSetStmt(AstNode):
     def role(self) -> RoleSpec | None:
         return _REGISTRY["RoleSpec"](self._pb.role) if self._pb.HasField("role") else None
 
+    @role.setter
+    def role(self, value: RoleSpec | None) -> None:
+        _set_field(self._pb, "role", value)
+
     @property
     def database(self) -> str:
         return self._pb.database
 
+    @database.setter
+    def database(self, value: str) -> None:
+        _set_field(self._pb, "database", value)
+
     @property
     def setstmt(self) -> VariableSetStmt | None:
         return _REGISTRY["VariableSetStmt"](self._pb.setstmt) if self._pb.HasField("setstmt") else None
+
+    @setstmt.setter
+    def setstmt(self, value: VariableSetStmt | None) -> None:
+        _set_field(self._pb, "setstmt", value)
 
 
 class AlterRoleStmt(AstNode):
@@ -907,13 +1401,25 @@ class AlterRoleStmt(AstNode):
     def role(self) -> RoleSpec | None:
         return _REGISTRY["RoleSpec"](self._pb.role) if self._pb.HasField("role") else None
 
+    @role.setter
+    def role(self, value: RoleSpec | None) -> None:
+        _set_field(self._pb, "role", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
 
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
+
     @property
     def action(self) -> int:
         return self._pb.action
+
+    @action.setter
+    def action(self, value: int) -> None:
+        _set_field(self._pb, "action", value)
 
 
 class AlterSeqStmt(AstNode):
@@ -932,17 +1438,33 @@ class AlterSeqStmt(AstNode):
     def sequence(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.sequence) if self._pb.HasField("sequence") else None
 
+    @sequence.setter
+    def sequence(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "sequence", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
     @property
     def for_identity(self) -> bool:
         return self._pb.for_identity
 
+    @for_identity.setter
+    def for_identity(self, value: bool) -> None:
+        _set_field(self._pb, "for_identity", value)
+
     @property
     def missing_ok(self) -> bool:
         return self._pb.missing_ok
+
+    @missing_ok.setter
+    def missing_ok(self, value: bool) -> None:
+        _set_field(self._pb, "missing_ok", value)
 
 
 class AlterStatsStmt(AstNode):
@@ -960,13 +1482,25 @@ class AlterStatsStmt(AstNode):
     def defnames(self) -> list[AstNode]:
         return _wrap_list(self._pb.defnames)
 
+    @defnames.setter
+    def defnames(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "defnames", value)
+
     @property
     def stxstattarget(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.stxstattarget)
 
+    @stxstattarget.setter
+    def stxstattarget(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "stxstattarget", value)
+
     @property
     def missing_ok(self) -> bool:
         return self._pb.missing_ok
+
+    @missing_ok.setter
+    def missing_ok(self, value: bool) -> None:
+        _set_field(self._pb, "missing_ok", value)
 
 
 class AlterSubscriptionStmt(AstNode):
@@ -987,25 +1521,49 @@ class AlterSubscriptionStmt(AstNode):
     def kind(self) -> int:
         return self._pb.kind
 
+    @kind.setter
+    def kind(self, value: int) -> None:
+        _set_field(self._pb, "kind", value)
+
     @property
     def subname(self) -> str:
         return self._pb.subname
+
+    @subname.setter
+    def subname(self, value: str) -> None:
+        _set_field(self._pb, "subname", value)
 
     @property
     def conninfo(self) -> str:
         return self._pb.conninfo
 
+    @conninfo.setter
+    def conninfo(self, value: str) -> None:
+        _set_field(self._pb, "conninfo", value)
+
     @property
     def publication(self) -> list[AstNode]:
         return _wrap_list(self._pb.publication)
+
+    @publication.setter
+    def publication(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "publication", value)
 
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
 
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
+
     @property
     def conninfo_location(self) -> int:
         return self._pb.conninfo_location
+
+    @conninfo_location.setter
+    def conninfo_location(self, value: int) -> None:
+        _set_field(self._pb, "conninfo_location", value)
 
 
 class AlterSystemStmt(AstNode):
@@ -1018,6 +1576,10 @@ class AlterSystemStmt(AstNode):
     @property
     def setstmt(self) -> VariableSetStmt | None:
         return _REGISTRY["VariableSetStmt"](self._pb.setstmt) if self._pb.HasField("setstmt") else None
+
+    @setstmt.setter
+    def setstmt(self, value: VariableSetStmt | None) -> None:
+        _set_field(self._pb, "setstmt", value)
 
 
 class AlterTSConfigurationStmt(AstNode):
@@ -1039,29 +1601,57 @@ class AlterTSConfigurationStmt(AstNode):
     def kind(self) -> int:
         return self._pb.kind
 
+    @kind.setter
+    def kind(self, value: int) -> None:
+        _set_field(self._pb, "kind", value)
+
     @property
     def cfgname(self) -> list[AstNode]:
         return _wrap_list(self._pb.cfgname)
+
+    @cfgname.setter
+    def cfgname(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "cfgname", value)
 
     @property
     def tokentype(self) -> list[AstNode]:
         return _wrap_list(self._pb.tokentype)
 
+    @tokentype.setter
+    def tokentype(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "tokentype", value)
+
     @property
     def dicts(self) -> list[AstNode]:
         return _wrap_list(self._pb.dicts)
+
+    @dicts.setter
+    def dicts(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "dicts", value)
 
     @property
     def override(self) -> bool:
         return self._pb.override
 
+    @override.setter
+    def override(self, value: bool) -> None:
+        _set_field(self._pb, "override", value)
+
     @property
     def replace(self) -> bool:
         return self._pb.replace
 
+    @replace.setter
+    def replace(self, value: bool) -> None:
+        _set_field(self._pb, "replace", value)
+
     @property
     def missing_ok(self) -> bool:
         return self._pb.missing_ok
+
+    @missing_ok.setter
+    def missing_ok(self, value: bool) -> None:
+        _set_field(self._pb, "missing_ok", value)
 
 
 class AlterTSDictionaryStmt(AstNode):
@@ -1078,9 +1668,17 @@ class AlterTSDictionaryStmt(AstNode):
     def dictname(self) -> list[AstNode]:
         return _wrap_list(self._pb.dictname)
 
+    @dictname.setter
+    def dictname(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "dictname", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
 
 class AlterTableCmd(AstNode):
@@ -1103,33 +1701,65 @@ class AlterTableCmd(AstNode):
     def subtype(self) -> int:
         return self._pb.subtype
 
+    @subtype.setter
+    def subtype(self, value: int) -> None:
+        _set_field(self._pb, "subtype", value)
+
     @property
     def name(self) -> str:
         return self._pb.name
+
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
 
     @property
     def num(self) -> int:
         return self._pb.num
 
+    @num.setter
+    def num(self, value: int) -> None:
+        _set_field(self._pb, "num", value)
+
     @property
     def newowner(self) -> RoleSpec | None:
         return _REGISTRY["RoleSpec"](self._pb.newowner) if self._pb.HasField("newowner") else None
+
+    @newowner.setter
+    def newowner(self, value: RoleSpec | None) -> None:
+        _set_field(self._pb, "newowner", value)
 
     @property
     def def_(self) -> AstNode | None:
         return _wrap_node_optional(getattr(self._pb, "def"))
 
+    @def_.setter
+    def def_(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "def", value)
+
     @property
     def behavior(self) -> int:
         return self._pb.behavior
+
+    @behavior.setter
+    def behavior(self, value: int) -> None:
+        _set_field(self._pb, "behavior", value)
 
     @property
     def missing_ok(self) -> bool:
         return self._pb.missing_ok
 
+    @missing_ok.setter
+    def missing_ok(self, value: bool) -> None:
+        _set_field(self._pb, "missing_ok", value)
+
     @property
     def recurse(self) -> bool:
         return self._pb.recurse
+
+    @recurse.setter
+    def recurse(self, value: bool) -> None:
+        _set_field(self._pb, "recurse", value)
 
 
 class AlterTableMoveAllStmt(AstNode):
@@ -1149,21 +1779,41 @@ class AlterTableMoveAllStmt(AstNode):
     def orig_tablespacename(self) -> str:
         return self._pb.orig_tablespacename
 
+    @orig_tablespacename.setter
+    def orig_tablespacename(self, value: str) -> None:
+        _set_field(self._pb, "orig_tablespacename", value)
+
     @property
     def objtype(self) -> int:
         return self._pb.objtype
+
+    @objtype.setter
+    def objtype(self, value: int) -> None:
+        _set_field(self._pb, "objtype", value)
 
     @property
     def roles(self) -> list[AstNode]:
         return _wrap_list(self._pb.roles)
 
+    @roles.setter
+    def roles(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "roles", value)
+
     @property
     def new_tablespacename(self) -> str:
         return self._pb.new_tablespacename
 
+    @new_tablespacename.setter
+    def new_tablespacename(self, value: str) -> None:
+        _set_field(self._pb, "new_tablespacename", value)
+
     @property
     def nowait(self) -> bool:
         return self._pb.nowait
+
+    @nowait.setter
+    def nowait(self, value: bool) -> None:
+        _set_field(self._pb, "nowait", value)
 
 
 class AlterTableSpaceOptionsStmt(AstNode):
@@ -1181,13 +1831,25 @@ class AlterTableSpaceOptionsStmt(AstNode):
     def tablespacename(self) -> str:
         return self._pb.tablespacename
 
+    @tablespacename.setter
+    def tablespacename(self, value: str) -> None:
+        _set_field(self._pb, "tablespacename", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
 
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
+
     @property
     def is_reset(self) -> bool:
         return self._pb.is_reset
+
+    @is_reset.setter
+    def is_reset(self, value: bool) -> None:
+        _set_field(self._pb, "is_reset", value)
 
 
 class AlterTableStmt(AstNode):
@@ -1206,17 +1868,33 @@ class AlterTableStmt(AstNode):
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
 
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
+
     @property
     def cmds(self) -> list[AstNode]:
         return _wrap_list(self._pb.cmds)
+
+    @cmds.setter
+    def cmds(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "cmds", value)
 
     @property
     def objtype(self) -> int:
         return self._pb.objtype
 
+    @objtype.setter
+    def objtype(self, value: int) -> None:
+        _set_field(self._pb, "objtype", value)
+
     @property
     def missing_ok(self) -> bool:
         return self._pb.missing_ok
+
+    @missing_ok.setter
+    def missing_ok(self, value: bool) -> None:
+        _set_field(self._pb, "missing_ok", value)
 
 
 class AlterTypeStmt(AstNode):
@@ -1233,9 +1911,17 @@ class AlterTypeStmt(AstNode):
     def type_name(self) -> list[AstNode]:
         return _wrap_list(self._pb.type_name)
 
+    @type_name.setter
+    def type_name(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "type_name", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
 
 class AlterUserMappingStmt(AstNode):
@@ -1253,13 +1939,25 @@ class AlterUserMappingStmt(AstNode):
     def user(self) -> RoleSpec | None:
         return _REGISTRY["RoleSpec"](self._pb.user) if self._pb.HasField("user") else None
 
+    @user.setter
+    def user(self, value: RoleSpec | None) -> None:
+        _set_field(self._pb, "user", value)
+
     @property
     def servername(self) -> str:
         return self._pb.servername
 
+    @servername.setter
+    def servername(self, value: str) -> None:
+        _set_field(self._pb, "servername", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
 
 class AlternativeSubPlan(AstNode):
@@ -1276,9 +1974,17 @@ class AlternativeSubPlan(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def subplans(self) -> list[AstNode]:
         return _wrap_list(self._pb.subplans)
+
+    @subplans.setter
+    def subplans(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "subplans", value)
 
 
 class ArrayCoerceExpr(AstNode):
@@ -1300,33 +2006,65 @@ class ArrayCoerceExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def arg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.arg)
+
+    @arg.setter
+    def arg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "arg", value)
 
     @property
     def elemexpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.elemexpr)
 
+    @elemexpr.setter
+    def elemexpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "elemexpr", value)
+
     @property
     def resulttype(self) -> int:
         return self._pb.resulttype
+
+    @resulttype.setter
+    def resulttype(self, value: int) -> None:
+        _set_field(self._pb, "resulttype", value)
 
     @property
     def resulttypmod(self) -> int:
         return self._pb.resulttypmod
 
+    @resulttypmod.setter
+    def resulttypmod(self, value: int) -> None:
+        _set_field(self._pb, "resulttypmod", value)
+
     @property
     def resultcollid(self) -> int:
         return self._pb.resultcollid
+
+    @resultcollid.setter
+    def resultcollid(self, value: int) -> None:
+        _set_field(self._pb, "resultcollid", value)
 
     @property
     def coerceformat(self) -> int:
         return self._pb.coerceformat
 
+    @coerceformat.setter
+    def coerceformat(self, value: int) -> None:
+        _set_field(self._pb, "coerceformat", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class ArrayExpr(AstNode):
@@ -1349,37 +2087,73 @@ class ArrayExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def array_typeid(self) -> int:
         return self._pb.array_typeid
+
+    @array_typeid.setter
+    def array_typeid(self, value: int) -> None:
+        _set_field(self._pb, "array_typeid", value)
 
     @property
     def array_collid(self) -> int:
         return self._pb.array_collid
 
+    @array_collid.setter
+    def array_collid(self, value: int) -> None:
+        _set_field(self._pb, "array_collid", value)
+
     @property
     def element_typeid(self) -> int:
         return self._pb.element_typeid
+
+    @element_typeid.setter
+    def element_typeid(self, value: int) -> None:
+        _set_field(self._pb, "element_typeid", value)
 
     @property
     def elements(self) -> list[AstNode]:
         return _wrap_list(self._pb.elements)
 
+    @elements.setter
+    def elements(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "elements", value)
+
     @property
     def multidims(self) -> bool:
         return self._pb.multidims
+
+    @multidims.setter
+    def multidims(self, value: bool) -> None:
+        _set_field(self._pb, "multidims", value)
 
     @property
     def list_start(self) -> int:
         return self._pb.list_start
 
+    @list_start.setter
+    def list_start(self, value: int) -> None:
+        _set_field(self._pb, "list_start", value)
+
     @property
     def list_end(self) -> int:
         return self._pb.list_end
 
+    @list_end.setter
+    def list_end(self, value: int) -> None:
+        _set_field(self._pb, "list_end", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class BitString(AstNode):
@@ -1392,6 +2166,10 @@ class BitString(AstNode):
     @property
     def bsval(self) -> str:
         return self._pb.bsval
+
+    @bsval.setter
+    def bsval(self, value: str) -> None:
+        _set_field(self._pb, "bsval", value)
 
 
 class BoolExpr(AstNode):
@@ -1409,17 +2187,33 @@ class BoolExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def boolop(self) -> int:
         return self._pb.boolop
+
+    @boolop.setter
+    def boolop(self, value: int) -> None:
+        _set_field(self._pb, "boolop", value)
 
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
 
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class Boolean(AstNode):
@@ -1432,6 +2226,10 @@ class Boolean(AstNode):
     @property
     def boolval(self) -> bool:
         return self._pb.boolval
+
+    @boolval.setter
+    def boolval(self, value: bool) -> None:
+        _set_field(self._pb, "boolval", value)
 
 
 class BooleanTest(AstNode):
@@ -1449,17 +2247,33 @@ class BooleanTest(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def arg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.arg)
+
+    @arg.setter
+    def arg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "arg", value)
 
     @property
     def booltesttype(self) -> int:
         return self._pb.booltesttype
 
+    @booltesttype.setter
+    def booltesttype(self, value: int) -> None:
+        _set_field(self._pb, "booltesttype", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class CTECycleClause(AstNode):
@@ -1483,41 +2297,81 @@ class CTECycleClause(AstNode):
     def cycle_col_list(self) -> list[AstNode]:
         return _wrap_list(self._pb.cycle_col_list)
 
+    @cycle_col_list.setter
+    def cycle_col_list(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "cycle_col_list", value)
+
     @property
     def cycle_mark_column(self) -> str:
         return self._pb.cycle_mark_column
+
+    @cycle_mark_column.setter
+    def cycle_mark_column(self, value: str) -> None:
+        _set_field(self._pb, "cycle_mark_column", value)
 
     @property
     def cycle_mark_value(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.cycle_mark_value)
 
+    @cycle_mark_value.setter
+    def cycle_mark_value(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "cycle_mark_value", value)
+
     @property
     def cycle_mark_default(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.cycle_mark_default)
+
+    @cycle_mark_default.setter
+    def cycle_mark_default(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "cycle_mark_default", value)
 
     @property
     def cycle_path_column(self) -> str:
         return self._pb.cycle_path_column
 
+    @cycle_path_column.setter
+    def cycle_path_column(self, value: str) -> None:
+        _set_field(self._pb, "cycle_path_column", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
     @property
     def cycle_mark_type(self) -> int:
         return self._pb.cycle_mark_type
 
+    @cycle_mark_type.setter
+    def cycle_mark_type(self, value: int) -> None:
+        _set_field(self._pb, "cycle_mark_type", value)
+
     @property
     def cycle_mark_typmod(self) -> int:
         return self._pb.cycle_mark_typmod
+
+    @cycle_mark_typmod.setter
+    def cycle_mark_typmod(self, value: int) -> None:
+        _set_field(self._pb, "cycle_mark_typmod", value)
 
     @property
     def cycle_mark_collation(self) -> int:
         return self._pb.cycle_mark_collation
 
+    @cycle_mark_collation.setter
+    def cycle_mark_collation(self, value: int) -> None:
+        _set_field(self._pb, "cycle_mark_collation", value)
+
     @property
     def cycle_mark_neop(self) -> int:
         return self._pb.cycle_mark_neop
+
+    @cycle_mark_neop.setter
+    def cycle_mark_neop(self, value: int) -> None:
+        _set_field(self._pb, "cycle_mark_neop", value)
 
 
 class CTESearchClause(AstNode):
@@ -1535,17 +2389,33 @@ class CTESearchClause(AstNode):
     def search_col_list(self) -> list[AstNode]:
         return _wrap_list(self._pb.search_col_list)
 
+    @search_col_list.setter
+    def search_col_list(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "search_col_list", value)
+
     @property
     def search_breadth_first(self) -> bool:
         return self._pb.search_breadth_first
+
+    @search_breadth_first.setter
+    def search_breadth_first(self, value: bool) -> None:
+        _set_field(self._pb, "search_breadth_first", value)
 
     @property
     def search_seq_column(self) -> str:
         return self._pb.search_seq_column
 
+    @search_seq_column.setter
+    def search_seq_column(self, value: str) -> None:
+        _set_field(self._pb, "search_seq_column", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class CallContext(AstNode):
@@ -1558,6 +2428,10 @@ class CallContext(AstNode):
     @property
     def atomic(self) -> bool:
         return self._pb.atomic
+
+    @atomic.setter
+    def atomic(self, value: bool) -> None:
+        _set_field(self._pb, "atomic", value)
 
 
 class CallStmt(AstNode):
@@ -1575,13 +2449,25 @@ class CallStmt(AstNode):
     def funccall(self) -> FuncCall | None:
         return _REGISTRY["FuncCall"](self._pb.funccall) if self._pb.HasField("funccall") else None
 
+    @funccall.setter
+    def funccall(self, value: FuncCall | None) -> None:
+        _set_field(self._pb, "funccall", value)
+
     @property
     def funcexpr(self) -> FuncExpr | None:
         return _REGISTRY["FuncExpr"](self._pb.funcexpr) if self._pb.HasField("funcexpr") else None
 
+    @funcexpr.setter
+    def funcexpr(self, value: FuncExpr | None) -> None:
+        _set_field(self._pb, "funcexpr", value)
+
     @property
     def outargs(self) -> list[AstNode]:
         return _wrap_list(self._pb.outargs)
+
+    @outargs.setter
+    def outargs(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "outargs", value)
 
 
 class CaseExpr(AstNode):
@@ -1602,29 +2488,57 @@ class CaseExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def casetype(self) -> int:
         return self._pb.casetype
+
+    @casetype.setter
+    def casetype(self, value: int) -> None:
+        _set_field(self._pb, "casetype", value)
 
     @property
     def casecollid(self) -> int:
         return self._pb.casecollid
 
+    @casecollid.setter
+    def casecollid(self, value: int) -> None:
+        _set_field(self._pb, "casecollid", value)
+
     @property
     def arg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.arg)
+
+    @arg.setter
+    def arg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "arg", value)
 
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
 
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
+
     @property
     def defresult(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.defresult)
 
+    @defresult.setter
+    def defresult(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "defresult", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class CaseTestExpr(AstNode):
@@ -1643,17 +2557,33 @@ class CaseTestExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def type_id(self) -> int:
         return self._pb.type_id
+
+    @type_id.setter
+    def type_id(self, value: int) -> None:
+        _set_field(self._pb, "type_id", value)
 
     @property
     def type_mod(self) -> int:
         return self._pb.type_mod
 
+    @type_mod.setter
+    def type_mod(self, value: int) -> None:
+        _set_field(self._pb, "type_mod", value)
+
     @property
     def collation(self) -> int:
         return self._pb.collation
+
+    @collation.setter
+    def collation(self, value: int) -> None:
+        _set_field(self._pb, "collation", value)
 
 
 class CaseWhen(AstNode):
@@ -1671,17 +2601,33 @@ class CaseWhen(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def expr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.expr)
+
+    @expr.setter
+    def expr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "expr", value)
 
     @property
     def result(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.result)
 
+    @result.setter
+    def result(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "result", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class CheckPointStmt(AstNode):
@@ -1704,6 +2650,10 @@ class ClosePortalStmt(AstNode):
     def portalname(self) -> str:
         return self._pb.portalname
 
+    @portalname.setter
+    def portalname(self, value: str) -> None:
+        _set_field(self._pb, "portalname", value)
+
 
 class ClusterStmt(AstNode):
     """``CLUSTER`` statement."""
@@ -1720,13 +2670,25 @@ class ClusterStmt(AstNode):
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
 
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
+
     @property
     def indexname(self) -> str:
         return self._pb.indexname
 
+    @indexname.setter
+    def indexname(self, value: str) -> None:
+        _set_field(self._pb, "indexname", value)
+
     @property
     def params(self) -> list[AstNode]:
         return _wrap_list(self._pb.params)
+
+    @params.setter
+    def params(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "params", value)
 
 
 class CoalesceExpr(AstNode):
@@ -1745,21 +2707,41 @@ class CoalesceExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def coalescetype(self) -> int:
         return self._pb.coalescetype
+
+    @coalescetype.setter
+    def coalescetype(self, value: int) -> None:
+        _set_field(self._pb, "coalescetype", value)
 
     @property
     def coalescecollid(self) -> int:
         return self._pb.coalescecollid
 
+    @coalescecollid.setter
+    def coalescecollid(self, value: int) -> None:
+        _set_field(self._pb, "coalescecollid", value)
+
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
 
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class CoerceToDomain(AstNode):
@@ -1780,29 +2762,57 @@ class CoerceToDomain(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def arg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.arg)
+
+    @arg.setter
+    def arg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "arg", value)
 
     @property
     def resulttype(self) -> int:
         return self._pb.resulttype
 
+    @resulttype.setter
+    def resulttype(self, value: int) -> None:
+        _set_field(self._pb, "resulttype", value)
+
     @property
     def resulttypmod(self) -> int:
         return self._pb.resulttypmod
+
+    @resulttypmod.setter
+    def resulttypmod(self, value: int) -> None:
+        _set_field(self._pb, "resulttypmod", value)
 
     @property
     def resultcollid(self) -> int:
         return self._pb.resultcollid
 
+    @resultcollid.setter
+    def resultcollid(self, value: int) -> None:
+        _set_field(self._pb, "resultcollid", value)
+
     @property
     def coercionformat(self) -> int:
         return self._pb.coercionformat
 
+    @coercionformat.setter
+    def coercionformat(self, value: int) -> None:
+        _set_field(self._pb, "coercionformat", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class CoerceToDomainValue(AstNode):
@@ -1821,21 +2831,41 @@ class CoerceToDomainValue(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def type_id(self) -> int:
         return self._pb.type_id
+
+    @type_id.setter
+    def type_id(self, value: int) -> None:
+        _set_field(self._pb, "type_id", value)
 
     @property
     def type_mod(self) -> int:
         return self._pb.type_mod
 
+    @type_mod.setter
+    def type_mod(self, value: int) -> None:
+        _set_field(self._pb, "type_mod", value)
+
     @property
     def collation(self) -> int:
         return self._pb.collation
 
+    @collation.setter
+    def collation(self, value: int) -> None:
+        _set_field(self._pb, "collation", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class CoerceViaIO(AstNode):
@@ -1855,25 +2885,49 @@ class CoerceViaIO(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def arg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.arg)
+
+    @arg.setter
+    def arg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "arg", value)
 
     @property
     def resulttype(self) -> int:
         return self._pb.resulttype
 
+    @resulttype.setter
+    def resulttype(self, value: int) -> None:
+        _set_field(self._pb, "resulttype", value)
+
     @property
     def resultcollid(self) -> int:
         return self._pb.resultcollid
+
+    @resultcollid.setter
+    def resultcollid(self, value: int) -> None:
+        _set_field(self._pb, "resultcollid", value)
 
     @property
     def coerceformat(self) -> int:
         return self._pb.coerceformat
 
+    @coerceformat.setter
+    def coerceformat(self, value: int) -> None:
+        _set_field(self._pb, "coerceformat", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class CollateClause(AstNode):
@@ -1890,13 +2944,25 @@ class CollateClause(AstNode):
     def arg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.arg)
 
+    @arg.setter
+    def arg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "arg", value)
+
     @property
     def collname(self) -> list[AstNode]:
         return _wrap_list(self._pb.collname)
 
+    @collname.setter
+    def collname(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "collname", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class CollateExpr(AstNode):
@@ -1914,17 +2980,33 @@ class CollateExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def arg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.arg)
+
+    @arg.setter
+    def arg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "arg", value)
 
     @property
     def coll_oid(self) -> int:
         return self._pb.coll_oid
 
+    @coll_oid.setter
+    def coll_oid(self, value: int) -> None:
+        _set_field(self._pb, "coll_oid", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class ColumnDef(AstNode):
@@ -1957,77 +3039,153 @@ class ColumnDef(AstNode):
     def colname(self) -> str:
         return self._pb.colname
 
+    @colname.setter
+    def colname(self, value: str) -> None:
+        _set_field(self._pb, "colname", value)
+
     @property
     def type_name(self) -> TypeName | None:
         return _REGISTRY["TypeName"](self._pb.type_name) if self._pb.HasField("type_name") else None
+
+    @type_name.setter
+    def type_name(self, value: TypeName | None) -> None:
+        _set_field(self._pb, "type_name", value)
 
     @property
     def compression(self) -> str:
         return self._pb.compression
 
+    @compression.setter
+    def compression(self, value: str) -> None:
+        _set_field(self._pb, "compression", value)
+
     @property
     def inhcount(self) -> int:
         return self._pb.inhcount
+
+    @inhcount.setter
+    def inhcount(self, value: int) -> None:
+        _set_field(self._pb, "inhcount", value)
 
     @property
     def is_local(self) -> bool:
         return self._pb.is_local
 
+    @is_local.setter
+    def is_local(self, value: bool) -> None:
+        _set_field(self._pb, "is_local", value)
+
     @property
     def is_not_null(self) -> bool:
         return self._pb.is_not_null
+
+    @is_not_null.setter
+    def is_not_null(self, value: bool) -> None:
+        _set_field(self._pb, "is_not_null", value)
 
     @property
     def is_from_type(self) -> bool:
         return self._pb.is_from_type
 
+    @is_from_type.setter
+    def is_from_type(self, value: bool) -> None:
+        _set_field(self._pb, "is_from_type", value)
+
     @property
     def storage(self) -> str:
         return self._pb.storage
+
+    @storage.setter
+    def storage(self, value: str) -> None:
+        _set_field(self._pb, "storage", value)
 
     @property
     def storage_name(self) -> str:
         return self._pb.storage_name
 
+    @storage_name.setter
+    def storage_name(self, value: str) -> None:
+        _set_field(self._pb, "storage_name", value)
+
     @property
     def raw_default(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.raw_default)
+
+    @raw_default.setter
+    def raw_default(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "raw_default", value)
 
     @property
     def cooked_default(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.cooked_default)
 
+    @cooked_default.setter
+    def cooked_default(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "cooked_default", value)
+
     @property
     def identity(self) -> str:
         return self._pb.identity
+
+    @identity.setter
+    def identity(self, value: str) -> None:
+        _set_field(self._pb, "identity", value)
 
     @property
     def identity_sequence(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.identity_sequence) if self._pb.HasField("identity_sequence") else None
 
+    @identity_sequence.setter
+    def identity_sequence(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "identity_sequence", value)
+
     @property
     def generated(self) -> str:
         return self._pb.generated
+
+    @generated.setter
+    def generated(self, value: str) -> None:
+        _set_field(self._pb, "generated", value)
 
     @property
     def coll_clause(self) -> CollateClause | None:
         return _REGISTRY["CollateClause"](self._pb.coll_clause) if self._pb.HasField("coll_clause") else None
 
+    @coll_clause.setter
+    def coll_clause(self, value: CollateClause | None) -> None:
+        _set_field(self._pb, "coll_clause", value)
+
     @property
     def coll_oid(self) -> int:
         return self._pb.coll_oid
+
+    @coll_oid.setter
+    def coll_oid(self, value: int) -> None:
+        _set_field(self._pb, "coll_oid", value)
 
     @property
     def constraints(self) -> list[AstNode]:
         return _wrap_list(self._pb.constraints)
 
+    @constraints.setter
+    def constraints(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "constraints", value)
+
     @property
     def fdwoptions(self) -> list[AstNode]:
         return _wrap_list(self._pb.fdwoptions)
 
+    @fdwoptions.setter
+    def fdwoptions(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "fdwoptions", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class ColumnRef(AstNode):
@@ -2041,9 +3199,17 @@ class ColumnRef(AstNode):
     def fields(self) -> list[AstNode]:
         return _wrap_list(self._pb.fields)
 
+    @fields.setter
+    def fields(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "fields", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class CommentStmt(AstNode):
@@ -2061,13 +3227,25 @@ class CommentStmt(AstNode):
     def objtype(self) -> int:
         return self._pb.objtype
 
+    @objtype.setter
+    def objtype(self, value: int) -> None:
+        _set_field(self._pb, "objtype", value)
+
     @property
     def object(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.object)
 
+    @object.setter
+    def object(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "object", value)
+
     @property
     def comment(self) -> str:
         return self._pb.comment
+
+    @comment.setter
+    def comment(self, value: str) -> None:
+        _set_field(self._pb, "comment", value)
 
 
 class CommonTableExpr(AstNode):
@@ -2094,53 +3272,105 @@ class CommonTableExpr(AstNode):
     def ctename(self) -> str:
         return self._pb.ctename
 
+    @ctename.setter
+    def ctename(self, value: str) -> None:
+        _set_field(self._pb, "ctename", value)
+
     @property
     def aliascolnames(self) -> list[AstNode]:
         return _wrap_list(self._pb.aliascolnames)
+
+    @aliascolnames.setter
+    def aliascolnames(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "aliascolnames", value)
 
     @property
     def ctematerialized(self) -> int:
         return self._pb.ctematerialized
 
+    @ctematerialized.setter
+    def ctematerialized(self, value: int) -> None:
+        _set_field(self._pb, "ctematerialized", value)
+
     @property
     def ctequery(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.ctequery)
+
+    @ctequery.setter
+    def ctequery(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "ctequery", value)
 
     @property
     def search_clause(self) -> CTESearchClause | None:
         return _REGISTRY["CTESearchClause"](self._pb.search_clause) if self._pb.HasField("search_clause") else None
 
+    @search_clause.setter
+    def search_clause(self, value: CTESearchClause | None) -> None:
+        _set_field(self._pb, "search_clause", value)
+
     @property
     def cycle_clause(self) -> CTECycleClause | None:
         return _REGISTRY["CTECycleClause"](self._pb.cycle_clause) if self._pb.HasField("cycle_clause") else None
+
+    @cycle_clause.setter
+    def cycle_clause(self, value: CTECycleClause | None) -> None:
+        _set_field(self._pb, "cycle_clause", value)
 
     @property
     def location(self) -> int:
         return self._pb.location
 
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
+
     @property
     def cterecursive(self) -> bool:
         return self._pb.cterecursive
+
+    @cterecursive.setter
+    def cterecursive(self, value: bool) -> None:
+        _set_field(self._pb, "cterecursive", value)
 
     @property
     def cterefcount(self) -> int:
         return self._pb.cterefcount
 
+    @cterefcount.setter
+    def cterefcount(self, value: int) -> None:
+        _set_field(self._pb, "cterefcount", value)
+
     @property
     def ctecolnames(self) -> list[AstNode]:
         return _wrap_list(self._pb.ctecolnames)
+
+    @ctecolnames.setter
+    def ctecolnames(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "ctecolnames", value)
 
     @property
     def ctecoltypes(self) -> list[AstNode]:
         return _wrap_list(self._pb.ctecoltypes)
 
+    @ctecoltypes.setter
+    def ctecoltypes(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "ctecoltypes", value)
+
     @property
     def ctecoltypmods(self) -> list[AstNode]:
         return _wrap_list(self._pb.ctecoltypmods)
 
+    @ctecoltypmods.setter
+    def ctecoltypmods(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "ctecoltypmods", value)
+
     @property
     def ctecolcollations(self) -> list[AstNode]:
         return _wrap_list(self._pb.ctecolcollations)
+
+    @ctecolcollations.setter
+    def ctecolcollations(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "ctecolcollations", value)
 
 
 class CompositeTypeStmt(AstNode):
@@ -2157,9 +3387,17 @@ class CompositeTypeStmt(AstNode):
     def typevar(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.typevar) if self._pb.HasField("typevar") else None
 
+    @typevar.setter
+    def typevar(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "typevar", value)
+
     @property
     def coldeflist(self) -> list[AstNode]:
         return _wrap_list(self._pb.coldeflist)
+
+    @coldeflist.setter
+    def coldeflist(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "coldeflist", value)
 
 
 class Constraint(AstNode):
@@ -2208,141 +3446,281 @@ class Constraint(AstNode):
     def contype(self) -> int:
         return self._pb.contype
 
+    @contype.setter
+    def contype(self, value: int) -> None:
+        _set_field(self._pb, "contype", value)
+
     @property
     def conname(self) -> str:
         return self._pb.conname
+
+    @conname.setter
+    def conname(self, value: str) -> None:
+        _set_field(self._pb, "conname", value)
 
     @property
     def deferrable(self) -> bool:
         return self._pb.deferrable
 
+    @deferrable.setter
+    def deferrable(self, value: bool) -> None:
+        _set_field(self._pb, "deferrable", value)
+
     @property
     def initdeferred(self) -> bool:
         return self._pb.initdeferred
+
+    @initdeferred.setter
+    def initdeferred(self, value: bool) -> None:
+        _set_field(self._pb, "initdeferred", value)
 
     @property
     def is_enforced(self) -> bool:
         return self._pb.is_enforced
 
+    @is_enforced.setter
+    def is_enforced(self, value: bool) -> None:
+        _set_field(self._pb, "is_enforced", value)
+
     @property
     def skip_validation(self) -> bool:
         return self._pb.skip_validation
+
+    @skip_validation.setter
+    def skip_validation(self, value: bool) -> None:
+        _set_field(self._pb, "skip_validation", value)
 
     @property
     def initially_valid(self) -> bool:
         return self._pb.initially_valid
 
+    @initially_valid.setter
+    def initially_valid(self, value: bool) -> None:
+        _set_field(self._pb, "initially_valid", value)
+
     @property
     def is_no_inherit(self) -> bool:
         return self._pb.is_no_inherit
+
+    @is_no_inherit.setter
+    def is_no_inherit(self, value: bool) -> None:
+        _set_field(self._pb, "is_no_inherit", value)
 
     @property
     def raw_expr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.raw_expr)
 
+    @raw_expr.setter
+    def raw_expr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "raw_expr", value)
+
     @property
     def cooked_expr(self) -> str:
         return self._pb.cooked_expr
+
+    @cooked_expr.setter
+    def cooked_expr(self, value: str) -> None:
+        _set_field(self._pb, "cooked_expr", value)
 
     @property
     def generated_when(self) -> str:
         return self._pb.generated_when
 
+    @generated_when.setter
+    def generated_when(self, value: str) -> None:
+        _set_field(self._pb, "generated_when", value)
+
     @property
     def generated_kind(self) -> str:
         return self._pb.generated_kind
+
+    @generated_kind.setter
+    def generated_kind(self, value: str) -> None:
+        _set_field(self._pb, "generated_kind", value)
 
     @property
     def nulls_not_distinct(self) -> bool:
         return self._pb.nulls_not_distinct
 
+    @nulls_not_distinct.setter
+    def nulls_not_distinct(self, value: bool) -> None:
+        _set_field(self._pb, "nulls_not_distinct", value)
+
     @property
     def keys(self) -> list[AstNode]:
         return _wrap_list(self._pb.keys)
+
+    @keys.setter
+    def keys(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "keys", value)
 
     @property
     def without_overlaps(self) -> bool:
         return self._pb.without_overlaps
 
+    @without_overlaps.setter
+    def without_overlaps(self, value: bool) -> None:
+        _set_field(self._pb, "without_overlaps", value)
+
     @property
     def including(self) -> list[AstNode]:
         return _wrap_list(self._pb.including)
+
+    @including.setter
+    def including(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "including", value)
 
     @property
     def exclusions(self) -> list[AstNode]:
         return _wrap_list(self._pb.exclusions)
 
+    @exclusions.setter
+    def exclusions(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "exclusions", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
     @property
     def indexname(self) -> str:
         return self._pb.indexname
 
+    @indexname.setter
+    def indexname(self, value: str) -> None:
+        _set_field(self._pb, "indexname", value)
+
     @property
     def indexspace(self) -> str:
         return self._pb.indexspace
+
+    @indexspace.setter
+    def indexspace(self, value: str) -> None:
+        _set_field(self._pb, "indexspace", value)
 
     @property
     def reset_default_tblspc(self) -> bool:
         return self._pb.reset_default_tblspc
 
+    @reset_default_tblspc.setter
+    def reset_default_tblspc(self, value: bool) -> None:
+        _set_field(self._pb, "reset_default_tblspc", value)
+
     @property
     def access_method(self) -> str:
         return self._pb.access_method
+
+    @access_method.setter
+    def access_method(self, value: str) -> None:
+        _set_field(self._pb, "access_method", value)
 
     @property
     def where_clause(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.where_clause)
 
+    @where_clause.setter
+    def where_clause(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "where_clause", value)
+
     @property
     def pktable(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.pktable) if self._pb.HasField("pktable") else None
+
+    @pktable.setter
+    def pktable(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "pktable", value)
 
     @property
     def fk_attrs(self) -> list[AstNode]:
         return _wrap_list(self._pb.fk_attrs)
 
+    @fk_attrs.setter
+    def fk_attrs(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "fk_attrs", value)
+
     @property
     def pk_attrs(self) -> list[AstNode]:
         return _wrap_list(self._pb.pk_attrs)
+
+    @pk_attrs.setter
+    def pk_attrs(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "pk_attrs", value)
 
     @property
     def fk_with_period(self) -> bool:
         return self._pb.fk_with_period
 
+    @fk_with_period.setter
+    def fk_with_period(self, value: bool) -> None:
+        _set_field(self._pb, "fk_with_period", value)
+
     @property
     def pk_with_period(self) -> bool:
         return self._pb.pk_with_period
+
+    @pk_with_period.setter
+    def pk_with_period(self, value: bool) -> None:
+        _set_field(self._pb, "pk_with_period", value)
 
     @property
     def fk_matchtype(self) -> str:
         return self._pb.fk_matchtype
 
+    @fk_matchtype.setter
+    def fk_matchtype(self, value: str) -> None:
+        _set_field(self._pb, "fk_matchtype", value)
+
     @property
     def fk_upd_action(self) -> str:
         return self._pb.fk_upd_action
+
+    @fk_upd_action.setter
+    def fk_upd_action(self, value: str) -> None:
+        _set_field(self._pb, "fk_upd_action", value)
 
     @property
     def fk_del_action(self) -> str:
         return self._pb.fk_del_action
 
+    @fk_del_action.setter
+    def fk_del_action(self, value: str) -> None:
+        _set_field(self._pb, "fk_del_action", value)
+
     @property
     def fk_del_set_cols(self) -> list[AstNode]:
         return _wrap_list(self._pb.fk_del_set_cols)
+
+    @fk_del_set_cols.setter
+    def fk_del_set_cols(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "fk_del_set_cols", value)
 
     @property
     def old_conpfeqop(self) -> list[AstNode]:
         return _wrap_list(self._pb.old_conpfeqop)
 
+    @old_conpfeqop.setter
+    def old_conpfeqop(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "old_conpfeqop", value)
+
     @property
     def old_pktable_oid(self) -> int:
         return self._pb.old_pktable_oid
 
+    @old_pktable_oid.setter
+    def old_pktable_oid(self, value: int) -> None:
+        _set_field(self._pb, "old_pktable_oid", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class ConstraintsSetStmt(AstNode):
@@ -2359,9 +3737,17 @@ class ConstraintsSetStmt(AstNode):
     def constraints(self) -> list[AstNode]:
         return _wrap_list(self._pb.constraints)
 
+    @constraints.setter
+    def constraints(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "constraints", value)
+
     @property
     def deferred(self) -> bool:
         return self._pb.deferred
+
+    @deferred.setter
+    def deferred(self, value: bool) -> None:
+        _set_field(self._pb, "deferred", value)
 
 
 class ConvertRowtypeExpr(AstNode):
@@ -2380,21 +3766,41 @@ class ConvertRowtypeExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def arg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.arg)
+
+    @arg.setter
+    def arg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "arg", value)
 
     @property
     def resulttype(self) -> int:
         return self._pb.resulttype
 
+    @resulttype.setter
+    def resulttype(self, value: int) -> None:
+        _set_field(self._pb, "resulttype", value)
+
     @property
     def convertformat(self) -> int:
         return self._pb.convertformat
 
+    @convertformat.setter
+    def convertformat(self, value: int) -> None:
+        _set_field(self._pb, "convertformat", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class CopyStmt(AstNode):
@@ -2417,33 +3823,65 @@ class CopyStmt(AstNode):
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
 
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
+
     @property
     def query(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.query)
+
+    @query.setter
+    def query(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "query", value)
 
     @property
     def attlist(self) -> list[AstNode]:
         return _wrap_list(self._pb.attlist)
 
+    @attlist.setter
+    def attlist(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "attlist", value)
+
     @property
     def is_from(self) -> bool:
         return self._pb.is_from
+
+    @is_from.setter
+    def is_from(self, value: bool) -> None:
+        _set_field(self._pb, "is_from", value)
 
     @property
     def is_program(self) -> bool:
         return self._pb.is_program
 
+    @is_program.setter
+    def is_program(self, value: bool) -> None:
+        _set_field(self._pb, "is_program", value)
+
     @property
     def filename(self) -> str:
         return self._pb.filename
+
+    @filename.setter
+    def filename(self, value: str) -> None:
+        _set_field(self._pb, "filename", value)
 
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
 
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
+
     @property
     def where_clause(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.where_clause)
+
+    @where_clause.setter
+    def where_clause(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "where_clause", value)
 
 
 class CreateAmStmt(AstNode):
@@ -2461,13 +3899,25 @@ class CreateAmStmt(AstNode):
     def amname(self) -> str:
         return self._pb.amname
 
+    @amname.setter
+    def amname(self, value: str) -> None:
+        _set_field(self._pb, "amname", value)
+
     @property
     def handler_name(self) -> list[AstNode]:
         return _wrap_list(self._pb.handler_name)
 
+    @handler_name.setter
+    def handler_name(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "handler_name", value)
+
     @property
     def amtype(self) -> str:
         return self._pb.amtype
+
+    @amtype.setter
+    def amtype(self, value: str) -> None:
+        _set_field(self._pb, "amtype", value)
 
 
 class CreateCastStmt(AstNode):
@@ -2487,21 +3937,41 @@ class CreateCastStmt(AstNode):
     def sourcetype(self) -> TypeName | None:
         return _REGISTRY["TypeName"](self._pb.sourcetype) if self._pb.HasField("sourcetype") else None
 
+    @sourcetype.setter
+    def sourcetype(self, value: TypeName | None) -> None:
+        _set_field(self._pb, "sourcetype", value)
+
     @property
     def targettype(self) -> TypeName | None:
         return _REGISTRY["TypeName"](self._pb.targettype) if self._pb.HasField("targettype") else None
+
+    @targettype.setter
+    def targettype(self, value: TypeName | None) -> None:
+        _set_field(self._pb, "targettype", value)
 
     @property
     def func(self) -> ObjectWithArgs | None:
         return _REGISTRY["ObjectWithArgs"](self._pb.func) if self._pb.HasField("func") else None
 
+    @func.setter
+    def func(self, value: ObjectWithArgs | None) -> None:
+        _set_field(self._pb, "func", value)
+
     @property
     def context(self) -> int:
         return self._pb.context
 
+    @context.setter
+    def context(self, value: int) -> None:
+        _set_field(self._pb, "context", value)
+
     @property
     def inout(self) -> bool:
         return self._pb.inout
+
+    @inout.setter
+    def inout(self, value: bool) -> None:
+        _set_field(self._pb, "inout", value)
 
 
 class CreateConversionStmt(AstNode):
@@ -2521,21 +3991,41 @@ class CreateConversionStmt(AstNode):
     def conversion_name(self) -> list[AstNode]:
         return _wrap_list(self._pb.conversion_name)
 
+    @conversion_name.setter
+    def conversion_name(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "conversion_name", value)
+
     @property
     def for_encoding_name(self) -> str:
         return self._pb.for_encoding_name
+
+    @for_encoding_name.setter
+    def for_encoding_name(self, value: str) -> None:
+        _set_field(self._pb, "for_encoding_name", value)
 
     @property
     def to_encoding_name(self) -> str:
         return self._pb.to_encoding_name
 
+    @to_encoding_name.setter
+    def to_encoding_name(self, value: str) -> None:
+        _set_field(self._pb, "to_encoding_name", value)
+
     @property
     def func_name(self) -> list[AstNode]:
         return _wrap_list(self._pb.func_name)
 
+    @func_name.setter
+    def func_name(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "func_name", value)
+
     @property
     def def_(self) -> bool:
         return getattr(self._pb, "def")
+
+    @def_.setter
+    def def_(self, value: bool) -> None:
+        _set_field(self._pb, "def", value)
 
 
 class CreateDomainStmt(AstNode):
@@ -2554,17 +4044,33 @@ class CreateDomainStmt(AstNode):
     def domainname(self) -> list[AstNode]:
         return _wrap_list(self._pb.domainname)
 
+    @domainname.setter
+    def domainname(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "domainname", value)
+
     @property
     def type_name(self) -> TypeName | None:
         return _REGISTRY["TypeName"](self._pb.type_name) if self._pb.HasField("type_name") else None
+
+    @type_name.setter
+    def type_name(self, value: TypeName | None) -> None:
+        _set_field(self._pb, "type_name", value)
 
     @property
     def coll_clause(self) -> CollateClause | None:
         return _REGISTRY["CollateClause"](self._pb.coll_clause) if self._pb.HasField("coll_clause") else None
 
+    @coll_clause.setter
+    def coll_clause(self, value: CollateClause | None) -> None:
+        _set_field(self._pb, "coll_clause", value)
+
     @property
     def constraints(self) -> list[AstNode]:
         return _wrap_list(self._pb.constraints)
+
+    @constraints.setter
+    def constraints(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "constraints", value)
 
 
 class CreateEnumStmt(AstNode):
@@ -2581,9 +4087,17 @@ class CreateEnumStmt(AstNode):
     def type_name(self) -> list[AstNode]:
         return _wrap_list(self._pb.type_name)
 
+    @type_name.setter
+    def type_name(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "type_name", value)
+
     @property
     def vals(self) -> list[AstNode]:
         return _wrap_list(self._pb.vals)
+
+    @vals.setter
+    def vals(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "vals", value)
 
 
 class CreateEventTrigStmt(AstNode):
@@ -2602,17 +4116,33 @@ class CreateEventTrigStmt(AstNode):
     def trigname(self) -> str:
         return self._pb.trigname
 
+    @trigname.setter
+    def trigname(self, value: str) -> None:
+        _set_field(self._pb, "trigname", value)
+
     @property
     def eventname(self) -> str:
         return self._pb.eventname
+
+    @eventname.setter
+    def eventname(self, value: str) -> None:
+        _set_field(self._pb, "eventname", value)
 
     @property
     def whenclause(self) -> list[AstNode]:
         return _wrap_list(self._pb.whenclause)
 
+    @whenclause.setter
+    def whenclause(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "whenclause", value)
+
     @property
     def funcname(self) -> list[AstNode]:
         return _wrap_list(self._pb.funcname)
+
+    @funcname.setter
+    def funcname(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "funcname", value)
 
 
 class CreateExtensionStmt(AstNode):
@@ -2630,13 +4160,25 @@ class CreateExtensionStmt(AstNode):
     def extname(self) -> str:
         return self._pb.extname
 
+    @extname.setter
+    def extname(self, value: str) -> None:
+        _set_field(self._pb, "extname", value)
+
     @property
     def if_not_exists(self) -> bool:
         return self._pb.if_not_exists
 
+    @if_not_exists.setter
+    def if_not_exists(self, value: bool) -> None:
+        _set_field(self._pb, "if_not_exists", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
 
 class CreateFdwStmt(AstNode):
@@ -2654,13 +4196,25 @@ class CreateFdwStmt(AstNode):
     def fdwname(self) -> str:
         return self._pb.fdwname
 
+    @fdwname.setter
+    def fdwname(self, value: str) -> None:
+        _set_field(self._pb, "fdwname", value)
+
     @property
     def func_options(self) -> list[AstNode]:
         return _wrap_list(self._pb.func_options)
 
+    @func_options.setter
+    def func_options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "func_options", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
 
 class CreateForeignServerStmt(AstNode):
@@ -2681,25 +4235,49 @@ class CreateForeignServerStmt(AstNode):
     def servername(self) -> str:
         return self._pb.servername
 
+    @servername.setter
+    def servername(self, value: str) -> None:
+        _set_field(self._pb, "servername", value)
+
     @property
     def servertype(self) -> str:
         return self._pb.servertype
+
+    @servertype.setter
+    def servertype(self, value: str) -> None:
+        _set_field(self._pb, "servertype", value)
 
     @property
     def version(self) -> str:
         return self._pb.version
 
+    @version.setter
+    def version(self, value: str) -> None:
+        _set_field(self._pb, "version", value)
+
     @property
     def fdwname(self) -> str:
         return self._pb.fdwname
+
+    @fdwname.setter
+    def fdwname(self, value: str) -> None:
+        _set_field(self._pb, "fdwname", value)
 
     @property
     def if_not_exists(self) -> bool:
         return self._pb.if_not_exists
 
+    @if_not_exists.setter
+    def if_not_exists(self, value: bool) -> None:
+        _set_field(self._pb, "if_not_exists", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
 
 class CreateForeignTableStmt(AstNode):
@@ -2717,13 +4295,25 @@ class CreateForeignTableStmt(AstNode):
     def base_stmt(self) -> CreateStmt | None:
         return _REGISTRY["CreateStmt"](self._pb.base_stmt) if self._pb.HasField("base_stmt") else None
 
+    @base_stmt.setter
+    def base_stmt(self, value: CreateStmt | None) -> None:
+        _set_field(self._pb, "base_stmt", value)
+
     @property
     def servername(self) -> str:
         return self._pb.servername
 
+    @servername.setter
+    def servername(self, value: str) -> None:
+        _set_field(self._pb, "servername", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
 
 class CreateFunctionStmt(AstNode):
@@ -2745,29 +4335,57 @@ class CreateFunctionStmt(AstNode):
     def is_procedure(self) -> bool:
         return self._pb.is_procedure
 
+    @is_procedure.setter
+    def is_procedure(self, value: bool) -> None:
+        _set_field(self._pb, "is_procedure", value)
+
     @property
     def replace(self) -> bool:
         return self._pb.replace
+
+    @replace.setter
+    def replace(self, value: bool) -> None:
+        _set_field(self._pb, "replace", value)
 
     @property
     def funcname(self) -> list[AstNode]:
         return _wrap_list(self._pb.funcname)
 
+    @funcname.setter
+    def funcname(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "funcname", value)
+
     @property
     def parameters(self) -> list[AstNode]:
         return _wrap_list(self._pb.parameters)
+
+    @parameters.setter
+    def parameters(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "parameters", value)
 
     @property
     def return_type(self) -> TypeName | None:
         return _REGISTRY["TypeName"](self._pb.return_type) if self._pb.HasField("return_type") else None
 
+    @return_type.setter
+    def return_type(self, value: TypeName | None) -> None:
+        _set_field(self._pb, "return_type", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
 
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
+
     @property
     def sql_body(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.sql_body)
+
+    @sql_body.setter
+    def sql_body(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "sql_body", value)
 
 
 class CreateOpClassItem(AstNode):
@@ -2788,25 +4406,49 @@ class CreateOpClassItem(AstNode):
     def itemtype(self) -> int:
         return self._pb.itemtype
 
+    @itemtype.setter
+    def itemtype(self, value: int) -> None:
+        _set_field(self._pb, "itemtype", value)
+
     @property
     def name(self) -> ObjectWithArgs | None:
         return _REGISTRY["ObjectWithArgs"](self._pb.name) if self._pb.HasField("name") else None
+
+    @name.setter
+    def name(self, value: ObjectWithArgs | None) -> None:
+        _set_field(self._pb, "name", value)
 
     @property
     def number(self) -> int:
         return self._pb.number
 
+    @number.setter
+    def number(self, value: int) -> None:
+        _set_field(self._pb, "number", value)
+
     @property
     def order_family(self) -> list[AstNode]:
         return _wrap_list(self._pb.order_family)
+
+    @order_family.setter
+    def order_family(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "order_family", value)
 
     @property
     def class_args(self) -> list[AstNode]:
         return _wrap_list(self._pb.class_args)
 
+    @class_args.setter
+    def class_args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "class_args", value)
+
     @property
     def storedtype(self) -> TypeName | None:
         return _REGISTRY["TypeName"](self._pb.storedtype) if self._pb.HasField("storedtype") else None
+
+    @storedtype.setter
+    def storedtype(self, value: TypeName | None) -> None:
+        _set_field(self._pb, "storedtype", value)
 
 
 class CreateOpClassStmt(AstNode):
@@ -2827,25 +4469,49 @@ class CreateOpClassStmt(AstNode):
     def opclassname(self) -> list[AstNode]:
         return _wrap_list(self._pb.opclassname)
 
+    @opclassname.setter
+    def opclassname(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "opclassname", value)
+
     @property
     def opfamilyname(self) -> list[AstNode]:
         return _wrap_list(self._pb.opfamilyname)
+
+    @opfamilyname.setter
+    def opfamilyname(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "opfamilyname", value)
 
     @property
     def amname(self) -> str:
         return self._pb.amname
 
+    @amname.setter
+    def amname(self, value: str) -> None:
+        _set_field(self._pb, "amname", value)
+
     @property
     def datatype(self) -> TypeName | None:
         return _REGISTRY["TypeName"](self._pb.datatype) if self._pb.HasField("datatype") else None
+
+    @datatype.setter
+    def datatype(self, value: TypeName | None) -> None:
+        _set_field(self._pb, "datatype", value)
 
     @property
     def items(self) -> list[AstNode]:
         return _wrap_list(self._pb.items)
 
+    @items.setter
+    def items(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "items", value)
+
     @property
     def is_default(self) -> bool:
         return self._pb.is_default
+
+    @is_default.setter
+    def is_default(self, value: bool) -> None:
+        _set_field(self._pb, "is_default", value)
 
 
 class CreateOpFamilyStmt(AstNode):
@@ -2862,9 +4528,17 @@ class CreateOpFamilyStmt(AstNode):
     def opfamilyname(self) -> list[AstNode]:
         return _wrap_list(self._pb.opfamilyname)
 
+    @opfamilyname.setter
+    def opfamilyname(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "opfamilyname", value)
+
     @property
     def amname(self) -> str:
         return self._pb.amname
+
+    @amname.setter
+    def amname(self, value: str) -> None:
+        _set_field(self._pb, "amname", value)
 
 
 class CreatePLangStmt(AstNode):
@@ -2885,25 +4559,49 @@ class CreatePLangStmt(AstNode):
     def replace(self) -> bool:
         return self._pb.replace
 
+    @replace.setter
+    def replace(self, value: bool) -> None:
+        _set_field(self._pb, "replace", value)
+
     @property
     def plname(self) -> str:
         return self._pb.plname
+
+    @plname.setter
+    def plname(self, value: str) -> None:
+        _set_field(self._pb, "plname", value)
 
     @property
     def plhandler(self) -> list[AstNode]:
         return _wrap_list(self._pb.plhandler)
 
+    @plhandler.setter
+    def plhandler(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "plhandler", value)
+
     @property
     def plinline(self) -> list[AstNode]:
         return _wrap_list(self._pb.plinline)
+
+    @plinline.setter
+    def plinline(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "plinline", value)
 
     @property
     def plvalidator(self) -> list[AstNode]:
         return _wrap_list(self._pb.plvalidator)
 
+    @plvalidator.setter
+    def plvalidator(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "plvalidator", value)
+
     @property
     def pltrusted(self) -> bool:
         return self._pb.pltrusted
+
+    @pltrusted.setter
+    def pltrusted(self, value: bool) -> None:
+        _set_field(self._pb, "pltrusted", value)
 
 
 class CreatePolicyStmt(AstNode):
@@ -2925,29 +4623,57 @@ class CreatePolicyStmt(AstNode):
     def policy_name(self) -> str:
         return self._pb.policy_name
 
+    @policy_name.setter
+    def policy_name(self, value: str) -> None:
+        _set_field(self._pb, "policy_name", value)
+
     @property
     def table(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.table) if self._pb.HasField("table") else None
+
+    @table.setter
+    def table(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "table", value)
 
     @property
     def cmd_name(self) -> str:
         return self._pb.cmd_name
 
+    @cmd_name.setter
+    def cmd_name(self, value: str) -> None:
+        _set_field(self._pb, "cmd_name", value)
+
     @property
     def permissive(self) -> bool:
         return self._pb.permissive
+
+    @permissive.setter
+    def permissive(self, value: bool) -> None:
+        _set_field(self._pb, "permissive", value)
 
     @property
     def roles(self) -> list[AstNode]:
         return _wrap_list(self._pb.roles)
 
+    @roles.setter
+    def roles(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "roles", value)
+
     @property
     def qual(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.qual)
 
+    @qual.setter
+    def qual(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "qual", value)
+
     @property
     def with_check(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.with_check)
+
+    @with_check.setter
+    def with_check(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "with_check", value)
 
 
 class CreatePublicationStmt(AstNode):
@@ -2966,17 +4692,33 @@ class CreatePublicationStmt(AstNode):
     def pubname(self) -> str:
         return self._pb.pubname
 
+    @pubname.setter
+    def pubname(self, value: str) -> None:
+        _set_field(self._pb, "pubname", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
     @property
     def pubobjects(self) -> list[AstNode]:
         return _wrap_list(self._pb.pubobjects)
 
+    @pubobjects.setter
+    def pubobjects(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "pubobjects", value)
+
     @property
     def for_all_tables(self) -> bool:
         return self._pb.for_all_tables
+
+    @for_all_tables.setter
+    def for_all_tables(self, value: bool) -> None:
+        _set_field(self._pb, "for_all_tables", value)
 
 
 class CreateRangeStmt(AstNode):
@@ -2993,9 +4735,17 @@ class CreateRangeStmt(AstNode):
     def type_name(self) -> list[AstNode]:
         return _wrap_list(self._pb.type_name)
 
+    @type_name.setter
+    def type_name(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "type_name", value)
+
     @property
     def params(self) -> list[AstNode]:
         return _wrap_list(self._pb.params)
+
+    @params.setter
+    def params(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "params", value)
 
 
 class CreateRoleStmt(AstNode):
@@ -3013,13 +4763,25 @@ class CreateRoleStmt(AstNode):
     def stmt_type(self) -> int:
         return self._pb.stmt_type
 
+    @stmt_type.setter
+    def stmt_type(self, value: int) -> None:
+        _set_field(self._pb, "stmt_type", value)
+
     @property
     def role(self) -> str:
         return self._pb.role
 
+    @role.setter
+    def role(self, value: str) -> None:
+        _set_field(self._pb, "role", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
 
 class CreateSchemaStmt(AstNode):
@@ -3038,17 +4800,33 @@ class CreateSchemaStmt(AstNode):
     def schemaname(self) -> str:
         return self._pb.schemaname
 
+    @schemaname.setter
+    def schemaname(self, value: str) -> None:
+        _set_field(self._pb, "schemaname", value)
+
     @property
     def authrole(self) -> RoleSpec | None:
         return _REGISTRY["RoleSpec"](self._pb.authrole) if self._pb.HasField("authrole") else None
+
+    @authrole.setter
+    def authrole(self, value: RoleSpec | None) -> None:
+        _set_field(self._pb, "authrole", value)
 
     @property
     def schema_elts(self) -> list[AstNode]:
         return _wrap_list(self._pb.schema_elts)
 
+    @schema_elts.setter
+    def schema_elts(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "schema_elts", value)
+
     @property
     def if_not_exists(self) -> bool:
         return self._pb.if_not_exists
+
+    @if_not_exists.setter
+    def if_not_exists(self, value: bool) -> None:
+        _set_field(self._pb, "if_not_exists", value)
 
 
 class CreateSeqStmt(AstNode):
@@ -3068,21 +4846,41 @@ class CreateSeqStmt(AstNode):
     def sequence(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.sequence) if self._pb.HasField("sequence") else None
 
+    @sequence.setter
+    def sequence(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "sequence", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
     @property
     def owner_id(self) -> int:
         return self._pb.owner_id
 
+    @owner_id.setter
+    def owner_id(self, value: int) -> None:
+        _set_field(self._pb, "owner_id", value)
+
     @property
     def for_identity(self) -> bool:
         return self._pb.for_identity
 
+    @for_identity.setter
+    def for_identity(self, value: bool) -> None:
+        _set_field(self._pb, "for_identity", value)
+
     @property
     def if_not_exists(self) -> bool:
         return self._pb.if_not_exists
+
+    @if_not_exists.setter
+    def if_not_exists(self, value: bool) -> None:
+        _set_field(self._pb, "if_not_exists", value)
 
 
 class CreateStatsStmt(AstNode):
@@ -3104,29 +4902,57 @@ class CreateStatsStmt(AstNode):
     def defnames(self) -> list[AstNode]:
         return _wrap_list(self._pb.defnames)
 
+    @defnames.setter
+    def defnames(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "defnames", value)
+
     @property
     def stat_types(self) -> list[AstNode]:
         return _wrap_list(self._pb.stat_types)
+
+    @stat_types.setter
+    def stat_types(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "stat_types", value)
 
     @property
     def exprs(self) -> list[AstNode]:
         return _wrap_list(self._pb.exprs)
 
+    @exprs.setter
+    def exprs(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "exprs", value)
+
     @property
     def relations(self) -> list[AstNode]:
         return _wrap_list(self._pb.relations)
+
+    @relations.setter
+    def relations(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "relations", value)
 
     @property
     def stxcomment(self) -> str:
         return self._pb.stxcomment
 
+    @stxcomment.setter
+    def stxcomment(self, value: str) -> None:
+        _set_field(self._pb, "stxcomment", value)
+
     @property
     def transformed(self) -> bool:
         return self._pb.transformed
 
+    @transformed.setter
+    def transformed(self, value: bool) -> None:
+        _set_field(self._pb, "transformed", value)
+
     @property
     def if_not_exists(self) -> bool:
         return self._pb.if_not_exists
+
+    @if_not_exists.setter
+    def if_not_exists(self, value: bool) -> None:
+        _set_field(self._pb, "if_not_exists", value)
 
 
 class CreateStmt(AstNode):
@@ -3154,53 +4980,105 @@ class CreateStmt(AstNode):
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
 
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
+
     @property
     def table_elts(self) -> list[AstNode]:
         return _wrap_list(self._pb.table_elts)
+
+    @table_elts.setter
+    def table_elts(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "table_elts", value)
 
     @property
     def inh_relations(self) -> list[AstNode]:
         return _wrap_list(self._pb.inh_relations)
 
+    @inh_relations.setter
+    def inh_relations(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "inh_relations", value)
+
     @property
     def partbound(self) -> PartitionBoundSpec | None:
         return _REGISTRY["PartitionBoundSpec"](self._pb.partbound) if self._pb.HasField("partbound") else None
+
+    @partbound.setter
+    def partbound(self, value: PartitionBoundSpec | None) -> None:
+        _set_field(self._pb, "partbound", value)
 
     @property
     def partspec(self) -> PartitionSpec | None:
         return _REGISTRY["PartitionSpec"](self._pb.partspec) if self._pb.HasField("partspec") else None
 
+    @partspec.setter
+    def partspec(self, value: PartitionSpec | None) -> None:
+        _set_field(self._pb, "partspec", value)
+
     @property
     def of_typename(self) -> TypeName | None:
         return _REGISTRY["TypeName"](self._pb.of_typename) if self._pb.HasField("of_typename") else None
+
+    @of_typename.setter
+    def of_typename(self, value: TypeName | None) -> None:
+        _set_field(self._pb, "of_typename", value)
 
     @property
     def constraints(self) -> list[AstNode]:
         return _wrap_list(self._pb.constraints)
 
+    @constraints.setter
+    def constraints(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "constraints", value)
+
     @property
     def nnconstraints(self) -> list[AstNode]:
         return _wrap_list(self._pb.nnconstraints)
+
+    @nnconstraints.setter
+    def nnconstraints(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "nnconstraints", value)
 
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
 
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
+
     @property
     def oncommit(self) -> int:
         return self._pb.oncommit
+
+    @oncommit.setter
+    def oncommit(self, value: int) -> None:
+        _set_field(self._pb, "oncommit", value)
 
     @property
     def tablespacename(self) -> str:
         return self._pb.tablespacename
 
+    @tablespacename.setter
+    def tablespacename(self, value: str) -> None:
+        _set_field(self._pb, "tablespacename", value)
+
     @property
     def access_method(self) -> str:
         return self._pb.access_method
 
+    @access_method.setter
+    def access_method(self, value: str) -> None:
+        _set_field(self._pb, "access_method", value)
+
     @property
     def if_not_exists(self) -> bool:
         return self._pb.if_not_exists
+
+    @if_not_exists.setter
+    def if_not_exists(self, value: bool) -> None:
+        _set_field(self._pb, "if_not_exists", value)
 
 
 class CreateSubscriptionStmt(AstNode):
@@ -3220,21 +5098,41 @@ class CreateSubscriptionStmt(AstNode):
     def subname(self) -> str:
         return self._pb.subname
 
+    @subname.setter
+    def subname(self, value: str) -> None:
+        _set_field(self._pb, "subname", value)
+
     @property
     def conninfo(self) -> str:
         return self._pb.conninfo
+
+    @conninfo.setter
+    def conninfo(self, value: str) -> None:
+        _set_field(self._pb, "conninfo", value)
 
     @property
     def publication(self) -> list[AstNode]:
         return _wrap_list(self._pb.publication)
 
+    @publication.setter
+    def publication(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "publication", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
 
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
+
     @property
     def conninfo_location(self) -> int:
         return self._pb.conninfo_location
+
+    @conninfo_location.setter
+    def conninfo_location(self, value: int) -> None:
+        _set_field(self._pb, "conninfo_location", value)
 
 
 class CreateTableAsStmt(AstNode):
@@ -3254,21 +5152,41 @@ class CreateTableAsStmt(AstNode):
     def query(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.query)
 
+    @query.setter
+    def query(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "query", value)
+
     @property
     def into(self) -> IntoClause | None:
         return _REGISTRY["IntoClause"](self._pb.into) if self._pb.HasField("into") else None
+
+    @into.setter
+    def into(self, value: IntoClause | None) -> None:
+        _set_field(self._pb, "into", value)
 
     @property
     def objtype(self) -> int:
         return self._pb.objtype
 
+    @objtype.setter
+    def objtype(self, value: int) -> None:
+        _set_field(self._pb, "objtype", value)
+
     @property
     def is_select_into(self) -> bool:
         return self._pb.is_select_into
 
+    @is_select_into.setter
+    def is_select_into(self, value: bool) -> None:
+        _set_field(self._pb, "is_select_into", value)
+
     @property
     def if_not_exists(self) -> bool:
         return self._pb.if_not_exists
+
+    @if_not_exists.setter
+    def if_not_exists(self, value: bool) -> None:
+        _set_field(self._pb, "if_not_exists", value)
 
 
 class CreateTableSpaceStmt(AstNode):
@@ -3286,17 +5204,33 @@ class CreateTableSpaceStmt(AstNode):
     def tablespacename(self) -> str:
         return self._pb.tablespacename
 
+    @tablespacename.setter
+    def tablespacename(self, value: str) -> None:
+        _set_field(self._pb, "tablespacename", value)
+
     @property
     def owner(self) -> RoleSpec | None:
         return _REGISTRY["RoleSpec"](self._pb.owner) if self._pb.HasField("owner") else None
+
+    @owner.setter
+    def owner(self, value: RoleSpec | None) -> None:
+        _set_field(self._pb, "owner", value)
 
     @property
     def location(self) -> str:
         return self._pb.location
 
+    @location.setter
+    def location(self, value: str) -> None:
+        _set_field(self._pb, "location", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
 
 class CreateTransformStmt(AstNode):
@@ -3316,21 +5250,41 @@ class CreateTransformStmt(AstNode):
     def replace(self) -> bool:
         return self._pb.replace
 
+    @replace.setter
+    def replace(self, value: bool) -> None:
+        _set_field(self._pb, "replace", value)
+
     @property
     def type_name(self) -> TypeName | None:
         return _REGISTRY["TypeName"](self._pb.type_name) if self._pb.HasField("type_name") else None
+
+    @type_name.setter
+    def type_name(self, value: TypeName | None) -> None:
+        _set_field(self._pb, "type_name", value)
 
     @property
     def lang(self) -> str:
         return self._pb.lang
 
+    @lang.setter
+    def lang(self, value: str) -> None:
+        _set_field(self._pb, "lang", value)
+
     @property
     def fromsql(self) -> ObjectWithArgs | None:
         return _REGISTRY["ObjectWithArgs"](self._pb.fromsql) if self._pb.HasField("fromsql") else None
 
+    @fromsql.setter
+    def fromsql(self, value: ObjectWithArgs | None) -> None:
+        _set_field(self._pb, "fromsql", value)
+
     @property
     def tosql(self) -> ObjectWithArgs | None:
         return _REGISTRY["ObjectWithArgs"](self._pb.tosql) if self._pb.HasField("tosql") else None
+
+    @tosql.setter
+    def tosql(self, value: ObjectWithArgs | None) -> None:
+        _set_field(self._pb, "tosql", value)
 
 
 class CreateTrigStmt(AstNode):
@@ -3360,61 +5314,121 @@ class CreateTrigStmt(AstNode):
     def replace(self) -> bool:
         return self._pb.replace
 
+    @replace.setter
+    def replace(self, value: bool) -> None:
+        _set_field(self._pb, "replace", value)
+
     @property
     def isconstraint(self) -> bool:
         return self._pb.isconstraint
+
+    @isconstraint.setter
+    def isconstraint(self, value: bool) -> None:
+        _set_field(self._pb, "isconstraint", value)
 
     @property
     def trigname(self) -> str:
         return self._pb.trigname
 
+    @trigname.setter
+    def trigname(self, value: str) -> None:
+        _set_field(self._pb, "trigname", value)
+
     @property
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
+
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
 
     @property
     def funcname(self) -> list[AstNode]:
         return _wrap_list(self._pb.funcname)
 
+    @funcname.setter
+    def funcname(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "funcname", value)
+
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
+
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
 
     @property
     def row(self) -> bool:
         return self._pb.row
 
+    @row.setter
+    def row(self, value: bool) -> None:
+        _set_field(self._pb, "row", value)
+
     @property
     def timing(self) -> int:
         return self._pb.timing
+
+    @timing.setter
+    def timing(self, value: int) -> None:
+        _set_field(self._pb, "timing", value)
 
     @property
     def events(self) -> int:
         return self._pb.events
 
+    @events.setter
+    def events(self, value: int) -> None:
+        _set_field(self._pb, "events", value)
+
     @property
     def columns(self) -> list[AstNode]:
         return _wrap_list(self._pb.columns)
+
+    @columns.setter
+    def columns(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "columns", value)
 
     @property
     def when_clause(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.when_clause)
 
+    @when_clause.setter
+    def when_clause(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "when_clause", value)
+
     @property
     def transition_rels(self) -> list[AstNode]:
         return _wrap_list(self._pb.transition_rels)
+
+    @transition_rels.setter
+    def transition_rels(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "transition_rels", value)
 
     @property
     def deferrable(self) -> bool:
         return self._pb.deferrable
 
+    @deferrable.setter
+    def deferrable(self, value: bool) -> None:
+        _set_field(self._pb, "deferrable", value)
+
     @property
     def initdeferred(self) -> bool:
         return self._pb.initdeferred
 
+    @initdeferred.setter
+    def initdeferred(self, value: bool) -> None:
+        _set_field(self._pb, "initdeferred", value)
+
     @property
     def constrrel(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.constrrel) if self._pb.HasField("constrrel") else None
+
+    @constrrel.setter
+    def constrrel(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "constrrel", value)
 
 
 class CreateUserMappingStmt(AstNode):
@@ -3433,17 +5447,33 @@ class CreateUserMappingStmt(AstNode):
     def user(self) -> RoleSpec | None:
         return _REGISTRY["RoleSpec"](self._pb.user) if self._pb.HasField("user") else None
 
+    @user.setter
+    def user(self, value: RoleSpec | None) -> None:
+        _set_field(self._pb, "user", value)
+
     @property
     def servername(self) -> str:
         return self._pb.servername
+
+    @servername.setter
+    def servername(self, value: str) -> None:
+        _set_field(self._pb, "servername", value)
 
     @property
     def if_not_exists(self) -> bool:
         return self._pb.if_not_exists
 
+    @if_not_exists.setter
+    def if_not_exists(self, value: bool) -> None:
+        _set_field(self._pb, "if_not_exists", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
 
 class CreatedbStmt(AstNode):
@@ -3460,9 +5490,17 @@ class CreatedbStmt(AstNode):
     def dbname(self) -> str:
         return self._pb.dbname
 
+    @dbname.setter
+    def dbname(self, value: str) -> None:
+        _set_field(self._pb, "dbname", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
 
 class CurrentOfExpr(AstNode):
@@ -3481,17 +5519,33 @@ class CurrentOfExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def cvarno(self) -> int:
         return self._pb.cvarno
+
+    @cvarno.setter
+    def cvarno(self, value: int) -> None:
+        _set_field(self._pb, "cvarno", value)
 
     @property
     def cursor_name(self) -> str:
         return self._pb.cursor_name
 
+    @cursor_name.setter
+    def cursor_name(self, value: str) -> None:
+        _set_field(self._pb, "cursor_name", value)
+
     @property
     def cursor_param(self) -> int:
         return self._pb.cursor_param
+
+    @cursor_param.setter
+    def cursor_param(self, value: int) -> None:
+        _set_field(self._pb, "cursor_param", value)
 
 
 class DeallocateStmt(AstNode):
@@ -3508,13 +5562,25 @@ class DeallocateStmt(AstNode):
     def name(self) -> str:
         return self._pb.name
 
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
+
     @property
     def isall(self) -> bool:
         return self._pb.isall
 
+    @isall.setter
+    def isall(self, value: bool) -> None:
+        _set_field(self._pb, "isall", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class DeclareCursorStmt(AstNode):
@@ -3532,13 +5598,25 @@ class DeclareCursorStmt(AstNode):
     def portalname(self) -> str:
         return self._pb.portalname
 
+    @portalname.setter
+    def portalname(self, value: str) -> None:
+        _set_field(self._pb, "portalname", value)
+
     @property
     def options(self) -> int:
         return self._pb.options
 
+    @options.setter
+    def options(self, value: int) -> None:
+        _set_field(self._pb, "options", value)
+
     @property
     def query(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.query)
+
+    @query.setter
+    def query(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "query", value)
 
 
 class DefElem(AstNode):
@@ -3558,25 +5636,49 @@ class DefElem(AstNode):
     def defnamespace(self) -> str:
         return self._pb.defnamespace
 
+    @defnamespace.setter
+    def defnamespace(self, value: str) -> None:
+        _set_field(self._pb, "defnamespace", value)
+
     @property
     def defname(self) -> str:
         return self._pb.defname
+
+    @defname.setter
+    def defname(self, value: str) -> None:
+        _set_field(self._pb, "defname", value)
 
     @property
     def arg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.arg)
 
+    @arg.setter
+    def arg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "arg", value)
+
     @property
     def defaction(self) -> int:
         return self._pb.defaction
+
+    @defaction.setter
+    def defaction(self, value: int) -> None:
+        _set_field(self._pb, "defaction", value)
 
     @property
     def location(self) -> int:
         return self._pb.location
 
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
+
     @property
     def arg_location(self) -> int:
         return self._pb.arg_location
+
+    @arg_location.setter
+    def arg_location(self, value: int) -> None:
+        _set_field(self._pb, "arg_location", value)
 
 
 class DefineStmt(AstNode):
@@ -3598,29 +5700,57 @@ class DefineStmt(AstNode):
     def kind(self) -> int:
         return self._pb.kind
 
+    @kind.setter
+    def kind(self, value: int) -> None:
+        _set_field(self._pb, "kind", value)
+
     @property
     def oldstyle(self) -> bool:
         return self._pb.oldstyle
+
+    @oldstyle.setter
+    def oldstyle(self, value: bool) -> None:
+        _set_field(self._pb, "oldstyle", value)
 
     @property
     def defnames(self) -> list[AstNode]:
         return _wrap_list(self._pb.defnames)
 
+    @defnames.setter
+    def defnames(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "defnames", value)
+
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
+
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
 
     @property
     def definition(self) -> list[AstNode]:
         return _wrap_list(self._pb.definition)
 
+    @definition.setter
+    def definition(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "definition", value)
+
     @property
     def if_not_exists(self) -> bool:
         return self._pb.if_not_exists
 
+    @if_not_exists.setter
+    def if_not_exists(self, value: bool) -> None:
+        _set_field(self._pb, "if_not_exists", value)
+
     @property
     def replace(self) -> bool:
         return self._pb.replace
+
+    @replace.setter
+    def replace(self, value: bool) -> None:
+        _set_field(self._pb, "replace", value)
 
 
 class DeleteStmt(AstNode):
@@ -3640,13 +5770,25 @@ class DeleteStmt(AstNode):
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
 
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
+
     @property
     def using_clause(self) -> list[AstNode]:
         return _wrap_list(self._pb.using_clause)
 
+    @using_clause.setter
+    def using_clause(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "using_clause", value)
+
     @property
     def where_clause(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.where_clause)
+
+    @where_clause.setter
+    def where_clause(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "where_clause", value)
 
     @property
     def returning_clause(self) -> ReturningClause | None:
@@ -3654,9 +5796,17 @@ class DeleteStmt(AstNode):
             _REGISTRY["ReturningClause"](self._pb.returning_clause) if self._pb.HasField("returning_clause") else None
         )
 
+    @returning_clause.setter
+    def returning_clause(self, value: ReturningClause | None) -> None:
+        _set_field(self._pb, "returning_clause", value)
+
     @property
     def with_clause(self) -> WithClause | None:
         return _REGISTRY["WithClause"](self._pb.with_clause) if self._pb.HasField("with_clause") else None
+
+    @with_clause.setter
+    def with_clause(self, value: WithClause | None) -> None:
+        _set_field(self._pb, "with_clause", value)
 
 
 class DiscardStmt(AstNode):
@@ -3669,6 +5819,10 @@ class DiscardStmt(AstNode):
     @property
     def target(self) -> int:
         return self._pb.target
+
+    @target.setter
+    def target(self, value: int) -> None:
+        _set_field(self._pb, "target", value)
 
 
 class DistinctExpr(AstNode):
@@ -3690,33 +5844,65 @@ class DistinctExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def opno(self) -> int:
         return self._pb.opno
+
+    @opno.setter
+    def opno(self, value: int) -> None:
+        _set_field(self._pb, "opno", value)
 
     @property
     def opresulttype(self) -> int:
         return self._pb.opresulttype
 
+    @opresulttype.setter
+    def opresulttype(self, value: int) -> None:
+        _set_field(self._pb, "opresulttype", value)
+
     @property
     def opretset(self) -> bool:
         return self._pb.opretset
+
+    @opretset.setter
+    def opretset(self, value: bool) -> None:
+        _set_field(self._pb, "opretset", value)
 
     @property
     def opcollid(self) -> int:
         return self._pb.opcollid
 
+    @opcollid.setter
+    def opcollid(self, value: int) -> None:
+        _set_field(self._pb, "opcollid", value)
+
     @property
     def inputcollid(self) -> int:
         return self._pb.inputcollid
+
+    @inputcollid.setter
+    def inputcollid(self, value: int) -> None:
+        _set_field(self._pb, "inputcollid", value)
 
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
 
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class DoStmt(AstNode):
@@ -3729,6 +5915,10 @@ class DoStmt(AstNode):
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
+
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
 
 
 class DropOwnedStmt(AstNode):
@@ -3745,9 +5935,17 @@ class DropOwnedStmt(AstNode):
     def roles(self) -> list[AstNode]:
         return _wrap_list(self._pb.roles)
 
+    @roles.setter
+    def roles(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "roles", value)
+
     @property
     def behavior(self) -> int:
         return self._pb.behavior
+
+    @behavior.setter
+    def behavior(self, value: int) -> None:
+        _set_field(self._pb, "behavior", value)
 
 
 class DropRoleStmt(AstNode):
@@ -3764,9 +5962,17 @@ class DropRoleStmt(AstNode):
     def roles(self) -> list[AstNode]:
         return _wrap_list(self._pb.roles)
 
+    @roles.setter
+    def roles(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "roles", value)
+
     @property
     def missing_ok(self) -> bool:
         return self._pb.missing_ok
+
+    @missing_ok.setter
+    def missing_ok(self, value: bool) -> None:
+        _set_field(self._pb, "missing_ok", value)
 
 
 class DropStmt(AstNode):
@@ -3786,21 +5992,41 @@ class DropStmt(AstNode):
     def objects(self) -> list[AstNode]:
         return _wrap_list(self._pb.objects)
 
+    @objects.setter
+    def objects(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "objects", value)
+
     @property
     def remove_type(self) -> int:
         return self._pb.remove_type
+
+    @remove_type.setter
+    def remove_type(self, value: int) -> None:
+        _set_field(self._pb, "remove_type", value)
 
     @property
     def behavior(self) -> int:
         return self._pb.behavior
 
+    @behavior.setter
+    def behavior(self, value: int) -> None:
+        _set_field(self._pb, "behavior", value)
+
     @property
     def missing_ok(self) -> bool:
         return self._pb.missing_ok
 
+    @missing_ok.setter
+    def missing_ok(self, value: bool) -> None:
+        _set_field(self._pb, "missing_ok", value)
+
     @property
     def concurrent(self) -> bool:
         return self._pb.concurrent
+
+    @concurrent.setter
+    def concurrent(self, value: bool) -> None:
+        _set_field(self._pb, "concurrent", value)
 
 
 class DropSubscriptionStmt(AstNode):
@@ -3818,13 +6044,25 @@ class DropSubscriptionStmt(AstNode):
     def subname(self) -> str:
         return self._pb.subname
 
+    @subname.setter
+    def subname(self, value: str) -> None:
+        _set_field(self._pb, "subname", value)
+
     @property
     def missing_ok(self) -> bool:
         return self._pb.missing_ok
 
+    @missing_ok.setter
+    def missing_ok(self, value: bool) -> None:
+        _set_field(self._pb, "missing_ok", value)
+
     @property
     def behavior(self) -> int:
         return self._pb.behavior
+
+    @behavior.setter
+    def behavior(self, value: int) -> None:
+        _set_field(self._pb, "behavior", value)
 
 
 class DropTableSpaceStmt(AstNode):
@@ -3841,9 +6079,17 @@ class DropTableSpaceStmt(AstNode):
     def tablespacename(self) -> str:
         return self._pb.tablespacename
 
+    @tablespacename.setter
+    def tablespacename(self, value: str) -> None:
+        _set_field(self._pb, "tablespacename", value)
+
     @property
     def missing_ok(self) -> bool:
         return self._pb.missing_ok
+
+    @missing_ok.setter
+    def missing_ok(self, value: bool) -> None:
+        _set_field(self._pb, "missing_ok", value)
 
 
 class DropUserMappingStmt(AstNode):
@@ -3861,13 +6107,25 @@ class DropUserMappingStmt(AstNode):
     def user(self) -> RoleSpec | None:
         return _REGISTRY["RoleSpec"](self._pb.user) if self._pb.HasField("user") else None
 
+    @user.setter
+    def user(self, value: RoleSpec | None) -> None:
+        _set_field(self._pb, "user", value)
+
     @property
     def servername(self) -> str:
         return self._pb.servername
 
+    @servername.setter
+    def servername(self, value: str) -> None:
+        _set_field(self._pb, "servername", value)
+
     @property
     def missing_ok(self) -> bool:
         return self._pb.missing_ok
+
+    @missing_ok.setter
+    def missing_ok(self, value: bool) -> None:
+        _set_field(self._pb, "missing_ok", value)
 
 
 class DropdbStmt(AstNode):
@@ -3885,13 +6143,25 @@ class DropdbStmt(AstNode):
     def dbname(self) -> str:
         return self._pb.dbname
 
+    @dbname.setter
+    def dbname(self, value: str) -> None:
+        _set_field(self._pb, "dbname", value)
+
     @property
     def missing_ok(self) -> bool:
         return self._pb.missing_ok
 
+    @missing_ok.setter
+    def missing_ok(self, value: bool) -> None:
+        _set_field(self._pb, "missing_ok", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
 
 class ExecuteStmt(AstNode):
@@ -3908,9 +6178,17 @@ class ExecuteStmt(AstNode):
     def name(self) -> str:
         return self._pb.name
 
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
+
     @property
     def params(self) -> list[AstNode]:
         return _wrap_list(self._pb.params)
+
+    @params.setter
+    def params(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "params", value)
 
 
 class ExplainStmt(AstNode):
@@ -3927,9 +6205,17 @@ class ExplainStmt(AstNode):
     def query(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.query)
 
+    @query.setter
+    def query(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "query", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
 
 class FetchStmt(AstNode):
@@ -3948,17 +6234,33 @@ class FetchStmt(AstNode):
     def direction(self) -> int:
         return self._pb.direction
 
+    @direction.setter
+    def direction(self, value: int) -> None:
+        _set_field(self._pb, "direction", value)
+
     @property
     def how_many(self) -> int:
         return self._pb.how_many
+
+    @how_many.setter
+    def how_many(self, value: int) -> None:
+        _set_field(self._pb, "how_many", value)
 
     @property
     def portalname(self) -> str:
         return self._pb.portalname
 
+    @portalname.setter
+    def portalname(self, value: str) -> None:
+        _set_field(self._pb, "portalname", value)
+
     @property
     def ismove(self) -> bool:
         return self._pb.ismove
+
+    @ismove.setter
+    def ismove(self, value: bool) -> None:
+        _set_field(self._pb, "ismove", value)
 
 
 class FieldSelect(AstNode):
@@ -3979,25 +6281,49 @@ class FieldSelect(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def arg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.arg)
+
+    @arg.setter
+    def arg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "arg", value)
 
     @property
     def fieldnum(self) -> int:
         return self._pb.fieldnum
 
+    @fieldnum.setter
+    def fieldnum(self, value: int) -> None:
+        _set_field(self._pb, "fieldnum", value)
+
     @property
     def resulttype(self) -> int:
         return self._pb.resulttype
+
+    @resulttype.setter
+    def resulttype(self, value: int) -> None:
+        _set_field(self._pb, "resulttype", value)
 
     @property
     def resulttypmod(self) -> int:
         return self._pb.resulttypmod
 
+    @resulttypmod.setter
+    def resulttypmod(self, value: int) -> None:
+        _set_field(self._pb, "resulttypmod", value)
+
     @property
     def resultcollid(self) -> int:
         return self._pb.resultcollid
+
+    @resultcollid.setter
+    def resultcollid(self, value: int) -> None:
+        _set_field(self._pb, "resultcollid", value)
 
 
 class FieldStore(AstNode):
@@ -4017,21 +6343,41 @@ class FieldStore(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def arg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.arg)
+
+    @arg.setter
+    def arg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "arg", value)
 
     @property
     def newvals(self) -> list[AstNode]:
         return _wrap_list(self._pb.newvals)
 
+    @newvals.setter
+    def newvals(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "newvals", value)
+
     @property
     def fieldnums(self) -> list[AstNode]:
         return _wrap_list(self._pb.fieldnums)
 
+    @fieldnums.setter
+    def fieldnums(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "fieldnums", value)
+
     @property
     def resulttype(self) -> int:
         return self._pb.resulttype
+
+    @resulttype.setter
+    def resulttype(self, value: int) -> None:
+        _set_field(self._pb, "resulttype", value)
 
 
 class Float(AstNode):
@@ -4044,6 +6390,10 @@ class Float(AstNode):
     @property
     def fval(self) -> str:
         return self._pb.fval
+
+    @fval.setter
+    def fval(self, value: str) -> None:
+        _set_field(self._pb, "fval", value)
 
 
 class FromExpr(AstNode):
@@ -4060,9 +6410,17 @@ class FromExpr(AstNode):
     def fromlist(self) -> list[AstNode]:
         return _wrap_list(self._pb.fromlist)
 
+    @fromlist.setter
+    def fromlist(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "fromlist", value)
+
     @property
     def quals(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.quals)
+
+    @quals.setter
+    def quals(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "quals", value)
 
 
 class FuncCall(AstNode):
@@ -4087,45 +6445,89 @@ class FuncCall(AstNode):
     def funcname(self) -> list[AstNode]:
         return _wrap_list(self._pb.funcname)
 
+    @funcname.setter
+    def funcname(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "funcname", value)
+
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
+
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
 
     @property
     def agg_order(self) -> list[AstNode]:
         return _wrap_list(self._pb.agg_order)
 
+    @agg_order.setter
+    def agg_order(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "agg_order", value)
+
     @property
     def agg_filter(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.agg_filter)
+
+    @agg_filter.setter
+    def agg_filter(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "agg_filter", value)
 
     @property
     def over(self) -> WindowDef | None:
         return _REGISTRY["WindowDef"](self._pb.over) if self._pb.HasField("over") else None
 
+    @over.setter
+    def over(self, value: WindowDef | None) -> None:
+        _set_field(self._pb, "over", value)
+
     @property
     def agg_within_group(self) -> bool:
         return self._pb.agg_within_group
+
+    @agg_within_group.setter
+    def agg_within_group(self, value: bool) -> None:
+        _set_field(self._pb, "agg_within_group", value)
 
     @property
     def agg_star(self) -> bool:
         return self._pb.agg_star
 
+    @agg_star.setter
+    def agg_star(self, value: bool) -> None:
+        _set_field(self._pb, "agg_star", value)
+
     @property
     def agg_distinct(self) -> bool:
         return self._pb.agg_distinct
+
+    @agg_distinct.setter
+    def agg_distinct(self, value: bool) -> None:
+        _set_field(self._pb, "agg_distinct", value)
 
     @property
     def func_variadic(self) -> bool:
         return self._pb.func_variadic
 
+    @func_variadic.setter
+    def func_variadic(self, value: bool) -> None:
+        _set_field(self._pb, "func_variadic", value)
+
     @property
     def funcformat(self) -> int:
         return self._pb.funcformat
 
+    @funcformat.setter
+    def funcformat(self, value: int) -> None:
+        _set_field(self._pb, "funcformat", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class FuncExpr(AstNode):
@@ -4149,41 +6551,81 @@ class FuncExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def funcid(self) -> int:
         return self._pb.funcid
+
+    @funcid.setter
+    def funcid(self, value: int) -> None:
+        _set_field(self._pb, "funcid", value)
 
     @property
     def funcresulttype(self) -> int:
         return self._pb.funcresulttype
 
+    @funcresulttype.setter
+    def funcresulttype(self, value: int) -> None:
+        _set_field(self._pb, "funcresulttype", value)
+
     @property
     def funcretset(self) -> bool:
         return self._pb.funcretset
+
+    @funcretset.setter
+    def funcretset(self, value: bool) -> None:
+        _set_field(self._pb, "funcretset", value)
 
     @property
     def funcvariadic(self) -> bool:
         return self._pb.funcvariadic
 
+    @funcvariadic.setter
+    def funcvariadic(self, value: bool) -> None:
+        _set_field(self._pb, "funcvariadic", value)
+
     @property
     def funcformat(self) -> int:
         return self._pb.funcformat
+
+    @funcformat.setter
+    def funcformat(self, value: int) -> None:
+        _set_field(self._pb, "funcformat", value)
 
     @property
     def funccollid(self) -> int:
         return self._pb.funccollid
 
+    @funccollid.setter
+    def funccollid(self, value: int) -> None:
+        _set_field(self._pb, "funccollid", value)
+
     @property
     def inputcollid(self) -> int:
         return self._pb.inputcollid
+
+    @inputcollid.setter
+    def inputcollid(self, value: int) -> None:
+        _set_field(self._pb, "inputcollid", value)
 
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
 
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class FunctionParameter(AstNode):
@@ -4202,21 +6644,41 @@ class FunctionParameter(AstNode):
     def name(self) -> str:
         return self._pb.name
 
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
+
     @property
     def arg_type(self) -> TypeName | None:
         return _REGISTRY["TypeName"](self._pb.arg_type) if self._pb.HasField("arg_type") else None
+
+    @arg_type.setter
+    def arg_type(self, value: TypeName | None) -> None:
+        _set_field(self._pb, "arg_type", value)
 
     @property
     def mode(self) -> int:
         return self._pb.mode
 
+    @mode.setter
+    def mode(self, value: int) -> None:
+        _set_field(self._pb, "mode", value)
+
     @property
     def defexpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.defexpr)
 
+    @defexpr.setter
+    def defexpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "defexpr", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class GrantRoleStmt(AstNode):
@@ -4237,25 +6699,49 @@ class GrantRoleStmt(AstNode):
     def granted_roles(self) -> list[AstNode]:
         return _wrap_list(self._pb.granted_roles)
 
+    @granted_roles.setter
+    def granted_roles(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "granted_roles", value)
+
     @property
     def grantee_roles(self) -> list[AstNode]:
         return _wrap_list(self._pb.grantee_roles)
+
+    @grantee_roles.setter
+    def grantee_roles(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "grantee_roles", value)
 
     @property
     def is_grant(self) -> bool:
         return self._pb.is_grant
 
+    @is_grant.setter
+    def is_grant(self, value: bool) -> None:
+        _set_field(self._pb, "is_grant", value)
+
     @property
     def opt(self) -> list[AstNode]:
         return _wrap_list(self._pb.opt)
+
+    @opt.setter
+    def opt(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "opt", value)
 
     @property
     def grantor(self) -> RoleSpec | None:
         return _REGISTRY["RoleSpec"](self._pb.grantor) if self._pb.HasField("grantor") else None
 
+    @grantor.setter
+    def grantor(self, value: RoleSpec | None) -> None:
+        _set_field(self._pb, "grantor", value)
+
     @property
     def behavior(self) -> int:
         return self._pb.behavior
+
+    @behavior.setter
+    def behavior(self, value: int) -> None:
+        _set_field(self._pb, "behavior", value)
 
 
 class GrantStmt(AstNode):
@@ -4279,37 +6765,73 @@ class GrantStmt(AstNode):
     def is_grant(self) -> bool:
         return self._pb.is_grant
 
+    @is_grant.setter
+    def is_grant(self, value: bool) -> None:
+        _set_field(self._pb, "is_grant", value)
+
     @property
     def targtype(self) -> int:
         return self._pb.targtype
+
+    @targtype.setter
+    def targtype(self, value: int) -> None:
+        _set_field(self._pb, "targtype", value)
 
     @property
     def objtype(self) -> int:
         return self._pb.objtype
 
+    @objtype.setter
+    def objtype(self, value: int) -> None:
+        _set_field(self._pb, "objtype", value)
+
     @property
     def objects(self) -> list[AstNode]:
         return _wrap_list(self._pb.objects)
+
+    @objects.setter
+    def objects(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "objects", value)
 
     @property
     def privileges(self) -> list[AstNode]:
         return _wrap_list(self._pb.privileges)
 
+    @privileges.setter
+    def privileges(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "privileges", value)
+
     @property
     def grantees(self) -> list[AstNode]:
         return _wrap_list(self._pb.grantees)
+
+    @grantees.setter
+    def grantees(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "grantees", value)
 
     @property
     def grant_option(self) -> bool:
         return self._pb.grant_option
 
+    @grant_option.setter
+    def grant_option(self, value: bool) -> None:
+        _set_field(self._pb, "grant_option", value)
+
     @property
     def grantor(self) -> RoleSpec | None:
         return _REGISTRY["RoleSpec"](self._pb.grantor) if self._pb.HasField("grantor") else None
 
+    @grantor.setter
+    def grantor(self, value: RoleSpec | None) -> None:
+        _set_field(self._pb, "grantor", value)
+
     @property
     def behavior(self) -> int:
         return self._pb.behavior
+
+    @behavior.setter
+    def behavior(self, value: int) -> None:
+        _set_field(self._pb, "behavior", value)
 
 
 class GroupingFunc(AstNode):
@@ -4328,21 +6850,41 @@ class GroupingFunc(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
+
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
 
     @property
     def refs(self) -> list[AstNode]:
         return _wrap_list(self._pb.refs)
 
+    @refs.setter
+    def refs(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "refs", value)
+
     @property
     def agglevelsup(self) -> int:
         return self._pb.agglevelsup
 
+    @agglevelsup.setter
+    def agglevelsup(self, value: int) -> None:
+        _set_field(self._pb, "agglevelsup", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class GroupingSet(AstNode):
@@ -4359,13 +6901,25 @@ class GroupingSet(AstNode):
     def kind(self) -> int:
         return self._pb.kind
 
+    @kind.setter
+    def kind(self, value: int) -> None:
+        _set_field(self._pb, "kind", value)
+
     @property
     def content(self) -> list[AstNode]:
         return _wrap_list(self._pb.content)
 
+    @content.setter
+    def content(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "content", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class ImportForeignSchemaStmt(AstNode):
@@ -4386,25 +6940,49 @@ class ImportForeignSchemaStmt(AstNode):
     def server_name(self) -> str:
         return self._pb.server_name
 
+    @server_name.setter
+    def server_name(self, value: str) -> None:
+        _set_field(self._pb, "server_name", value)
+
     @property
     def remote_schema(self) -> str:
         return self._pb.remote_schema
+
+    @remote_schema.setter
+    def remote_schema(self, value: str) -> None:
+        _set_field(self._pb, "remote_schema", value)
 
     @property
     def local_schema(self) -> str:
         return self._pb.local_schema
 
+    @local_schema.setter
+    def local_schema(self, value: str) -> None:
+        _set_field(self._pb, "local_schema", value)
+
     @property
     def list_type(self) -> int:
         return self._pb.list_type
+
+    @list_type.setter
+    def list_type(self, value: int) -> None:
+        _set_field(self._pb, "list_type", value)
 
     @property
     def table_list(self) -> list[AstNode]:
         return _wrap_list(self._pb.table_list)
 
+    @table_list.setter
+    def table_list(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "table_list", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
 
 class IndexElem(AstNode):
@@ -4427,33 +7005,65 @@ class IndexElem(AstNode):
     def name(self) -> str:
         return self._pb.name
 
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
+
     @property
     def expr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.expr)
+
+    @expr.setter
+    def expr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "expr", value)
 
     @property
     def indexcolname(self) -> str:
         return self._pb.indexcolname
 
+    @indexcolname.setter
+    def indexcolname(self, value: str) -> None:
+        _set_field(self._pb, "indexcolname", value)
+
     @property
     def collation(self) -> list[AstNode]:
         return _wrap_list(self._pb.collation)
+
+    @collation.setter
+    def collation(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "collation", value)
 
     @property
     def opclass(self) -> list[AstNode]:
         return _wrap_list(self._pb.opclass)
 
+    @opclass.setter
+    def opclass(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "opclass", value)
+
     @property
     def opclassopts(self) -> list[AstNode]:
         return _wrap_list(self._pb.opclassopts)
+
+    @opclassopts.setter
+    def opclassopts(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "opclassopts", value)
 
     @property
     def ordering(self) -> int:
         return self._pb.ordering
 
+    @ordering.setter
+    def ordering(self, value: int) -> None:
+        _set_field(self._pb, "ordering", value)
+
     @property
     def nulls_ordering(self) -> int:
         return self._pb.nulls_ordering
+
+    @nulls_ordering.setter
+    def nulls_ordering(self, value: int) -> None:
+        _set_field(self._pb, "nulls_ordering", value)
 
 
 class IndexStmt(AstNode):
@@ -4493,101 +7103,201 @@ class IndexStmt(AstNode):
     def idxname(self) -> str:
         return self._pb.idxname
 
+    @idxname.setter
+    def idxname(self, value: str) -> None:
+        _set_field(self._pb, "idxname", value)
+
     @property
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
+
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
 
     @property
     def access_method(self) -> str:
         return self._pb.access_method
 
+    @access_method.setter
+    def access_method(self, value: str) -> None:
+        _set_field(self._pb, "access_method", value)
+
     @property
     def table_space(self) -> str:
         return self._pb.table_space
+
+    @table_space.setter
+    def table_space(self, value: str) -> None:
+        _set_field(self._pb, "table_space", value)
 
     @property
     def index_params(self) -> list[AstNode]:
         return _wrap_list(self._pb.index_params)
 
+    @index_params.setter
+    def index_params(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "index_params", value)
+
     @property
     def index_including_params(self) -> list[AstNode]:
         return _wrap_list(self._pb.index_including_params)
+
+    @index_including_params.setter
+    def index_including_params(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "index_including_params", value)
 
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
 
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
+
     @property
     def where_clause(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.where_clause)
+
+    @where_clause.setter
+    def where_clause(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "where_clause", value)
 
     @property
     def exclude_op_names(self) -> list[AstNode]:
         return _wrap_list(self._pb.exclude_op_names)
 
+    @exclude_op_names.setter
+    def exclude_op_names(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "exclude_op_names", value)
+
     @property
     def idxcomment(self) -> str:
         return self._pb.idxcomment
+
+    @idxcomment.setter
+    def idxcomment(self, value: str) -> None:
+        _set_field(self._pb, "idxcomment", value)
 
     @property
     def index_oid(self) -> int:
         return self._pb.index_oid
 
+    @index_oid.setter
+    def index_oid(self, value: int) -> None:
+        _set_field(self._pb, "index_oid", value)
+
     @property
     def old_number(self) -> int:
         return self._pb.old_number
+
+    @old_number.setter
+    def old_number(self, value: int) -> None:
+        _set_field(self._pb, "old_number", value)
 
     @property
     def old_create_subid(self) -> int:
         return self._pb.old_create_subid
 
+    @old_create_subid.setter
+    def old_create_subid(self, value: int) -> None:
+        _set_field(self._pb, "old_create_subid", value)
+
     @property
     def old_first_relfilelocator_subid(self) -> int:
         return self._pb.old_first_relfilelocator_subid
+
+    @old_first_relfilelocator_subid.setter
+    def old_first_relfilelocator_subid(self, value: int) -> None:
+        _set_field(self._pb, "old_first_relfilelocator_subid", value)
 
     @property
     def unique(self) -> bool:
         return self._pb.unique
 
+    @unique.setter
+    def unique(self, value: bool) -> None:
+        _set_field(self._pb, "unique", value)
+
     @property
     def nulls_not_distinct(self) -> bool:
         return self._pb.nulls_not_distinct
+
+    @nulls_not_distinct.setter
+    def nulls_not_distinct(self, value: bool) -> None:
+        _set_field(self._pb, "nulls_not_distinct", value)
 
     @property
     def primary(self) -> bool:
         return self._pb.primary
 
+    @primary.setter
+    def primary(self, value: bool) -> None:
+        _set_field(self._pb, "primary", value)
+
     @property
     def isconstraint(self) -> bool:
         return self._pb.isconstraint
+
+    @isconstraint.setter
+    def isconstraint(self, value: bool) -> None:
+        _set_field(self._pb, "isconstraint", value)
 
     @property
     def iswithoutoverlaps(self) -> bool:
         return self._pb.iswithoutoverlaps
 
+    @iswithoutoverlaps.setter
+    def iswithoutoverlaps(self, value: bool) -> None:
+        _set_field(self._pb, "iswithoutoverlaps", value)
+
     @property
     def deferrable(self) -> bool:
         return self._pb.deferrable
+
+    @deferrable.setter
+    def deferrable(self, value: bool) -> None:
+        _set_field(self._pb, "deferrable", value)
 
     @property
     def initdeferred(self) -> bool:
         return self._pb.initdeferred
 
+    @initdeferred.setter
+    def initdeferred(self, value: bool) -> None:
+        _set_field(self._pb, "initdeferred", value)
+
     @property
     def transformed(self) -> bool:
         return self._pb.transformed
+
+    @transformed.setter
+    def transformed(self, value: bool) -> None:
+        _set_field(self._pb, "transformed", value)
 
     @property
     def concurrent(self) -> bool:
         return self._pb.concurrent
 
+    @concurrent.setter
+    def concurrent(self, value: bool) -> None:
+        _set_field(self._pb, "concurrent", value)
+
     @property
     def if_not_exists(self) -> bool:
         return self._pb.if_not_exists
 
+    @if_not_exists.setter
+    def if_not_exists(self, value: bool) -> None:
+        _set_field(self._pb, "if_not_exists", value)
+
     @property
     def reset_default_tblspc(self) -> bool:
         return self._pb.reset_default_tblspc
+
+    @reset_default_tblspc.setter
+    def reset_default_tblspc(self, value: bool) -> None:
+        _set_field(self._pb, "reset_default_tblspc", value)
 
 
 class InferClause(AstNode):
@@ -4605,17 +7315,33 @@ class InferClause(AstNode):
     def index_elems(self) -> list[AstNode]:
         return _wrap_list(self._pb.index_elems)
 
+    @index_elems.setter
+    def index_elems(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "index_elems", value)
+
     @property
     def where_clause(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.where_clause)
+
+    @where_clause.setter
+    def where_clause(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "where_clause", value)
 
     @property
     def conname(self) -> str:
         return self._pb.conname
 
+    @conname.setter
+    def conname(self, value: str) -> None:
+        _set_field(self._pb, "conname", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class InferenceElem(AstNode):
@@ -4634,17 +7360,33 @@ class InferenceElem(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def expr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.expr)
+
+    @expr.setter
+    def expr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "expr", value)
 
     @property
     def infercollid(self) -> int:
         return self._pb.infercollid
 
+    @infercollid.setter
+    def infercollid(self, value: int) -> None:
+        _set_field(self._pb, "infercollid", value)
+
     @property
     def inferopclass(self) -> int:
         return self._pb.inferopclass
+
+    @inferopclass.setter
+    def inferopclass(self, value: int) -> None:
+        _set_field(self._pb, "inferopclass", value)
 
 
 class InlineCodeBlock(AstNode):
@@ -4663,17 +7405,33 @@ class InlineCodeBlock(AstNode):
     def source_text(self) -> str:
         return self._pb.source_text
 
+    @source_text.setter
+    def source_text(self, value: str) -> None:
+        _set_field(self._pb, "source_text", value)
+
     @property
     def lang_oid(self) -> int:
         return self._pb.lang_oid
+
+    @lang_oid.setter
+    def lang_oid(self, value: int) -> None:
+        _set_field(self._pb, "lang_oid", value)
 
     @property
     def lang_is_trusted(self) -> bool:
         return self._pb.lang_is_trusted
 
+    @lang_is_trusted.setter
+    def lang_is_trusted(self, value: bool) -> None:
+        _set_field(self._pb, "lang_is_trusted", value)
+
     @property
     def atomic(self) -> bool:
         return self._pb.atomic
+
+    @atomic.setter
+    def atomic(self, value: bool) -> None:
+        _set_field(self._pb, "atomic", value)
 
 
 class InsertStmt(AstNode):
@@ -4695,13 +7453,25 @@ class InsertStmt(AstNode):
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
 
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
+
     @property
     def cols(self) -> list[AstNode]:
         return _wrap_list(self._pb.cols)
 
+    @cols.setter
+    def cols(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "cols", value)
+
     @property
     def select_stmt(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.select_stmt)
+
+    @select_stmt.setter
+    def select_stmt(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "select_stmt", value)
 
     @property
     def on_conflict_clause(self) -> OnConflictClause | None:
@@ -4711,19 +7481,35 @@ class InsertStmt(AstNode):
             else None
         )
 
+    @on_conflict_clause.setter
+    def on_conflict_clause(self, value: OnConflictClause | None) -> None:
+        _set_field(self._pb, "on_conflict_clause", value)
+
     @property
     def returning_clause(self) -> ReturningClause | None:
         return (
             _REGISTRY["ReturningClause"](self._pb.returning_clause) if self._pb.HasField("returning_clause") else None
         )
 
+    @returning_clause.setter
+    def returning_clause(self, value: ReturningClause | None) -> None:
+        _set_field(self._pb, "returning_clause", value)
+
     @property
     def with_clause(self) -> WithClause | None:
         return _REGISTRY["WithClause"](self._pb.with_clause) if self._pb.HasField("with_clause") else None
 
+    @with_clause.setter
+    def with_clause(self, value: WithClause | None) -> None:
+        _set_field(self._pb, "with_clause", value)
+
     @property
     def override(self) -> int:
         return self._pb.override
+
+    @override.setter
+    def override(self, value: int) -> None:
+        _set_field(self._pb, "override", value)
 
 
 class IntList(AstNode):
@@ -4737,6 +7523,10 @@ class IntList(AstNode):
     def items(self) -> list[AstNode]:
         return _wrap_list(self._pb.items)
 
+    @items.setter
+    def items(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "items", value)
+
 
 class Integer(AstNode):
     """Integer constant value."""
@@ -4748,6 +7538,10 @@ class Integer(AstNode):
     @property
     def ival(self) -> int:
         return self._pb.ival
+
+    @ival.setter
+    def ival(self, value: int) -> None:
+        _set_field(self._pb, "ival", value)
 
 
 class IntoClause(AstNode):
@@ -4770,33 +7564,65 @@ class IntoClause(AstNode):
     def rel(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.rel) if self._pb.HasField("rel") else None
 
+    @rel.setter
+    def rel(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "rel", value)
+
     @property
     def col_names(self) -> list[AstNode]:
         return _wrap_list(self._pb.col_names)
+
+    @col_names.setter
+    def col_names(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "col_names", value)
 
     @property
     def access_method(self) -> str:
         return self._pb.access_method
 
+    @access_method.setter
+    def access_method(self, value: str) -> None:
+        _set_field(self._pb, "access_method", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
     @property
     def on_commit(self) -> int:
         return self._pb.on_commit
 
+    @on_commit.setter
+    def on_commit(self, value: int) -> None:
+        _set_field(self._pb, "on_commit", value)
+
     @property
     def table_space_name(self) -> str:
         return self._pb.table_space_name
+
+    @table_space_name.setter
+    def table_space_name(self, value: str) -> None:
+        _set_field(self._pb, "table_space_name", value)
 
     @property
     def view_query(self) -> Query | None:
         return _REGISTRY["Query"](self._pb.view_query) if self._pb.HasField("view_query") else None
 
+    @view_query.setter
+    def view_query(self, value: Query | None) -> None:
+        _set_field(self._pb, "view_query", value)
+
     @property
     def skip_data(self) -> bool:
         return self._pb.skip_data
+
+    @skip_data.setter
+    def skip_data(self, value: bool) -> None:
+        _set_field(self._pb, "skip_data", value)
 
 
 class JoinExpr(AstNode):
@@ -4820,37 +7646,73 @@ class JoinExpr(AstNode):
     def jointype(self) -> int:
         return self._pb.jointype
 
+    @jointype.setter
+    def jointype(self, value: int) -> None:
+        _set_field(self._pb, "jointype", value)
+
     @property
     def is_natural(self) -> bool:
         return self._pb.is_natural
+
+    @is_natural.setter
+    def is_natural(self, value: bool) -> None:
+        _set_field(self._pb, "is_natural", value)
 
     @property
     def larg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.larg)
 
+    @larg.setter
+    def larg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "larg", value)
+
     @property
     def rarg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.rarg)
+
+    @rarg.setter
+    def rarg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "rarg", value)
 
     @property
     def using_clause(self) -> list[AstNode]:
         return _wrap_list(self._pb.using_clause)
 
+    @using_clause.setter
+    def using_clause(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "using_clause", value)
+
     @property
     def join_using_alias(self) -> Alias | None:
         return _REGISTRY["Alias"](self._pb.join_using_alias) if self._pb.HasField("join_using_alias") else None
+
+    @join_using_alias.setter
+    def join_using_alias(self, value: Alias | None) -> None:
+        _set_field(self._pb, "join_using_alias", value)
 
     @property
     def quals(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.quals)
 
+    @quals.setter
+    def quals(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "quals", value)
+
     @property
     def alias(self) -> Alias | None:
         return _REGISTRY["Alias"](self._pb.alias) if self._pb.HasField("alias") else None
 
+    @alias.setter
+    def alias(self, value: Alias | None) -> None:
+        _set_field(self._pb, "alias", value)
+
     @property
     def rtindex(self) -> int:
         return self._pb.rtindex
+
+    @rtindex.setter
+    def rtindex(self, value: int) -> None:
+        _set_field(self._pb, "rtindex", value)
 
 
 class JsonAggConstructor(AstNode):
@@ -4869,21 +7731,41 @@ class JsonAggConstructor(AstNode):
     def output(self) -> JsonOutput | None:
         return _REGISTRY["JsonOutput"](self._pb.output) if self._pb.HasField("output") else None
 
+    @output.setter
+    def output(self, value: JsonOutput | None) -> None:
+        _set_field(self._pb, "output", value)
+
     @property
     def agg_filter(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.agg_filter)
+
+    @agg_filter.setter
+    def agg_filter(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "agg_filter", value)
 
     @property
     def agg_order(self) -> list[AstNode]:
         return _wrap_list(self._pb.agg_order)
 
+    @agg_order.setter
+    def agg_order(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "agg_order", value)
+
     @property
     def over(self) -> WindowDef | None:
         return _REGISTRY["WindowDef"](self._pb.over) if self._pb.HasField("over") else None
 
+    @over.setter
+    def over(self, value: WindowDef | None) -> None:
+        _set_field(self._pb, "over", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class JsonArgument(AstNode):
@@ -4900,9 +7782,17 @@ class JsonArgument(AstNode):
     def val(self) -> JsonValueExpr | None:
         return _REGISTRY["JsonValueExpr"](self._pb.val) if self._pb.HasField("val") else None
 
+    @val.setter
+    def val(self, value: JsonValueExpr | None) -> None:
+        _set_field(self._pb, "val", value)
+
     @property
     def name(self) -> str:
         return self._pb.name
+
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
 
 
 class JsonArrayAgg(AstNode):
@@ -4920,13 +7810,25 @@ class JsonArrayAgg(AstNode):
     def constructor(self) -> JsonAggConstructor | None:
         return _REGISTRY["JsonAggConstructor"](self._pb.constructor) if self._pb.HasField("constructor") else None
 
+    @constructor.setter
+    def constructor(self, value: JsonAggConstructor | None) -> None:
+        _set_field(self._pb, "constructor", value)
+
     @property
     def arg(self) -> JsonValueExpr | None:
         return _REGISTRY["JsonValueExpr"](self._pb.arg) if self._pb.HasField("arg") else None
 
+    @arg.setter
+    def arg(self, value: JsonValueExpr | None) -> None:
+        _set_field(self._pb, "arg", value)
+
     @property
     def absent_on_null(self) -> bool:
         return self._pb.absent_on_null
+
+    @absent_on_null.setter
+    def absent_on_null(self, value: bool) -> None:
+        _set_field(self._pb, "absent_on_null", value)
 
 
 class JsonArrayConstructor(AstNode):
@@ -4944,17 +7846,33 @@ class JsonArrayConstructor(AstNode):
     def exprs(self) -> list[AstNode]:
         return _wrap_list(self._pb.exprs)
 
+    @exprs.setter
+    def exprs(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "exprs", value)
+
     @property
     def output(self) -> JsonOutput | None:
         return _REGISTRY["JsonOutput"](self._pb.output) if self._pb.HasField("output") else None
+
+    @output.setter
+    def output(self, value: JsonOutput | None) -> None:
+        _set_field(self._pb, "output", value)
 
     @property
     def absent_on_null(self) -> bool:
         return self._pb.absent_on_null
 
+    @absent_on_null.setter
+    def absent_on_null(self, value: bool) -> None:
+        _set_field(self._pb, "absent_on_null", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class JsonArrayQueryConstructor(AstNode):
@@ -4973,21 +7891,41 @@ class JsonArrayQueryConstructor(AstNode):
     def query(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.query)
 
+    @query.setter
+    def query(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "query", value)
+
     @property
     def output(self) -> JsonOutput | None:
         return _REGISTRY["JsonOutput"](self._pb.output) if self._pb.HasField("output") else None
+
+    @output.setter
+    def output(self, value: JsonOutput | None) -> None:
+        _set_field(self._pb, "output", value)
 
     @property
     def format(self) -> JsonFormat | None:
         return _REGISTRY["JsonFormat"](self._pb.format) if self._pb.HasField("format") else None
 
+    @format.setter
+    def format(self, value: JsonFormat | None) -> None:
+        _set_field(self._pb, "format", value)
+
     @property
     def absent_on_null(self) -> bool:
         return self._pb.absent_on_null
 
+    @absent_on_null.setter
+    def absent_on_null(self, value: bool) -> None:
+        _set_field(self._pb, "absent_on_null", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class JsonBehavior(AstNode):
@@ -5005,17 +7943,33 @@ class JsonBehavior(AstNode):
     def btype(self) -> int:
         return self._pb.btype
 
+    @btype.setter
+    def btype(self, value: int) -> None:
+        _set_field(self._pb, "btype", value)
+
     @property
     def expr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.expr)
+
+    @expr.setter
+    def expr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "expr", value)
 
     @property
     def coerce(self) -> bool:
         return self._pb.coerce
 
+    @coerce.setter
+    def coerce(self, value: bool) -> None:
+        _set_field(self._pb, "coerce", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class JsonConstructorExpr(AstNode):
@@ -5038,37 +7992,73 @@ class JsonConstructorExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def type(self) -> int:
         return self._pb.type
+
+    @type.setter
+    def type(self, value: int) -> None:
+        _set_field(self._pb, "type", value)
 
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
 
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
+
     @property
     def func(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.func)
+
+    @func.setter
+    def func(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "func", value)
 
     @property
     def coercion(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.coercion)
 
+    @coercion.setter
+    def coercion(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "coercion", value)
+
     @property
     def returning(self) -> JsonReturning | None:
         return _REGISTRY["JsonReturning"](self._pb.returning) if self._pb.HasField("returning") else None
+
+    @returning.setter
+    def returning(self, value: JsonReturning | None) -> None:
+        _set_field(self._pb, "returning", value)
 
     @property
     def absent_on_null(self) -> bool:
         return self._pb.absent_on_null
 
+    @absent_on_null.setter
+    def absent_on_null(self, value: bool) -> None:
+        _set_field(self._pb, "absent_on_null", value)
+
     @property
     def unique(self) -> bool:
         return self._pb.unique
 
+    @unique.setter
+    def unique(self, value: bool) -> None:
+        _set_field(self._pb, "unique", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class JsonExpr(AstNode):
@@ -5099,69 +8089,137 @@ class JsonExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def op(self) -> int:
         return self._pb.op
+
+    @op.setter
+    def op(self, value: int) -> None:
+        _set_field(self._pb, "op", value)
 
     @property
     def column_name(self) -> str:
         return self._pb.column_name
 
+    @column_name.setter
+    def column_name(self, value: str) -> None:
+        _set_field(self._pb, "column_name", value)
+
     @property
     def formatted_expr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.formatted_expr)
+
+    @formatted_expr.setter
+    def formatted_expr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "formatted_expr", value)
 
     @property
     def format(self) -> JsonFormat | None:
         return _REGISTRY["JsonFormat"](self._pb.format) if self._pb.HasField("format") else None
 
+    @format.setter
+    def format(self, value: JsonFormat | None) -> None:
+        _set_field(self._pb, "format", value)
+
     @property
     def path_spec(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.path_spec)
+
+    @path_spec.setter
+    def path_spec(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "path_spec", value)
 
     @property
     def returning(self) -> JsonReturning | None:
         return _REGISTRY["JsonReturning"](self._pb.returning) if self._pb.HasField("returning") else None
 
+    @returning.setter
+    def returning(self, value: JsonReturning | None) -> None:
+        _set_field(self._pb, "returning", value)
+
     @property
     def passing_names(self) -> list[AstNode]:
         return _wrap_list(self._pb.passing_names)
+
+    @passing_names.setter
+    def passing_names(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "passing_names", value)
 
     @property
     def passing_values(self) -> list[AstNode]:
         return _wrap_list(self._pb.passing_values)
 
+    @passing_values.setter
+    def passing_values(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "passing_values", value)
+
     @property
     def on_empty(self) -> JsonBehavior | None:
         return _REGISTRY["JsonBehavior"](self._pb.on_empty) if self._pb.HasField("on_empty") else None
+
+    @on_empty.setter
+    def on_empty(self, value: JsonBehavior | None) -> None:
+        _set_field(self._pb, "on_empty", value)
 
     @property
     def on_error(self) -> JsonBehavior | None:
         return _REGISTRY["JsonBehavior"](self._pb.on_error) if self._pb.HasField("on_error") else None
 
+    @on_error.setter
+    def on_error(self, value: JsonBehavior | None) -> None:
+        _set_field(self._pb, "on_error", value)
+
     @property
     def use_io_coercion(self) -> bool:
         return self._pb.use_io_coercion
+
+    @use_io_coercion.setter
+    def use_io_coercion(self, value: bool) -> None:
+        _set_field(self._pb, "use_io_coercion", value)
 
     @property
     def use_json_coercion(self) -> bool:
         return self._pb.use_json_coercion
 
+    @use_json_coercion.setter
+    def use_json_coercion(self, value: bool) -> None:
+        _set_field(self._pb, "use_json_coercion", value)
+
     @property
     def wrapper(self) -> int:
         return self._pb.wrapper
+
+    @wrapper.setter
+    def wrapper(self, value: int) -> None:
+        _set_field(self._pb, "wrapper", value)
 
     @property
     def omit_quotes(self) -> bool:
         return self._pb.omit_quotes
 
+    @omit_quotes.setter
+    def omit_quotes(self, value: bool) -> None:
+        _set_field(self._pb, "omit_quotes", value)
+
     @property
     def collation(self) -> int:
         return self._pb.collation
 
+    @collation.setter
+    def collation(self, value: int) -> None:
+        _set_field(self._pb, "collation", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class JsonFormat(AstNode):
@@ -5178,13 +8236,25 @@ class JsonFormat(AstNode):
     def format_type(self) -> int:
         return self._pb.format_type
 
+    @format_type.setter
+    def format_type(self, value: int) -> None:
+        _set_field(self._pb, "format_type", value)
+
     @property
     def encoding(self) -> int:
         return self._pb.encoding
 
+    @encoding.setter
+    def encoding(self, value: int) -> None:
+        _set_field(self._pb, "encoding", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class JsonFuncExpr(AstNode):
@@ -5209,45 +8279,89 @@ class JsonFuncExpr(AstNode):
     def op(self) -> int:
         return self._pb.op
 
+    @op.setter
+    def op(self, value: int) -> None:
+        _set_field(self._pb, "op", value)
+
     @property
     def column_name(self) -> str:
         return self._pb.column_name
+
+    @column_name.setter
+    def column_name(self, value: str) -> None:
+        _set_field(self._pb, "column_name", value)
 
     @property
     def context_item(self) -> JsonValueExpr | None:
         return _REGISTRY["JsonValueExpr"](self._pb.context_item) if self._pb.HasField("context_item") else None
 
+    @context_item.setter
+    def context_item(self, value: JsonValueExpr | None) -> None:
+        _set_field(self._pb, "context_item", value)
+
     @property
     def pathspec(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.pathspec)
+
+    @pathspec.setter
+    def pathspec(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "pathspec", value)
 
     @property
     def passing(self) -> list[AstNode]:
         return _wrap_list(self._pb.passing)
 
+    @passing.setter
+    def passing(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "passing", value)
+
     @property
     def output(self) -> JsonOutput | None:
         return _REGISTRY["JsonOutput"](self._pb.output) if self._pb.HasField("output") else None
+
+    @output.setter
+    def output(self, value: JsonOutput | None) -> None:
+        _set_field(self._pb, "output", value)
 
     @property
     def on_empty(self) -> JsonBehavior | None:
         return _REGISTRY["JsonBehavior"](self._pb.on_empty) if self._pb.HasField("on_empty") else None
 
+    @on_empty.setter
+    def on_empty(self, value: JsonBehavior | None) -> None:
+        _set_field(self._pb, "on_empty", value)
+
     @property
     def on_error(self) -> JsonBehavior | None:
         return _REGISTRY["JsonBehavior"](self._pb.on_error) if self._pb.HasField("on_error") else None
+
+    @on_error.setter
+    def on_error(self, value: JsonBehavior | None) -> None:
+        _set_field(self._pb, "on_error", value)
 
     @property
     def wrapper(self) -> int:
         return self._pb.wrapper
 
+    @wrapper.setter
+    def wrapper(self, value: int) -> None:
+        _set_field(self._pb, "wrapper", value)
+
     @property
     def quotes(self) -> int:
         return self._pb.quotes
 
+    @quotes.setter
+    def quotes(self, value: int) -> None:
+        _set_field(self._pb, "quotes", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class JsonIsPredicate(AstNode):
@@ -5266,21 +8380,41 @@ class JsonIsPredicate(AstNode):
     def expr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.expr)
 
+    @expr.setter
+    def expr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "expr", value)
+
     @property
     def format(self) -> JsonFormat | None:
         return _REGISTRY["JsonFormat"](self._pb.format) if self._pb.HasField("format") else None
+
+    @format.setter
+    def format(self, value: JsonFormat | None) -> None:
+        _set_field(self._pb, "format", value)
 
     @property
     def item_type(self) -> int:
         return self._pb.item_type
 
+    @item_type.setter
+    def item_type(self, value: int) -> None:
+        _set_field(self._pb, "item_type", value)
+
     @property
     def unique_keys(self) -> bool:
         return self._pb.unique_keys
 
+    @unique_keys.setter
+    def unique_keys(self, value: bool) -> None:
+        _set_field(self._pb, "unique_keys", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class JsonKeyValue(AstNode):
@@ -5297,9 +8431,17 @@ class JsonKeyValue(AstNode):
     def key(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.key)
 
+    @key.setter
+    def key(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "key", value)
+
     @property
     def value(self) -> JsonValueExpr | None:
         return _REGISTRY["JsonValueExpr"](self._pb.value) if self._pb.HasField("value") else None
+
+    @value.setter
+    def value(self, value: JsonValueExpr | None) -> None:
+        _set_field(self._pb, "value", value)
 
 
 class JsonObjectAgg(AstNode):
@@ -5318,17 +8460,33 @@ class JsonObjectAgg(AstNode):
     def constructor(self) -> JsonAggConstructor | None:
         return _REGISTRY["JsonAggConstructor"](self._pb.constructor) if self._pb.HasField("constructor") else None
 
+    @constructor.setter
+    def constructor(self, value: JsonAggConstructor | None) -> None:
+        _set_field(self._pb, "constructor", value)
+
     @property
     def arg(self) -> JsonKeyValue | None:
         return _REGISTRY["JsonKeyValue"](self._pb.arg) if self._pb.HasField("arg") else None
+
+    @arg.setter
+    def arg(self, value: JsonKeyValue | None) -> None:
+        _set_field(self._pb, "arg", value)
 
     @property
     def absent_on_null(self) -> bool:
         return self._pb.absent_on_null
 
+    @absent_on_null.setter
+    def absent_on_null(self, value: bool) -> None:
+        _set_field(self._pb, "absent_on_null", value)
+
     @property
     def unique(self) -> bool:
         return self._pb.unique
+
+    @unique.setter
+    def unique(self, value: bool) -> None:
+        _set_field(self._pb, "unique", value)
 
 
 class JsonObjectConstructor(AstNode):
@@ -5347,21 +8505,41 @@ class JsonObjectConstructor(AstNode):
     def exprs(self) -> list[AstNode]:
         return _wrap_list(self._pb.exprs)
 
+    @exprs.setter
+    def exprs(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "exprs", value)
+
     @property
     def output(self) -> JsonOutput | None:
         return _REGISTRY["JsonOutput"](self._pb.output) if self._pb.HasField("output") else None
+
+    @output.setter
+    def output(self, value: JsonOutput | None) -> None:
+        _set_field(self._pb, "output", value)
 
     @property
     def absent_on_null(self) -> bool:
         return self._pb.absent_on_null
 
+    @absent_on_null.setter
+    def absent_on_null(self, value: bool) -> None:
+        _set_field(self._pb, "absent_on_null", value)
+
     @property
     def unique(self) -> bool:
         return self._pb.unique
 
+    @unique.setter
+    def unique(self, value: bool) -> None:
+        _set_field(self._pb, "unique", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class JsonOutput(AstNode):
@@ -5378,9 +8556,17 @@ class JsonOutput(AstNode):
     def type_name(self) -> TypeName | None:
         return _REGISTRY["TypeName"](self._pb.type_name) if self._pb.HasField("type_name") else None
 
+    @type_name.setter
+    def type_name(self, value: TypeName | None) -> None:
+        _set_field(self._pb, "type_name", value)
+
     @property
     def returning(self) -> JsonReturning | None:
         return _REGISTRY["JsonReturning"](self._pb.returning) if self._pb.HasField("returning") else None
+
+    @returning.setter
+    def returning(self, value: JsonReturning | None) -> None:
+        _set_field(self._pb, "returning", value)
 
 
 class JsonParseExpr(AstNode):
@@ -5398,17 +8584,33 @@ class JsonParseExpr(AstNode):
     def expr(self) -> JsonValueExpr | None:
         return _REGISTRY["JsonValueExpr"](self._pb.expr) if self._pb.HasField("expr") else None
 
+    @expr.setter
+    def expr(self, value: JsonValueExpr | None) -> None:
+        _set_field(self._pb, "expr", value)
+
     @property
     def output(self) -> JsonOutput | None:
         return _REGISTRY["JsonOutput"](self._pb.output) if self._pb.HasField("output") else None
+
+    @output.setter
+    def output(self, value: JsonOutput | None) -> None:
+        _set_field(self._pb, "output", value)
 
     @property
     def unique_keys(self) -> bool:
         return self._pb.unique_keys
 
+    @unique_keys.setter
+    def unique_keys(self, value: bool) -> None:
+        _set_field(self._pb, "unique_keys", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class JsonReturning(AstNode):
@@ -5426,13 +8628,25 @@ class JsonReturning(AstNode):
     def format(self) -> JsonFormat | None:
         return _REGISTRY["JsonFormat"](self._pb.format) if self._pb.HasField("format") else None
 
+    @format.setter
+    def format(self, value: JsonFormat | None) -> None:
+        _set_field(self._pb, "format", value)
+
     @property
     def typid(self) -> int:
         return self._pb.typid
 
+    @typid.setter
+    def typid(self, value: int) -> None:
+        _set_field(self._pb, "typid", value)
+
     @property
     def typmod(self) -> int:
         return self._pb.typmod
+
+    @typmod.setter
+    def typmod(self, value: int) -> None:
+        _set_field(self._pb, "typmod", value)
 
 
 class JsonScalarExpr(AstNode):
@@ -5449,13 +8663,25 @@ class JsonScalarExpr(AstNode):
     def expr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.expr)
 
+    @expr.setter
+    def expr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "expr", value)
+
     @property
     def output(self) -> JsonOutput | None:
         return _REGISTRY["JsonOutput"](self._pb.output) if self._pb.HasField("output") else None
 
+    @output.setter
+    def output(self, value: JsonOutput | None) -> None:
+        _set_field(self._pb, "output", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class JsonSerializeExpr(AstNode):
@@ -5472,13 +8698,25 @@ class JsonSerializeExpr(AstNode):
     def expr(self) -> JsonValueExpr | None:
         return _REGISTRY["JsonValueExpr"](self._pb.expr) if self._pb.HasField("expr") else None
 
+    @expr.setter
+    def expr(self, value: JsonValueExpr | None) -> None:
+        _set_field(self._pb, "expr", value)
+
     @property
     def output(self) -> JsonOutput | None:
         return _REGISTRY["JsonOutput"](self._pb.output) if self._pb.HasField("output") else None
 
+    @output.setter
+    def output(self, value: JsonOutput | None) -> None:
+        _set_field(self._pb, "output", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class JsonTable(AstNode):
@@ -5500,33 +8738,65 @@ class JsonTable(AstNode):
     def context_item(self) -> JsonValueExpr | None:
         return _REGISTRY["JsonValueExpr"](self._pb.context_item) if self._pb.HasField("context_item") else None
 
+    @context_item.setter
+    def context_item(self, value: JsonValueExpr | None) -> None:
+        _set_field(self._pb, "context_item", value)
+
     @property
     def pathspec(self) -> JsonTablePathSpec | None:
         return _REGISTRY["JsonTablePathSpec"](self._pb.pathspec) if self._pb.HasField("pathspec") else None
+
+    @pathspec.setter
+    def pathspec(self, value: JsonTablePathSpec | None) -> None:
+        _set_field(self._pb, "pathspec", value)
 
     @property
     def passing(self) -> list[AstNode]:
         return _wrap_list(self._pb.passing)
 
+    @passing.setter
+    def passing(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "passing", value)
+
     @property
     def columns(self) -> list[AstNode]:
         return _wrap_list(self._pb.columns)
+
+    @columns.setter
+    def columns(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "columns", value)
 
     @property
     def on_error(self) -> JsonBehavior | None:
         return _REGISTRY["JsonBehavior"](self._pb.on_error) if self._pb.HasField("on_error") else None
 
+    @on_error.setter
+    def on_error(self, value: JsonBehavior | None) -> None:
+        _set_field(self._pb, "on_error", value)
+
     @property
     def alias(self) -> Alias | None:
         return _REGISTRY["Alias"](self._pb.alias) if self._pb.HasField("alias") else None
+
+    @alias.setter
+    def alias(self, value: Alias | None) -> None:
+        _set_field(self._pb, "alias", value)
 
     @property
     def lateral(self) -> bool:
         return self._pb.lateral
 
+    @lateral.setter
+    def lateral(self, value: bool) -> None:
+        _set_field(self._pb, "lateral", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class JsonTableColumn(AstNode):
@@ -5551,45 +8821,89 @@ class JsonTableColumn(AstNode):
     def coltype(self) -> int:
         return self._pb.coltype
 
+    @coltype.setter
+    def coltype(self, value: int) -> None:
+        _set_field(self._pb, "coltype", value)
+
     @property
     def name(self) -> str:
         return self._pb.name
+
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
 
     @property
     def type_name(self) -> TypeName | None:
         return _REGISTRY["TypeName"](self._pb.type_name) if self._pb.HasField("type_name") else None
 
+    @type_name.setter
+    def type_name(self, value: TypeName | None) -> None:
+        _set_field(self._pb, "type_name", value)
+
     @property
     def pathspec(self) -> JsonTablePathSpec | None:
         return _REGISTRY["JsonTablePathSpec"](self._pb.pathspec) if self._pb.HasField("pathspec") else None
+
+    @pathspec.setter
+    def pathspec(self, value: JsonTablePathSpec | None) -> None:
+        _set_field(self._pb, "pathspec", value)
 
     @property
     def format(self) -> JsonFormat | None:
         return _REGISTRY["JsonFormat"](self._pb.format) if self._pb.HasField("format") else None
 
+    @format.setter
+    def format(self, value: JsonFormat | None) -> None:
+        _set_field(self._pb, "format", value)
+
     @property
     def wrapper(self) -> int:
         return self._pb.wrapper
+
+    @wrapper.setter
+    def wrapper(self, value: int) -> None:
+        _set_field(self._pb, "wrapper", value)
 
     @property
     def quotes(self) -> int:
         return self._pb.quotes
 
+    @quotes.setter
+    def quotes(self, value: int) -> None:
+        _set_field(self._pb, "quotes", value)
+
     @property
     def columns(self) -> list[AstNode]:
         return _wrap_list(self._pb.columns)
+
+    @columns.setter
+    def columns(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "columns", value)
 
     @property
     def on_empty(self) -> JsonBehavior | None:
         return _REGISTRY["JsonBehavior"](self._pb.on_empty) if self._pb.HasField("on_empty") else None
 
+    @on_empty.setter
+    def on_empty(self, value: JsonBehavior | None) -> None:
+        _set_field(self._pb, "on_empty", value)
+
     @property
     def on_error(self) -> JsonBehavior | None:
         return _REGISTRY["JsonBehavior"](self._pb.on_error) if self._pb.HasField("on_error") else None
 
+    @on_error.setter
+    def on_error(self, value: JsonBehavior | None) -> None:
+        _set_field(self._pb, "on_error", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class JsonTablePath(AstNode):
@@ -5602,6 +8916,10 @@ class JsonTablePath(AstNode):
     @property
     def name(self) -> str:
         return self._pb.name
+
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
 
 
 class JsonTablePathScan(AstNode):
@@ -5622,25 +8940,49 @@ class JsonTablePathScan(AstNode):
     def plan(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.plan)
 
+    @plan.setter
+    def plan(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "plan", value)
+
     @property
     def path(self) -> JsonTablePath | None:
         return _REGISTRY["JsonTablePath"](self._pb.path) if self._pb.HasField("path") else None
+
+    @path.setter
+    def path(self, value: JsonTablePath | None) -> None:
+        _set_field(self._pb, "path", value)
 
     @property
     def error_on_error(self) -> bool:
         return self._pb.error_on_error
 
+    @error_on_error.setter
+    def error_on_error(self, value: bool) -> None:
+        _set_field(self._pb, "error_on_error", value)
+
     @property
     def child(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.child)
+
+    @child.setter
+    def child(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "child", value)
 
     @property
     def col_min(self) -> int:
         return self._pb.col_min
 
+    @col_min.setter
+    def col_min(self, value: int) -> None:
+        _set_field(self._pb, "col_min", value)
+
     @property
     def col_max(self) -> int:
         return self._pb.col_max
+
+    @col_max.setter
+    def col_max(self, value: int) -> None:
+        _set_field(self._pb, "col_max", value)
 
 
 class JsonTablePathSpec(AstNode):
@@ -5658,17 +9000,33 @@ class JsonTablePathSpec(AstNode):
     def string(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.string)
 
+    @string.setter
+    def string(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "string", value)
+
     @property
     def name(self) -> str:
         return self._pb.name
+
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
 
     @property
     def name_location(self) -> int:
         return self._pb.name_location
 
+    @name_location.setter
+    def name_location(self, value: int) -> None:
+        _set_field(self._pb, "name_location", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class JsonTableSiblingJoin(AstNode):
@@ -5686,13 +9044,25 @@ class JsonTableSiblingJoin(AstNode):
     def plan(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.plan)
 
+    @plan.setter
+    def plan(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "plan", value)
+
     @property
     def lplan(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.lplan)
 
+    @lplan.setter
+    def lplan(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "lplan", value)
+
     @property
     def rplan(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.rplan)
+
+    @rplan.setter
+    def rplan(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "rplan", value)
 
 
 class JsonValueExpr(AstNode):
@@ -5710,13 +9080,25 @@ class JsonValueExpr(AstNode):
     def raw_expr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.raw_expr)
 
+    @raw_expr.setter
+    def raw_expr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "raw_expr", value)
+
     @property
     def formatted_expr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.formatted_expr)
 
+    @formatted_expr.setter
+    def formatted_expr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "formatted_expr", value)
+
     @property
     def format(self) -> JsonFormat | None:
         return _REGISTRY["JsonFormat"](self._pb.format) if self._pb.HasField("format") else None
+
+    @format.setter
+    def format(self, value: JsonFormat | None) -> None:
+        _set_field(self._pb, "format", value)
 
 
 class List(AstNode):
@@ -5730,6 +9112,10 @@ class List(AstNode):
     def items(self) -> list[AstNode]:
         return _wrap_list(self._pb.items)
 
+    @items.setter
+    def items(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "items", value)
+
 
 class ListenStmt(AstNode):
     """``LISTEN`` statement for notification channels."""
@@ -5742,6 +9128,10 @@ class ListenStmt(AstNode):
     def conditionname(self) -> str:
         return self._pb.conditionname
 
+    @conditionname.setter
+    def conditionname(self, value: str) -> None:
+        _set_field(self._pb, "conditionname", value)
+
 
 class LoadStmt(AstNode):
     """``LOAD`` statement for loading shared libraries."""
@@ -5753,6 +9143,10 @@ class LoadStmt(AstNode):
     @property
     def filename(self) -> str:
         return self._pb.filename
+
+    @filename.setter
+    def filename(self, value: str) -> None:
+        _set_field(self._pb, "filename", value)
 
 
 class LockStmt(AstNode):
@@ -5770,13 +9164,25 @@ class LockStmt(AstNode):
     def relations(self) -> list[AstNode]:
         return _wrap_list(self._pb.relations)
 
+    @relations.setter
+    def relations(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "relations", value)
+
     @property
     def mode(self) -> int:
         return self._pb.mode
 
+    @mode.setter
+    def mode(self, value: int) -> None:
+        _set_field(self._pb, "mode", value)
+
     @property
     def nowait(self) -> bool:
         return self._pb.nowait
+
+    @nowait.setter
+    def nowait(self, value: bool) -> None:
+        _set_field(self._pb, "nowait", value)
 
 
 class LockingClause(AstNode):
@@ -5794,13 +9200,25 @@ class LockingClause(AstNode):
     def locked_rels(self) -> list[AstNode]:
         return _wrap_list(self._pb.locked_rels)
 
+    @locked_rels.setter
+    def locked_rels(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "locked_rels", value)
+
     @property
     def strength(self) -> int:
         return self._pb.strength
 
+    @strength.setter
+    def strength(self, value: int) -> None:
+        _set_field(self._pb, "strength", value)
+
     @property
     def wait_policy(self) -> int:
         return self._pb.wait_policy
+
+    @wait_policy.setter
+    def wait_policy(self, value: int) -> None:
+        _set_field(self._pb, "wait_policy", value)
 
 
 class MergeAction(AstNode):
@@ -5821,25 +9239,49 @@ class MergeAction(AstNode):
     def match_kind(self) -> int:
         return self._pb.match_kind
 
+    @match_kind.setter
+    def match_kind(self, value: int) -> None:
+        _set_field(self._pb, "match_kind", value)
+
     @property
     def command_type(self) -> int:
         return self._pb.command_type
+
+    @command_type.setter
+    def command_type(self, value: int) -> None:
+        _set_field(self._pb, "command_type", value)
 
     @property
     def override(self) -> int:
         return self._pb.override
 
+    @override.setter
+    def override(self, value: int) -> None:
+        _set_field(self._pb, "override", value)
+
     @property
     def qual(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.qual)
+
+    @qual.setter
+    def qual(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "qual", value)
 
     @property
     def target_list(self) -> list[AstNode]:
         return _wrap_list(self._pb.target_list)
 
+    @target_list.setter
+    def target_list(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "target_list", value)
+
     @property
     def update_colnos(self) -> list[AstNode]:
         return _wrap_list(self._pb.update_colnos)
+
+    @update_colnos.setter
+    def update_colnos(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "update_colnos", value)
 
 
 class MergeStmt(AstNode):
@@ -5860,17 +9302,33 @@ class MergeStmt(AstNode):
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
 
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
+
     @property
     def source_relation(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.source_relation)
+
+    @source_relation.setter
+    def source_relation(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "source_relation", value)
 
     @property
     def join_condition(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.join_condition)
 
+    @join_condition.setter
+    def join_condition(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "join_condition", value)
+
     @property
     def merge_when_clauses(self) -> list[AstNode]:
         return _wrap_list(self._pb.merge_when_clauses)
+
+    @merge_when_clauses.setter
+    def merge_when_clauses(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "merge_when_clauses", value)
 
     @property
     def returning_clause(self) -> ReturningClause | None:
@@ -5878,9 +9336,17 @@ class MergeStmt(AstNode):
             _REGISTRY["ReturningClause"](self._pb.returning_clause) if self._pb.HasField("returning_clause") else None
         )
 
+    @returning_clause.setter
+    def returning_clause(self, value: ReturningClause | None) -> None:
+        _set_field(self._pb, "returning_clause", value)
+
     @property
     def with_clause(self) -> WithClause | None:
         return _REGISTRY["WithClause"](self._pb.with_clause) if self._pb.HasField("with_clause") else None
+
+    @with_clause.setter
+    def with_clause(self, value: WithClause | None) -> None:
+        _set_field(self._pb, "with_clause", value)
 
 
 class MergeSupportFunc(AstNode):
@@ -5898,17 +9364,33 @@ class MergeSupportFunc(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def msftype(self) -> int:
         return self._pb.msftype
+
+    @msftype.setter
+    def msftype(self, value: int) -> None:
+        _set_field(self._pb, "msftype", value)
 
     @property
     def msfcollid(self) -> int:
         return self._pb.msfcollid
 
+    @msfcollid.setter
+    def msfcollid(self, value: int) -> None:
+        _set_field(self._pb, "msfcollid", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class MergeWhenClause(AstNode):
@@ -5929,25 +9411,49 @@ class MergeWhenClause(AstNode):
     def match_kind(self) -> int:
         return self._pb.match_kind
 
+    @match_kind.setter
+    def match_kind(self, value: int) -> None:
+        _set_field(self._pb, "match_kind", value)
+
     @property
     def command_type(self) -> int:
         return self._pb.command_type
+
+    @command_type.setter
+    def command_type(self, value: int) -> None:
+        _set_field(self._pb, "command_type", value)
 
     @property
     def override(self) -> int:
         return self._pb.override
 
+    @override.setter
+    def override(self, value: int) -> None:
+        _set_field(self._pb, "override", value)
+
     @property
     def condition(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.condition)
+
+    @condition.setter
+    def condition(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "condition", value)
 
     @property
     def target_list(self) -> list[AstNode]:
         return _wrap_list(self._pb.target_list)
 
+    @target_list.setter
+    def target_list(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "target_list", value)
+
     @property
     def values(self) -> list[AstNode]:
         return _wrap_list(self._pb.values)
+
+    @values.setter
+    def values(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "values", value)
 
 
 class MinMaxExpr(AstNode):
@@ -5968,29 +9474,57 @@ class MinMaxExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def minmaxtype(self) -> int:
         return self._pb.minmaxtype
+
+    @minmaxtype.setter
+    def minmaxtype(self, value: int) -> None:
+        _set_field(self._pb, "minmaxtype", value)
 
     @property
     def minmaxcollid(self) -> int:
         return self._pb.minmaxcollid
 
+    @minmaxcollid.setter
+    def minmaxcollid(self, value: int) -> None:
+        _set_field(self._pb, "minmaxcollid", value)
+
     @property
     def inputcollid(self) -> int:
         return self._pb.inputcollid
+
+    @inputcollid.setter
+    def inputcollid(self, value: int) -> None:
+        _set_field(self._pb, "inputcollid", value)
 
     @property
     def op(self) -> int:
         return self._pb.op
 
+    @op.setter
+    def op(self, value: int) -> None:
+        _set_field(self._pb, "op", value)
+
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
 
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class MultiAssignRef(AstNode):
@@ -6008,13 +9542,25 @@ class MultiAssignRef(AstNode):
     def source(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.source)
 
+    @source.setter
+    def source(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "source", value)
+
     @property
     def colno(self) -> int:
         return self._pb.colno
 
+    @colno.setter
+    def colno(self, value: int) -> None:
+        _set_field(self._pb, "colno", value)
+
     @property
     def ncolumns(self) -> int:
         return self._pb.ncolumns
+
+    @ncolumns.setter
+    def ncolumns(self, value: int) -> None:
+        _set_field(self._pb, "ncolumns", value)
 
 
 class NamedArgExpr(AstNode):
@@ -6033,21 +9579,41 @@ class NamedArgExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def arg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.arg)
+
+    @arg.setter
+    def arg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "arg", value)
 
     @property
     def name(self) -> str:
         return self._pb.name
 
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
+
     @property
     def argnumber(self) -> int:
         return self._pb.argnumber
 
+    @argnumber.setter
+    def argnumber(self, value: int) -> None:
+        _set_field(self._pb, "argnumber", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class NextValueExpr(AstNode):
@@ -6065,13 +9631,25 @@ class NextValueExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def seqid(self) -> int:
         return self._pb.seqid
 
+    @seqid.setter
+    def seqid(self, value: int) -> None:
+        _set_field(self._pb, "seqid", value)
+
     @property
     def type_id(self) -> int:
         return self._pb.type_id
+
+    @type_id.setter
+    def type_id(self, value: int) -> None:
+        _set_field(self._pb, "type_id", value)
 
 
 class NotifyStmt(AstNode):
@@ -6089,13 +9667,25 @@ class NotifyStmt(AstNode):
     def conditionname(self) -> str:
         return self._pb.conditionname
 
+    @conditionname.setter
+    def conditionname(self, value: str) -> None:
+        _set_field(self._pb, "conditionname", value)
+
     @property
     def payload(self) -> str:
         return self._pb.payload
 
+    @payload.setter
+    def payload(self, value: str) -> None:
+        _set_field(self._pb, "payload", value)
+
     @property
     def payload_location(self) -> int:
         return self._pb.payload_location
+
+    @payload_location.setter
+    def payload_location(self, value: int) -> None:
+        _set_field(self._pb, "payload_location", value)
 
 
 class NullIfExpr(AstNode):
@@ -6117,33 +9707,65 @@ class NullIfExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def opno(self) -> int:
         return self._pb.opno
+
+    @opno.setter
+    def opno(self, value: int) -> None:
+        _set_field(self._pb, "opno", value)
 
     @property
     def opresulttype(self) -> int:
         return self._pb.opresulttype
 
+    @opresulttype.setter
+    def opresulttype(self, value: int) -> None:
+        _set_field(self._pb, "opresulttype", value)
+
     @property
     def opretset(self) -> bool:
         return self._pb.opretset
+
+    @opretset.setter
+    def opretset(self, value: bool) -> None:
+        _set_field(self._pb, "opretset", value)
 
     @property
     def opcollid(self) -> int:
         return self._pb.opcollid
 
+    @opcollid.setter
+    def opcollid(self, value: int) -> None:
+        _set_field(self._pb, "opcollid", value)
+
     @property
     def inputcollid(self) -> int:
         return self._pb.inputcollid
+
+    @inputcollid.setter
+    def inputcollid(self, value: int) -> None:
+        _set_field(self._pb, "inputcollid", value)
 
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
 
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class NullTest(AstNode):
@@ -6162,21 +9784,41 @@ class NullTest(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def arg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.arg)
+
+    @arg.setter
+    def arg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "arg", value)
 
     @property
     def nulltesttype(self) -> int:
         return self._pb.nulltesttype
 
+    @nulltesttype.setter
+    def nulltesttype(self, value: int) -> None:
+        _set_field(self._pb, "nulltesttype", value)
+
     @property
     def argisrow(self) -> bool:
         return self._pb.argisrow
 
+    @argisrow.setter
+    def argisrow(self, value: bool) -> None:
+        _set_field(self._pb, "argisrow", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class ObjectWithArgs(AstNode):
@@ -6195,17 +9837,33 @@ class ObjectWithArgs(AstNode):
     def objname(self) -> list[AstNode]:
         return _wrap_list(self._pb.objname)
 
+    @objname.setter
+    def objname(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "objname", value)
+
     @property
     def objargs(self) -> list[AstNode]:
         return _wrap_list(self._pb.objargs)
+
+    @objargs.setter
+    def objargs(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "objargs", value)
 
     @property
     def objfuncargs(self) -> list[AstNode]:
         return _wrap_list(self._pb.objfuncargs)
 
+    @objfuncargs.setter
+    def objfuncargs(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "objfuncargs", value)
+
     @property
     def args_unspecified(self) -> bool:
         return self._pb.args_unspecified
+
+    @args_unspecified.setter
+    def args_unspecified(self, value: bool) -> None:
+        _set_field(self._pb, "args_unspecified", value)
 
 
 class OidList(AstNode):
@@ -6218,6 +9876,10 @@ class OidList(AstNode):
     @property
     def items(self) -> list[AstNode]:
         return _wrap_list(self._pb.items)
+
+    @items.setter
+    def items(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "items", value)
 
 
 class OnConflictClause(AstNode):
@@ -6236,21 +9898,41 @@ class OnConflictClause(AstNode):
     def action(self) -> int:
         return self._pb.action
 
+    @action.setter
+    def action(self, value: int) -> None:
+        _set_field(self._pb, "action", value)
+
     @property
     def infer(self) -> InferClause | None:
         return _REGISTRY["InferClause"](self._pb.infer) if self._pb.HasField("infer") else None
+
+    @infer.setter
+    def infer(self, value: InferClause | None) -> None:
+        _set_field(self._pb, "infer", value)
 
     @property
     def target_list(self) -> list[AstNode]:
         return _wrap_list(self._pb.target_list)
 
+    @target_list.setter
+    def target_list(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "target_list", value)
+
     @property
     def where_clause(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.where_clause)
 
+    @where_clause.setter
+    def where_clause(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "where_clause", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class OnConflictExpr(AstNode):
@@ -6273,33 +9955,65 @@ class OnConflictExpr(AstNode):
     def action(self) -> int:
         return self._pb.action
 
+    @action.setter
+    def action(self, value: int) -> None:
+        _set_field(self._pb, "action", value)
+
     @property
     def arbiter_elems(self) -> list[AstNode]:
         return _wrap_list(self._pb.arbiter_elems)
+
+    @arbiter_elems.setter
+    def arbiter_elems(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "arbiter_elems", value)
 
     @property
     def arbiter_where(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.arbiter_where)
 
+    @arbiter_where.setter
+    def arbiter_where(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "arbiter_where", value)
+
     @property
     def constraint(self) -> int:
         return self._pb.constraint
+
+    @constraint.setter
+    def constraint(self, value: int) -> None:
+        _set_field(self._pb, "constraint", value)
 
     @property
     def on_conflict_set(self) -> list[AstNode]:
         return _wrap_list(self._pb.on_conflict_set)
 
+    @on_conflict_set.setter
+    def on_conflict_set(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "on_conflict_set", value)
+
     @property
     def on_conflict_where(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.on_conflict_where)
+
+    @on_conflict_where.setter
+    def on_conflict_where(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "on_conflict_where", value)
 
     @property
     def excl_rel_index(self) -> int:
         return self._pb.excl_rel_index
 
+    @excl_rel_index.setter
+    def excl_rel_index(self, value: int) -> None:
+        _set_field(self._pb, "excl_rel_index", value)
+
     @property
     def excl_rel_tlist(self) -> list[AstNode]:
         return _wrap_list(self._pb.excl_rel_tlist)
+
+    @excl_rel_tlist.setter
+    def excl_rel_tlist(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "excl_rel_tlist", value)
 
 
 class OpExpr(AstNode):
@@ -6321,33 +10035,65 @@ class OpExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def opno(self) -> int:
         return self._pb.opno
+
+    @opno.setter
+    def opno(self, value: int) -> None:
+        _set_field(self._pb, "opno", value)
 
     @property
     def opresulttype(self) -> int:
         return self._pb.opresulttype
 
+    @opresulttype.setter
+    def opresulttype(self, value: int) -> None:
+        _set_field(self._pb, "opresulttype", value)
+
     @property
     def opretset(self) -> bool:
         return self._pb.opretset
+
+    @opretset.setter
+    def opretset(self, value: bool) -> None:
+        _set_field(self._pb, "opretset", value)
 
     @property
     def opcollid(self) -> int:
         return self._pb.opcollid
 
+    @opcollid.setter
+    def opcollid(self, value: int) -> None:
+        _set_field(self._pb, "opcollid", value)
+
     @property
     def inputcollid(self) -> int:
         return self._pb.inputcollid
+
+    @inputcollid.setter
+    def inputcollid(self, value: int) -> None:
+        _set_field(self._pb, "inputcollid", value)
 
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
 
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class PLAssignStmt(AstNode):
@@ -6366,21 +10112,41 @@ class PLAssignStmt(AstNode):
     def name(self) -> str:
         return self._pb.name
 
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
+
     @property
     def indirection(self) -> list[AstNode]:
         return _wrap_list(self._pb.indirection)
+
+    @indirection.setter
+    def indirection(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "indirection", value)
 
     @property
     def nnames(self) -> int:
         return self._pb.nnames
 
+    @nnames.setter
+    def nnames(self, value: int) -> None:
+        _set_field(self._pb, "nnames", value)
+
     @property
     def val(self) -> SelectStmt | None:
         return _REGISTRY["SelectStmt"](self._pb.val) if self._pb.HasField("val") else None
 
+    @val.setter
+    def val(self, value: SelectStmt | None) -> None:
+        _set_field(self._pb, "val", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class Param(AstNode):
@@ -6401,29 +10167,57 @@ class Param(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def paramkind(self) -> int:
         return self._pb.paramkind
+
+    @paramkind.setter
+    def paramkind(self, value: int) -> None:
+        _set_field(self._pb, "paramkind", value)
 
     @property
     def paramid(self) -> int:
         return self._pb.paramid
 
+    @paramid.setter
+    def paramid(self, value: int) -> None:
+        _set_field(self._pb, "paramid", value)
+
     @property
     def paramtype(self) -> int:
         return self._pb.paramtype
+
+    @paramtype.setter
+    def paramtype(self, value: int) -> None:
+        _set_field(self._pb, "paramtype", value)
 
     @property
     def paramtypmod(self) -> int:
         return self._pb.paramtypmod
 
+    @paramtypmod.setter
+    def paramtypmod(self, value: int) -> None:
+        _set_field(self._pb, "paramtypmod", value)
+
     @property
     def paramcollid(self) -> int:
         return self._pb.paramcollid
 
+    @paramcollid.setter
+    def paramcollid(self, value: int) -> None:
+        _set_field(self._pb, "paramcollid", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class ParamRef(AstNode):
@@ -6437,9 +10231,17 @@ class ParamRef(AstNode):
     def number(self) -> int:
         return self._pb.number
 
+    @number.setter
+    def number(self, value: int) -> None:
+        _set_field(self._pb, "number", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class ParseResult(AstNode):
@@ -6456,9 +10258,17 @@ class ParseResult(AstNode):
     def version(self) -> int:
         return self._pb.version
 
+    @version.setter
+    def version(self, value: int) -> None:
+        _set_field(self._pb, "version", value)
+
     @property
     def stmts(self) -> list[RawStmt]:
         return [_REGISTRY["RawStmt"](item) for item in self._pb.stmts]
+
+    @stmts.setter
+    def stmts(self, value: Iterable[RawStmt]) -> None:
+        _set_field(self._pb, "stmts", value)
 
 
 class PartitionBoundSpec(AstNode):
@@ -6480,33 +10290,65 @@ class PartitionBoundSpec(AstNode):
     def strategy(self) -> str:
         return self._pb.strategy
 
+    @strategy.setter
+    def strategy(self, value: str) -> None:
+        _set_field(self._pb, "strategy", value)
+
     @property
     def is_default(self) -> bool:
         return self._pb.is_default
+
+    @is_default.setter
+    def is_default(self, value: bool) -> None:
+        _set_field(self._pb, "is_default", value)
 
     @property
     def modulus(self) -> int:
         return self._pb.modulus
 
+    @modulus.setter
+    def modulus(self, value: int) -> None:
+        _set_field(self._pb, "modulus", value)
+
     @property
     def remainder(self) -> int:
         return self._pb.remainder
+
+    @remainder.setter
+    def remainder(self, value: int) -> None:
+        _set_field(self._pb, "remainder", value)
 
     @property
     def listdatums(self) -> list[AstNode]:
         return _wrap_list(self._pb.listdatums)
 
+    @listdatums.setter
+    def listdatums(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "listdatums", value)
+
     @property
     def lowerdatums(self) -> list[AstNode]:
         return _wrap_list(self._pb.lowerdatums)
+
+    @lowerdatums.setter
+    def lowerdatums(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "lowerdatums", value)
 
     @property
     def upperdatums(self) -> list[AstNode]:
         return _wrap_list(self._pb.upperdatums)
 
+    @upperdatums.setter
+    def upperdatums(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "upperdatums", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class PartitionCmd(AstNode):
@@ -6524,13 +10366,25 @@ class PartitionCmd(AstNode):
     def name(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.name) if self._pb.HasField("name") else None
 
+    @name.setter
+    def name(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "name", value)
+
     @property
     def bound(self) -> PartitionBoundSpec | None:
         return _REGISTRY["PartitionBoundSpec"](self._pb.bound) if self._pb.HasField("bound") else None
 
+    @bound.setter
+    def bound(self, value: PartitionBoundSpec | None) -> None:
+        _set_field(self._pb, "bound", value)
+
     @property
     def concurrent(self) -> bool:
         return self._pb.concurrent
+
+    @concurrent.setter
+    def concurrent(self, value: bool) -> None:
+        _set_field(self._pb, "concurrent", value)
 
 
 class PartitionElem(AstNode):
@@ -6549,21 +10403,41 @@ class PartitionElem(AstNode):
     def name(self) -> str:
         return self._pb.name
 
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
+
     @property
     def expr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.expr)
+
+    @expr.setter
+    def expr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "expr", value)
 
     @property
     def collation(self) -> list[AstNode]:
         return _wrap_list(self._pb.collation)
 
+    @collation.setter
+    def collation(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "collation", value)
+
     @property
     def opclass(self) -> list[AstNode]:
         return _wrap_list(self._pb.opclass)
 
+    @opclass.setter
+    def opclass(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "opclass", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class PartitionRangeDatum(AstNode):
@@ -6580,13 +10454,25 @@ class PartitionRangeDatum(AstNode):
     def kind(self) -> int:
         return self._pb.kind
 
+    @kind.setter
+    def kind(self, value: int) -> None:
+        _set_field(self._pb, "kind", value)
+
     @property
     def value(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.value)
 
+    @value.setter
+    def value(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "value", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class PartitionSpec(AstNode):
@@ -6603,13 +10489,25 @@ class PartitionSpec(AstNode):
     def strategy(self) -> int:
         return self._pb.strategy
 
+    @strategy.setter
+    def strategy(self, value: int) -> None:
+        _set_field(self._pb, "strategy", value)
+
     @property
     def part_params(self) -> list[AstNode]:
         return _wrap_list(self._pb.part_params)
 
+    @part_params.setter
+    def part_params(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "part_params", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class PrepareStmt(AstNode):
@@ -6627,13 +10525,25 @@ class PrepareStmt(AstNode):
     def name(self) -> str:
         return self._pb.name
 
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
+
     @property
     def argtypes(self) -> list[AstNode]:
         return _wrap_list(self._pb.argtypes)
 
+    @argtypes.setter
+    def argtypes(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "argtypes", value)
+
     @property
     def query(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.query)
+
+    @query.setter
+    def query(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "query", value)
 
 
 class PublicationObjSpec(AstNode):
@@ -6651,17 +10561,33 @@ class PublicationObjSpec(AstNode):
     def pubobjtype(self) -> int:
         return self._pb.pubobjtype
 
+    @pubobjtype.setter
+    def pubobjtype(self, value: int) -> None:
+        _set_field(self._pb, "pubobjtype", value)
+
     @property
     def name(self) -> str:
         return self._pb.name
+
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
 
     @property
     def pubtable(self) -> PublicationTable | None:
         return _REGISTRY["PublicationTable"](self._pb.pubtable) if self._pb.HasField("pubtable") else None
 
+    @pubtable.setter
+    def pubtable(self, value: PublicationTable | None) -> None:
+        _set_field(self._pb, "pubtable", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class PublicationTable(AstNode):
@@ -6679,13 +10605,25 @@ class PublicationTable(AstNode):
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
 
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
+
     @property
     def where_clause(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.where_clause)
 
+    @where_clause.setter
+    def where_clause(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "where_clause", value)
+
     @property
     def columns(self) -> list[AstNode]:
         return _wrap_list(self._pb.columns)
+
+    @columns.setter
+    def columns(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "columns", value)
 
 
 class Query(AstNode):
@@ -6743,181 +10681,361 @@ class Query(AstNode):
     def command_type(self) -> int:
         return self._pb.command_type
 
+    @command_type.setter
+    def command_type(self, value: int) -> None:
+        _set_field(self._pb, "command_type", value)
+
     @property
     def query_source(self) -> int:
         return self._pb.query_source
+
+    @query_source.setter
+    def query_source(self, value: int) -> None:
+        _set_field(self._pb, "query_source", value)
 
     @property
     def can_set_tag(self) -> bool:
         return self._pb.can_set_tag
 
+    @can_set_tag.setter
+    def can_set_tag(self, value: bool) -> None:
+        _set_field(self._pb, "can_set_tag", value)
+
     @property
     def utility_stmt(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.utility_stmt)
+
+    @utility_stmt.setter
+    def utility_stmt(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "utility_stmt", value)
 
     @property
     def result_relation(self) -> int:
         return self._pb.result_relation
 
+    @result_relation.setter
+    def result_relation(self, value: int) -> None:
+        _set_field(self._pb, "result_relation", value)
+
     @property
     def has_aggs(self) -> bool:
         return self._pb.has_aggs
+
+    @has_aggs.setter
+    def has_aggs(self, value: bool) -> None:
+        _set_field(self._pb, "has_aggs", value)
 
     @property
     def has_window_funcs(self) -> bool:
         return self._pb.has_window_funcs
 
+    @has_window_funcs.setter
+    def has_window_funcs(self, value: bool) -> None:
+        _set_field(self._pb, "has_window_funcs", value)
+
     @property
     def has_target_srfs(self) -> bool:
         return self._pb.has_target_srfs
+
+    @has_target_srfs.setter
+    def has_target_srfs(self, value: bool) -> None:
+        _set_field(self._pb, "has_target_srfs", value)
 
     @property
     def has_sub_links(self) -> bool:
         return self._pb.has_sub_links
 
+    @has_sub_links.setter
+    def has_sub_links(self, value: bool) -> None:
+        _set_field(self._pb, "has_sub_links", value)
+
     @property
     def has_distinct_on(self) -> bool:
         return self._pb.has_distinct_on
+
+    @has_distinct_on.setter
+    def has_distinct_on(self, value: bool) -> None:
+        _set_field(self._pb, "has_distinct_on", value)
 
     @property
     def has_recursive(self) -> bool:
         return self._pb.has_recursive
 
+    @has_recursive.setter
+    def has_recursive(self, value: bool) -> None:
+        _set_field(self._pb, "has_recursive", value)
+
     @property
     def has_modifying_cte(self) -> bool:
         return self._pb.has_modifying_cte
+
+    @has_modifying_cte.setter
+    def has_modifying_cte(self, value: bool) -> None:
+        _set_field(self._pb, "has_modifying_cte", value)
 
     @property
     def has_for_update(self) -> bool:
         return self._pb.has_for_update
 
+    @has_for_update.setter
+    def has_for_update(self, value: bool) -> None:
+        _set_field(self._pb, "has_for_update", value)
+
     @property
     def has_row_security(self) -> bool:
         return self._pb.has_row_security
+
+    @has_row_security.setter
+    def has_row_security(self, value: bool) -> None:
+        _set_field(self._pb, "has_row_security", value)
 
     @property
     def has_group_rte(self) -> bool:
         return self._pb.has_group_rte
 
+    @has_group_rte.setter
+    def has_group_rte(self, value: bool) -> None:
+        _set_field(self._pb, "has_group_rte", value)
+
     @property
     def is_return(self) -> bool:
         return self._pb.is_return
+
+    @is_return.setter
+    def is_return(self, value: bool) -> None:
+        _set_field(self._pb, "is_return", value)
 
     @property
     def cte_list(self) -> list[AstNode]:
         return _wrap_list(self._pb.cte_list)
 
+    @cte_list.setter
+    def cte_list(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "cte_list", value)
+
     @property
     def rtable(self) -> list[AstNode]:
         return _wrap_list(self._pb.rtable)
+
+    @rtable.setter
+    def rtable(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "rtable", value)
 
     @property
     def rteperminfos(self) -> list[AstNode]:
         return _wrap_list(self._pb.rteperminfos)
 
+    @rteperminfos.setter
+    def rteperminfos(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "rteperminfos", value)
+
     @property
     def jointree(self) -> FromExpr | None:
         return _REGISTRY["FromExpr"](self._pb.jointree) if self._pb.HasField("jointree") else None
+
+    @jointree.setter
+    def jointree(self, value: FromExpr | None) -> None:
+        _set_field(self._pb, "jointree", value)
 
     @property
     def merge_action_list(self) -> list[AstNode]:
         return _wrap_list(self._pb.merge_action_list)
 
+    @merge_action_list.setter
+    def merge_action_list(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "merge_action_list", value)
+
     @property
     def merge_target_relation(self) -> int:
         return self._pb.merge_target_relation
+
+    @merge_target_relation.setter
+    def merge_target_relation(self, value: int) -> None:
+        _set_field(self._pb, "merge_target_relation", value)
 
     @property
     def merge_join_condition(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.merge_join_condition)
 
+    @merge_join_condition.setter
+    def merge_join_condition(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "merge_join_condition", value)
+
     @property
     def target_list(self) -> list[AstNode]:
         return _wrap_list(self._pb.target_list)
+
+    @target_list.setter
+    def target_list(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "target_list", value)
 
     @property
     def override(self) -> int:
         return self._pb.override
 
+    @override.setter
+    def override(self, value: int) -> None:
+        _set_field(self._pb, "override", value)
+
     @property
     def on_conflict(self) -> OnConflictExpr | None:
         return _REGISTRY["OnConflictExpr"](self._pb.on_conflict) if self._pb.HasField("on_conflict") else None
+
+    @on_conflict.setter
+    def on_conflict(self, value: OnConflictExpr | None) -> None:
+        _set_field(self._pb, "on_conflict", value)
 
     @property
     def returning_old_alias(self) -> str:
         return self._pb.returning_old_alias
 
+    @returning_old_alias.setter
+    def returning_old_alias(self, value: str) -> None:
+        _set_field(self._pb, "returning_old_alias", value)
+
     @property
     def returning_new_alias(self) -> str:
         return self._pb.returning_new_alias
+
+    @returning_new_alias.setter
+    def returning_new_alias(self, value: str) -> None:
+        _set_field(self._pb, "returning_new_alias", value)
 
     @property
     def returning_list(self) -> list[AstNode]:
         return _wrap_list(self._pb.returning_list)
 
+    @returning_list.setter
+    def returning_list(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "returning_list", value)
+
     @property
     def group_clause(self) -> list[AstNode]:
         return _wrap_list(self._pb.group_clause)
+
+    @group_clause.setter
+    def group_clause(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "group_clause", value)
 
     @property
     def group_distinct(self) -> bool:
         return self._pb.group_distinct
 
+    @group_distinct.setter
+    def group_distinct(self, value: bool) -> None:
+        _set_field(self._pb, "group_distinct", value)
+
     @property
     def grouping_sets(self) -> list[AstNode]:
         return _wrap_list(self._pb.grouping_sets)
+
+    @grouping_sets.setter
+    def grouping_sets(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "grouping_sets", value)
 
     @property
     def having_qual(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.having_qual)
 
+    @having_qual.setter
+    def having_qual(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "having_qual", value)
+
     @property
     def window_clause(self) -> list[AstNode]:
         return _wrap_list(self._pb.window_clause)
+
+    @window_clause.setter
+    def window_clause(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "window_clause", value)
 
     @property
     def distinct_clause(self) -> list[AstNode]:
         return _wrap_list(self._pb.distinct_clause)
 
+    @distinct_clause.setter
+    def distinct_clause(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "distinct_clause", value)
+
     @property
     def sort_clause(self) -> list[AstNode]:
         return _wrap_list(self._pb.sort_clause)
+
+    @sort_clause.setter
+    def sort_clause(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "sort_clause", value)
 
     @property
     def limit_offset(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.limit_offset)
 
+    @limit_offset.setter
+    def limit_offset(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "limit_offset", value)
+
     @property
     def limit_count(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.limit_count)
+
+    @limit_count.setter
+    def limit_count(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "limit_count", value)
 
     @property
     def limit_option(self) -> int:
         return self._pb.limit_option
 
+    @limit_option.setter
+    def limit_option(self, value: int) -> None:
+        _set_field(self._pb, "limit_option", value)
+
     @property
     def row_marks(self) -> list[AstNode]:
         return _wrap_list(self._pb.row_marks)
+
+    @row_marks.setter
+    def row_marks(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "row_marks", value)
 
     @property
     def set_operations(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.set_operations)
 
+    @set_operations.setter
+    def set_operations(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "set_operations", value)
+
     @property
     def constraint_deps(self) -> list[AstNode]:
         return _wrap_list(self._pb.constraint_deps)
+
+    @constraint_deps.setter
+    def constraint_deps(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "constraint_deps", value)
 
     @property
     def with_check_options(self) -> list[AstNode]:
         return _wrap_list(self._pb.with_check_options)
 
+    @with_check_options.setter
+    def with_check_options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "with_check_options", value)
+
     @property
     def stmt_location(self) -> int:
         return self._pb.stmt_location
 
+    @stmt_location.setter
+    def stmt_location(self, value: int) -> None:
+        _set_field(self._pb, "stmt_location", value)
+
     @property
     def stmt_len(self) -> int:
         return self._pb.stmt_len
+
+    @stmt_len.setter
+    def stmt_len(self, value: int) -> None:
+        _set_field(self._pb, "stmt_len", value)
 
 
 class RTEPermissionInfo(AstNode):
@@ -6939,29 +11057,57 @@ class RTEPermissionInfo(AstNode):
     def relid(self) -> int:
         return self._pb.relid
 
+    @relid.setter
+    def relid(self, value: int) -> None:
+        _set_field(self._pb, "relid", value)
+
     @property
     def inh(self) -> bool:
         return self._pb.inh
+
+    @inh.setter
+    def inh(self, value: bool) -> None:
+        _set_field(self._pb, "inh", value)
 
     @property
     def required_perms(self) -> int:
         return self._pb.required_perms
 
+    @required_perms.setter
+    def required_perms(self, value: int) -> None:
+        _set_field(self._pb, "required_perms", value)
+
     @property
     def check_as_user(self) -> int:
         return self._pb.check_as_user
+
+    @check_as_user.setter
+    def check_as_user(self, value: int) -> None:
+        _set_field(self._pb, "check_as_user", value)
 
     @property
     def selected_cols(self) -> list[int]:
         return list(self._pb.selected_cols)
 
+    @selected_cols.setter
+    def selected_cols(self, value: Iterable[int]) -> None:
+        _set_field(self._pb, "selected_cols", value)
+
     @property
     def inserted_cols(self) -> list[int]:
         return list(self._pb.inserted_cols)
 
+    @inserted_cols.setter
+    def inserted_cols(self, value: Iterable[int]) -> None:
+        _set_field(self._pb, "inserted_cols", value)
+
     @property
     def updated_cols(self) -> list[int]:
         return list(self._pb.updated_cols)
+
+    @updated_cols.setter
+    def updated_cols(self, value: Iterable[int]) -> None:
+        _set_field(self._pb, "updated_cols", value)
 
 
 class RangeFunction(AstNode):
@@ -6982,25 +11128,49 @@ class RangeFunction(AstNode):
     def lateral(self) -> bool:
         return self._pb.lateral
 
+    @lateral.setter
+    def lateral(self, value: bool) -> None:
+        _set_field(self._pb, "lateral", value)
+
     @property
     def ordinality(self) -> bool:
         return self._pb.ordinality
+
+    @ordinality.setter
+    def ordinality(self, value: bool) -> None:
+        _set_field(self._pb, "ordinality", value)
 
     @property
     def is_rowsfrom(self) -> bool:
         return self._pb.is_rowsfrom
 
+    @is_rowsfrom.setter
+    def is_rowsfrom(self, value: bool) -> None:
+        _set_field(self._pb, "is_rowsfrom", value)
+
     @property
     def functions(self) -> list[AstNode]:
         return _wrap_list(self._pb.functions)
+
+    @functions.setter
+    def functions(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "functions", value)
 
     @property
     def alias(self) -> Alias | None:
         return _REGISTRY["Alias"](self._pb.alias) if self._pb.HasField("alias") else None
 
+    @alias.setter
+    def alias(self, value: Alias | None) -> None:
+        _set_field(self._pb, "alias", value)
+
     @property
     def coldeflist(self) -> list[AstNode]:
         return _wrap_list(self._pb.coldeflist)
+
+    @coldeflist.setter
+    def coldeflist(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "coldeflist", value)
 
 
 class RangeSubselect(AstNode):
@@ -7018,13 +11188,25 @@ class RangeSubselect(AstNode):
     def lateral(self) -> bool:
         return self._pb.lateral
 
+    @lateral.setter
+    def lateral(self, value: bool) -> None:
+        _set_field(self._pb, "lateral", value)
+
     @property
     def subquery(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.subquery)
 
+    @subquery.setter
+    def subquery(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "subquery", value)
+
     @property
     def alias(self) -> Alias | None:
         return _REGISTRY["Alias"](self._pb.alias) if self._pb.HasField("alias") else None
+
+    @alias.setter
+    def alias(self, value: Alias | None) -> None:
+        _set_field(self._pb, "alias", value)
 
 
 class RangeTableFunc(AstNode):
@@ -7045,29 +11227,57 @@ class RangeTableFunc(AstNode):
     def lateral(self) -> bool:
         return self._pb.lateral
 
+    @lateral.setter
+    def lateral(self, value: bool) -> None:
+        _set_field(self._pb, "lateral", value)
+
     @property
     def docexpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.docexpr)
+
+    @docexpr.setter
+    def docexpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "docexpr", value)
 
     @property
     def rowexpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.rowexpr)
 
+    @rowexpr.setter
+    def rowexpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "rowexpr", value)
+
     @property
     def namespaces(self) -> list[AstNode]:
         return _wrap_list(self._pb.namespaces)
+
+    @namespaces.setter
+    def namespaces(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "namespaces", value)
 
     @property
     def columns(self) -> list[AstNode]:
         return _wrap_list(self._pb.columns)
 
+    @columns.setter
+    def columns(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "columns", value)
+
     @property
     def alias(self) -> Alias | None:
         return _REGISTRY["Alias"](self._pb.alias) if self._pb.HasField("alias") else None
 
+    @alias.setter
+    def alias(self, value: Alias | None) -> None:
+        _set_field(self._pb, "alias", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class RangeTableFuncCol(AstNode):
@@ -7088,29 +11298,57 @@ class RangeTableFuncCol(AstNode):
     def colname(self) -> str:
         return self._pb.colname
 
+    @colname.setter
+    def colname(self, value: str) -> None:
+        _set_field(self._pb, "colname", value)
+
     @property
     def type_name(self) -> TypeName | None:
         return _REGISTRY["TypeName"](self._pb.type_name) if self._pb.HasField("type_name") else None
+
+    @type_name.setter
+    def type_name(self, value: TypeName | None) -> None:
+        _set_field(self._pb, "type_name", value)
 
     @property
     def for_ordinality(self) -> bool:
         return self._pb.for_ordinality
 
+    @for_ordinality.setter
+    def for_ordinality(self, value: bool) -> None:
+        _set_field(self._pb, "for_ordinality", value)
+
     @property
     def is_not_null(self) -> bool:
         return self._pb.is_not_null
+
+    @is_not_null.setter
+    def is_not_null(self, value: bool) -> None:
+        _set_field(self._pb, "is_not_null", value)
 
     @property
     def colexpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.colexpr)
 
+    @colexpr.setter
+    def colexpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "colexpr", value)
+
     @property
     def coldefexpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.coldefexpr)
 
+    @coldefexpr.setter
+    def coldefexpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "coldefexpr", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class RangeTableSample(AstNode):
@@ -7129,21 +11367,41 @@ class RangeTableSample(AstNode):
     def relation(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.relation)
 
+    @relation.setter
+    def relation(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "relation", value)
+
     @property
     def method(self) -> list[AstNode]:
         return _wrap_list(self._pb.method)
+
+    @method.setter
+    def method(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "method", value)
 
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
 
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
+
     @property
     def repeatable(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.repeatable)
 
+    @repeatable.setter
+    def repeatable(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "repeatable", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class RangeTblEntry(AstNode):
@@ -7191,133 +11449,265 @@ class RangeTblEntry(AstNode):
     def alias(self) -> Alias | None:
         return _REGISTRY["Alias"](self._pb.alias) if self._pb.HasField("alias") else None
 
+    @alias.setter
+    def alias(self, value: Alias | None) -> None:
+        _set_field(self._pb, "alias", value)
+
     @property
     def eref(self) -> Alias | None:
         return _REGISTRY["Alias"](self._pb.eref) if self._pb.HasField("eref") else None
+
+    @eref.setter
+    def eref(self, value: Alias | None) -> None:
+        _set_field(self._pb, "eref", value)
 
     @property
     def rtekind(self) -> int:
         return self._pb.rtekind
 
+    @rtekind.setter
+    def rtekind(self, value: int) -> None:
+        _set_field(self._pb, "rtekind", value)
+
     @property
     def relid(self) -> int:
         return self._pb.relid
+
+    @relid.setter
+    def relid(self, value: int) -> None:
+        _set_field(self._pb, "relid", value)
 
     @property
     def inh(self) -> bool:
         return self._pb.inh
 
+    @inh.setter
+    def inh(self, value: bool) -> None:
+        _set_field(self._pb, "inh", value)
+
     @property
     def relkind(self) -> str:
         return self._pb.relkind
+
+    @relkind.setter
+    def relkind(self, value: str) -> None:
+        _set_field(self._pb, "relkind", value)
 
     @property
     def rellockmode(self) -> int:
         return self._pb.rellockmode
 
+    @rellockmode.setter
+    def rellockmode(self, value: int) -> None:
+        _set_field(self._pb, "rellockmode", value)
+
     @property
     def perminfoindex(self) -> int:
         return self._pb.perminfoindex
+
+    @perminfoindex.setter
+    def perminfoindex(self, value: int) -> None:
+        _set_field(self._pb, "perminfoindex", value)
 
     @property
     def tablesample(self) -> TableSampleClause | None:
         return _REGISTRY["TableSampleClause"](self._pb.tablesample) if self._pb.HasField("tablesample") else None
 
+    @tablesample.setter
+    def tablesample(self, value: TableSampleClause | None) -> None:
+        _set_field(self._pb, "tablesample", value)
+
     @property
     def subquery(self) -> Query | None:
         return _REGISTRY["Query"](self._pb.subquery) if self._pb.HasField("subquery") else None
+
+    @subquery.setter
+    def subquery(self, value: Query | None) -> None:
+        _set_field(self._pb, "subquery", value)
 
     @property
     def security_barrier(self) -> bool:
         return self._pb.security_barrier
 
+    @security_barrier.setter
+    def security_barrier(self, value: bool) -> None:
+        _set_field(self._pb, "security_barrier", value)
+
     @property
     def jointype(self) -> int:
         return self._pb.jointype
+
+    @jointype.setter
+    def jointype(self, value: int) -> None:
+        _set_field(self._pb, "jointype", value)
 
     @property
     def joinmergedcols(self) -> int:
         return self._pb.joinmergedcols
 
+    @joinmergedcols.setter
+    def joinmergedcols(self, value: int) -> None:
+        _set_field(self._pb, "joinmergedcols", value)
+
     @property
     def joinaliasvars(self) -> list[AstNode]:
         return _wrap_list(self._pb.joinaliasvars)
+
+    @joinaliasvars.setter
+    def joinaliasvars(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "joinaliasvars", value)
 
     @property
     def joinleftcols(self) -> list[AstNode]:
         return _wrap_list(self._pb.joinleftcols)
 
+    @joinleftcols.setter
+    def joinleftcols(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "joinleftcols", value)
+
     @property
     def joinrightcols(self) -> list[AstNode]:
         return _wrap_list(self._pb.joinrightcols)
+
+    @joinrightcols.setter
+    def joinrightcols(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "joinrightcols", value)
 
     @property
     def join_using_alias(self) -> Alias | None:
         return _REGISTRY["Alias"](self._pb.join_using_alias) if self._pb.HasField("join_using_alias") else None
 
+    @join_using_alias.setter
+    def join_using_alias(self, value: Alias | None) -> None:
+        _set_field(self._pb, "join_using_alias", value)
+
     @property
     def functions(self) -> list[AstNode]:
         return _wrap_list(self._pb.functions)
+
+    @functions.setter
+    def functions(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "functions", value)
 
     @property
     def funcordinality(self) -> bool:
         return self._pb.funcordinality
 
+    @funcordinality.setter
+    def funcordinality(self, value: bool) -> None:
+        _set_field(self._pb, "funcordinality", value)
+
     @property
     def tablefunc(self) -> TableFunc | None:
         return _REGISTRY["TableFunc"](self._pb.tablefunc) if self._pb.HasField("tablefunc") else None
+
+    @tablefunc.setter
+    def tablefunc(self, value: TableFunc | None) -> None:
+        _set_field(self._pb, "tablefunc", value)
 
     @property
     def values_lists(self) -> list[AstNode]:
         return _wrap_list(self._pb.values_lists)
 
+    @values_lists.setter
+    def values_lists(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "values_lists", value)
+
     @property
     def ctename(self) -> str:
         return self._pb.ctename
+
+    @ctename.setter
+    def ctename(self, value: str) -> None:
+        _set_field(self._pb, "ctename", value)
 
     @property
     def ctelevelsup(self) -> int:
         return self._pb.ctelevelsup
 
+    @ctelevelsup.setter
+    def ctelevelsup(self, value: int) -> None:
+        _set_field(self._pb, "ctelevelsup", value)
+
     @property
     def self_reference(self) -> bool:
         return self._pb.self_reference
+
+    @self_reference.setter
+    def self_reference(self, value: bool) -> None:
+        _set_field(self._pb, "self_reference", value)
 
     @property
     def coltypes(self) -> list[AstNode]:
         return _wrap_list(self._pb.coltypes)
 
+    @coltypes.setter
+    def coltypes(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "coltypes", value)
+
     @property
     def coltypmods(self) -> list[AstNode]:
         return _wrap_list(self._pb.coltypmods)
+
+    @coltypmods.setter
+    def coltypmods(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "coltypmods", value)
 
     @property
     def colcollations(self) -> list[AstNode]:
         return _wrap_list(self._pb.colcollations)
 
+    @colcollations.setter
+    def colcollations(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "colcollations", value)
+
     @property
     def enrname(self) -> str:
         return self._pb.enrname
+
+    @enrname.setter
+    def enrname(self, value: str) -> None:
+        _set_field(self._pb, "enrname", value)
 
     @property
     def enrtuples(self) -> float:
         return self._pb.enrtuples
 
+    @enrtuples.setter
+    def enrtuples(self, value: float) -> None:
+        _set_field(self._pb, "enrtuples", value)
+
     @property
     def groupexprs(self) -> list[AstNode]:
         return _wrap_list(self._pb.groupexprs)
+
+    @groupexprs.setter
+    def groupexprs(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "groupexprs", value)
 
     @property
     def lateral(self) -> bool:
         return self._pb.lateral
 
+    @lateral.setter
+    def lateral(self, value: bool) -> None:
+        _set_field(self._pb, "lateral", value)
+
     @property
     def in_from_cl(self) -> bool:
         return self._pb.in_from_cl
 
+    @in_from_cl.setter
+    def in_from_cl(self, value: bool) -> None:
+        _set_field(self._pb, "in_from_cl", value)
+
     @property
     def security_quals(self) -> list[AstNode]:
         return _wrap_list(self._pb.security_quals)
+
+    @security_quals.setter
+    def security_quals(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "security_quals", value)
 
 
 class RangeTblFunction(AstNode):
@@ -7339,29 +11729,57 @@ class RangeTblFunction(AstNode):
     def funcexpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.funcexpr)
 
+    @funcexpr.setter
+    def funcexpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "funcexpr", value)
+
     @property
     def funccolcount(self) -> int:
         return self._pb.funccolcount
+
+    @funccolcount.setter
+    def funccolcount(self, value: int) -> None:
+        _set_field(self._pb, "funccolcount", value)
 
     @property
     def funccolnames(self) -> list[AstNode]:
         return _wrap_list(self._pb.funccolnames)
 
+    @funccolnames.setter
+    def funccolnames(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "funccolnames", value)
+
     @property
     def funccoltypes(self) -> list[AstNode]:
         return _wrap_list(self._pb.funccoltypes)
+
+    @funccoltypes.setter
+    def funccoltypes(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "funccoltypes", value)
 
     @property
     def funccoltypmods(self) -> list[AstNode]:
         return _wrap_list(self._pb.funccoltypmods)
 
+    @funccoltypmods.setter
+    def funccoltypmods(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "funccoltypmods", value)
+
     @property
     def funccolcollations(self) -> list[AstNode]:
         return _wrap_list(self._pb.funccolcollations)
 
+    @funccolcollations.setter
+    def funccolcollations(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "funccolcollations", value)
+
     @property
     def funcparams(self) -> list[int]:
         return list(self._pb.funcparams)
+
+    @funcparams.setter
+    def funcparams(self, value: Iterable[int]) -> None:
+        _set_field(self._pb, "funcparams", value)
 
 
 class RangeTblRef(AstNode):
@@ -7374,6 +11792,10 @@ class RangeTblRef(AstNode):
     @property
     def rtindex(self) -> int:
         return self._pb.rtindex
+
+    @rtindex.setter
+    def rtindex(self, value: int) -> None:
+        _set_field(self._pb, "rtindex", value)
 
 
 class RangeVar(AstNode):
@@ -7394,29 +11816,57 @@ class RangeVar(AstNode):
     def catalogname(self) -> str:
         return self._pb.catalogname
 
+    @catalogname.setter
+    def catalogname(self, value: str) -> None:
+        _set_field(self._pb, "catalogname", value)
+
     @property
     def schemaname(self) -> str:
         return self._pb.schemaname
+
+    @schemaname.setter
+    def schemaname(self, value: str) -> None:
+        _set_field(self._pb, "schemaname", value)
 
     @property
     def relname(self) -> str:
         return self._pb.relname
 
+    @relname.setter
+    def relname(self, value: str) -> None:
+        _set_field(self._pb, "relname", value)
+
     @property
     def inh(self) -> bool:
         return self._pb.inh
+
+    @inh.setter
+    def inh(self, value: bool) -> None:
+        _set_field(self._pb, "inh", value)
 
     @property
     def relpersistence(self) -> str:
         return self._pb.relpersistence
 
+    @relpersistence.setter
+    def relpersistence(self, value: str) -> None:
+        _set_field(self._pb, "relpersistence", value)
+
     @property
     def alias(self) -> Alias | None:
         return _REGISTRY["Alias"](self._pb.alias) if self._pb.HasField("alias") else None
 
+    @alias.setter
+    def alias(self, value: Alias | None) -> None:
+        _set_field(self._pb, "alias", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class RawStmt(AstNode):
@@ -7430,13 +11880,25 @@ class RawStmt(AstNode):
     def stmt(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.stmt)
 
+    @stmt.setter
+    def stmt(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "stmt", value)
+
     @property
     def stmt_location(self) -> int:
         return self._pb.stmt_location
 
+    @stmt_location.setter
+    def stmt_location(self, value: int) -> None:
+        _set_field(self._pb, "stmt_location", value)
+
     @property
     def stmt_len(self) -> int:
         return self._pb.stmt_len
+
+    @stmt_len.setter
+    def stmt_len(self, value: int) -> None:
+        _set_field(self._pb, "stmt_len", value)
 
 
 class ReassignOwnedStmt(AstNode):
@@ -7453,9 +11915,17 @@ class ReassignOwnedStmt(AstNode):
     def roles(self) -> list[AstNode]:
         return _wrap_list(self._pb.roles)
 
+    @roles.setter
+    def roles(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "roles", value)
+
     @property
     def newrole(self) -> RoleSpec | None:
         return _REGISTRY["RoleSpec"](self._pb.newrole) if self._pb.HasField("newrole") else None
+
+    @newrole.setter
+    def newrole(self, value: RoleSpec | None) -> None:
+        _set_field(self._pb, "newrole", value)
 
 
 class RefreshMatViewStmt(AstNode):
@@ -7473,13 +11943,25 @@ class RefreshMatViewStmt(AstNode):
     def concurrent(self) -> bool:
         return self._pb.concurrent
 
+    @concurrent.setter
+    def concurrent(self, value: bool) -> None:
+        _set_field(self._pb, "concurrent", value)
+
     @property
     def skip_data(self) -> bool:
         return self._pb.skip_data
 
+    @skip_data.setter
+    def skip_data(self, value: bool) -> None:
+        _set_field(self._pb, "skip_data", value)
+
     @property
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
+
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
 
 
 class ReindexStmt(AstNode):
@@ -7498,17 +11980,33 @@ class ReindexStmt(AstNode):
     def kind(self) -> int:
         return self._pb.kind
 
+    @kind.setter
+    def kind(self, value: int) -> None:
+        _set_field(self._pb, "kind", value)
+
     @property
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
+
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
 
     @property
     def name(self) -> str:
         return self._pb.name
 
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
+
     @property
     def params(self) -> list[AstNode]:
         return _wrap_list(self._pb.params)
+
+    @params.setter
+    def params(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "params", value)
 
 
 class RelabelType(AstNode):
@@ -7529,29 +12027,57 @@ class RelabelType(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def arg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.arg)
+
+    @arg.setter
+    def arg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "arg", value)
 
     @property
     def resulttype(self) -> int:
         return self._pb.resulttype
 
+    @resulttype.setter
+    def resulttype(self, value: int) -> None:
+        _set_field(self._pb, "resulttype", value)
+
     @property
     def resulttypmod(self) -> int:
         return self._pb.resulttypmod
+
+    @resulttypmod.setter
+    def resulttypmod(self, value: int) -> None:
+        _set_field(self._pb, "resulttypmod", value)
 
     @property
     def resultcollid(self) -> int:
         return self._pb.resultcollid
 
+    @resultcollid.setter
+    def resultcollid(self, value: int) -> None:
+        _set_field(self._pb, "resultcollid", value)
+
     @property
     def relabelformat(self) -> int:
         return self._pb.relabelformat
 
+    @relabelformat.setter
+    def relabelformat(self, value: int) -> None:
+        _set_field(self._pb, "relabelformat", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class RenameStmt(AstNode):
@@ -7574,33 +12100,65 @@ class RenameStmt(AstNode):
     def rename_type(self) -> int:
         return self._pb.rename_type
 
+    @rename_type.setter
+    def rename_type(self, value: int) -> None:
+        _set_field(self._pb, "rename_type", value)
+
     @property
     def relation_type(self) -> int:
         return self._pb.relation_type
+
+    @relation_type.setter
+    def relation_type(self, value: int) -> None:
+        _set_field(self._pb, "relation_type", value)
 
     @property
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
 
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
+
     @property
     def object(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.object)
+
+    @object.setter
+    def object(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "object", value)
 
     @property
     def subname(self) -> str:
         return self._pb.subname
 
+    @subname.setter
+    def subname(self, value: str) -> None:
+        _set_field(self._pb, "subname", value)
+
     @property
     def newname(self) -> str:
         return self._pb.newname
+
+    @newname.setter
+    def newname(self, value: str) -> None:
+        _set_field(self._pb, "newname", value)
 
     @property
     def behavior(self) -> int:
         return self._pb.behavior
 
+    @behavior.setter
+    def behavior(self, value: int) -> None:
+        _set_field(self._pb, "behavior", value)
+
     @property
     def missing_ok(self) -> bool:
         return self._pb.missing_ok
+
+    @missing_ok.setter
+    def missing_ok(self, value: bool) -> None:
+        _set_field(self._pb, "missing_ok", value)
 
 
 class ReplicaIdentityStmt(AstNode):
@@ -7617,9 +12175,17 @@ class ReplicaIdentityStmt(AstNode):
     def identity_type(self) -> str:
         return self._pb.identity_type
 
+    @identity_type.setter
+    def identity_type(self, value: str) -> None:
+        _set_field(self._pb, "identity_type", value)
+
     @property
     def name(self) -> str:
         return self._pb.name
+
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
 
 
 class ResTarget(AstNode):
@@ -7637,17 +12203,33 @@ class ResTarget(AstNode):
     def name(self) -> str:
         return self._pb.name
 
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
+
     @property
     def indirection(self) -> list[AstNode]:
         return _wrap_list(self._pb.indirection)
+
+    @indirection.setter
+    def indirection(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "indirection", value)
 
     @property
     def val(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.val)
 
+    @val.setter
+    def val(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "val", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class ReturnStmt(AstNode):
@@ -7660,6 +12242,10 @@ class ReturnStmt(AstNode):
     @property
     def returnval(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.returnval)
+
+    @returnval.setter
+    def returnval(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "returnval", value)
 
 
 class ReturningClause(AstNode):
@@ -7674,9 +12260,17 @@ class ReturningClause(AstNode):
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
 
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
+
     @property
     def exprs(self) -> list[AstNode]:
         return _wrap_list(self._pb.exprs)
+
+    @exprs.setter
+    def exprs(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "exprs", value)
 
 
 class ReturningExpr(AstNode):
@@ -7693,17 +12287,33 @@ class ReturningExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def retlevelsup(self) -> int:
         return self._pb.retlevelsup
+
+    @retlevelsup.setter
+    def retlevelsup(self, value: int) -> None:
+        _set_field(self._pb, "retlevelsup", value)
 
     @property
     def retold(self) -> bool:
         return self._pb.retold
 
+    @retold.setter
+    def retold(self, value: bool) -> None:
+        _set_field(self._pb, "retold", value)
+
     @property
     def retexpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.retexpr)
+
+    @retexpr.setter
+    def retexpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "retexpr", value)
 
 
 class ReturningOption(AstNode):
@@ -7718,13 +12328,25 @@ class ReturningOption(AstNode):
     def option(self) -> int:
         return self._pb.option
 
+    @option.setter
+    def option(self, value: int) -> None:
+        _set_field(self._pb, "option", value)
+
     @property
     def value(self) -> str:
         return self._pb.value
 
+    @value.setter
+    def value(self, value: str) -> None:
+        _set_field(self._pb, "value", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class RoleSpec(AstNode):
@@ -7741,13 +12363,25 @@ class RoleSpec(AstNode):
     def roletype(self) -> int:
         return self._pb.roletype
 
+    @roletype.setter
+    def roletype(self, value: int) -> None:
+        _set_field(self._pb, "roletype", value)
+
     @property
     def rolename(self) -> str:
         return self._pb.rolename
 
+    @rolename.setter
+    def rolename(self, value: str) -> None:
+        _set_field(self._pb, "rolename", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class RowCompareExpr(AstNode):
@@ -7769,29 +12403,57 @@ class RowCompareExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def cmptype(self) -> int:
         return self._pb.cmptype
+
+    @cmptype.setter
+    def cmptype(self, value: int) -> None:
+        _set_field(self._pb, "cmptype", value)
 
     @property
     def opnos(self) -> list[AstNode]:
         return _wrap_list(self._pb.opnos)
 
+    @opnos.setter
+    def opnos(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "opnos", value)
+
     @property
     def opfamilies(self) -> list[AstNode]:
         return _wrap_list(self._pb.opfamilies)
+
+    @opfamilies.setter
+    def opfamilies(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "opfamilies", value)
 
     @property
     def inputcollids(self) -> list[AstNode]:
         return _wrap_list(self._pb.inputcollids)
 
+    @inputcollids.setter
+    def inputcollids(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "inputcollids", value)
+
     @property
     def largs(self) -> list[AstNode]:
         return _wrap_list(self._pb.largs)
 
+    @largs.setter
+    def largs(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "largs", value)
+
     @property
     def rargs(self) -> list[AstNode]:
         return _wrap_list(self._pb.rargs)
+
+    @rargs.setter
+    def rargs(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "rargs", value)
 
 
 class RowExpr(AstNode):
@@ -7811,25 +12473,49 @@ class RowExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
+
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
 
     @property
     def row_typeid(self) -> int:
         return self._pb.row_typeid
 
+    @row_typeid.setter
+    def row_typeid(self, value: int) -> None:
+        _set_field(self._pb, "row_typeid", value)
+
     @property
     def row_format(self) -> int:
         return self._pb.row_format
+
+    @row_format.setter
+    def row_format(self, value: int) -> None:
+        _set_field(self._pb, "row_format", value)
 
     @property
     def colnames(self) -> list[AstNode]:
         return _wrap_list(self._pb.colnames)
 
+    @colnames.setter
+    def colnames(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "colnames", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class RowMarkClause(AstNode):
@@ -7848,17 +12534,33 @@ class RowMarkClause(AstNode):
     def rti(self) -> int:
         return self._pb.rti
 
+    @rti.setter
+    def rti(self, value: int) -> None:
+        _set_field(self._pb, "rti", value)
+
     @property
     def strength(self) -> int:
         return self._pb.strength
+
+    @strength.setter
+    def strength(self, value: int) -> None:
+        _set_field(self._pb, "strength", value)
 
     @property
     def wait_policy(self) -> int:
         return self._pb.wait_policy
 
+    @wait_policy.setter
+    def wait_policy(self, value: int) -> None:
+        _set_field(self._pb, "wait_policy", value)
+
     @property
     def pushed_down(self) -> bool:
         return self._pb.pushed_down
+
+    @pushed_down.setter
+    def pushed_down(self, value: bool) -> None:
+        _set_field(self._pb, "pushed_down", value)
 
 
 class RuleStmt(AstNode):
@@ -7880,29 +12582,57 @@ class RuleStmt(AstNode):
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
 
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
+
     @property
     def rulename(self) -> str:
         return self._pb.rulename
+
+    @rulename.setter
+    def rulename(self, value: str) -> None:
+        _set_field(self._pb, "rulename", value)
 
     @property
     def where_clause(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.where_clause)
 
+    @where_clause.setter
+    def where_clause(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "where_clause", value)
+
     @property
     def event(self) -> int:
         return self._pb.event
+
+    @event.setter
+    def event(self, value: int) -> None:
+        _set_field(self._pb, "event", value)
 
     @property
     def instead(self) -> bool:
         return self._pb.instead
 
+    @instead.setter
+    def instead(self, value: bool) -> None:
+        _set_field(self._pb, "instead", value)
+
     @property
     def actions(self) -> list[AstNode]:
         return _wrap_list(self._pb.actions)
 
+    @actions.setter
+    def actions(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "actions", value)
+
     @property
     def replace(self) -> bool:
         return self._pb.replace
+
+    @replace.setter
+    def replace(self, value: bool) -> None:
+        _set_field(self._pb, "replace", value)
 
 
 class SQLValueFunction(AstNode):
@@ -7921,21 +12651,41 @@ class SQLValueFunction(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def op(self) -> int:
         return self._pb.op
+
+    @op.setter
+    def op(self, value: int) -> None:
+        _set_field(self._pb, "op", value)
 
     @property
     def type(self) -> int:
         return self._pb.type
 
+    @type.setter
+    def type(self, value: int) -> None:
+        _set_field(self._pb, "type", value)
+
     @property
     def typmod(self) -> int:
         return self._pb.typmod
 
+    @typmod.setter
+    def typmod(self, value: int) -> None:
+        _set_field(self._pb, "typmod", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class ScalarArrayOpExpr(AstNode):
@@ -7955,25 +12705,49 @@ class ScalarArrayOpExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def opno(self) -> int:
         return self._pb.opno
+
+    @opno.setter
+    def opno(self, value: int) -> None:
+        _set_field(self._pb, "opno", value)
 
     @property
     def use_or(self) -> bool:
         return self._pb.use_or
 
+    @use_or.setter
+    def use_or(self, value: bool) -> None:
+        _set_field(self._pb, "use_or", value)
+
     @property
     def inputcollid(self) -> int:
         return self._pb.inputcollid
+
+    @inputcollid.setter
+    def inputcollid(self, value: int) -> None:
+        _set_field(self._pb, "inputcollid", value)
 
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
 
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class ScanResult(AstNode):
@@ -7990,9 +12764,17 @@ class ScanResult(AstNode):
     def version(self) -> int:
         return self._pb.version
 
+    @version.setter
+    def version(self, value: int) -> None:
+        _set_field(self._pb, "version", value)
+
     @property
     def tokens(self) -> list[ScanToken]:
         return [_REGISTRY["ScanToken"](item) for item in self._pb.tokens]
+
+    @tokens.setter
+    def tokens(self, value: Iterable[ScanToken]) -> None:
+        _set_field(self._pb, "tokens", value)
 
 
 class ScanToken(AstNode):
@@ -8011,17 +12793,33 @@ class ScanToken(AstNode):
     def start(self) -> int:
         return self._pb.start
 
+    @start.setter
+    def start(self, value: int) -> None:
+        _set_field(self._pb, "start", value)
+
     @property
     def end(self) -> int:
         return self._pb.end
+
+    @end.setter
+    def end(self, value: int) -> None:
+        _set_field(self._pb, "end", value)
 
     @property
     def token(self) -> int:
         return self._pb.token
 
+    @token.setter
+    def token(self, value: int) -> None:
+        _set_field(self._pb, "token", value)
+
     @property
     def keyword_kind(self) -> int:
         return self._pb.keyword_kind
+
+    @keyword_kind.setter
+    def keyword_kind(self, value: int) -> None:
+        _set_field(self._pb, "keyword_kind", value)
 
 
 class SecLabelStmt(AstNode):
@@ -8040,17 +12838,33 @@ class SecLabelStmt(AstNode):
     def objtype(self) -> int:
         return self._pb.objtype
 
+    @objtype.setter
+    def objtype(self, value: int) -> None:
+        _set_field(self._pb, "objtype", value)
+
     @property
     def object(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.object)
+
+    @object.setter
+    def object(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "object", value)
 
     @property
     def provider(self) -> str:
         return self._pb.provider
 
+    @provider.setter
+    def provider(self, value: str) -> None:
+        _set_field(self._pb, "provider", value)
+
     @property
     def label(self) -> str:
         return self._pb.label
+
+    @label.setter
+    def label(self, value: str) -> None:
+        _set_field(self._pb, "label", value)
 
 
 class SelectStmt(AstNode):
@@ -8085,81 +12899,161 @@ class SelectStmt(AstNode):
     def distinct_clause(self) -> list[AstNode]:
         return _wrap_list(self._pb.distinct_clause)
 
+    @distinct_clause.setter
+    def distinct_clause(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "distinct_clause", value)
+
     @property
     def into_clause(self) -> IntoClause | None:
         return _REGISTRY["IntoClause"](self._pb.into_clause) if self._pb.HasField("into_clause") else None
+
+    @into_clause.setter
+    def into_clause(self, value: IntoClause | None) -> None:
+        _set_field(self._pb, "into_clause", value)
 
     @property
     def target_list(self) -> list[AstNode]:
         return _wrap_list(self._pb.target_list)
 
+    @target_list.setter
+    def target_list(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "target_list", value)
+
     @property
     def from_clause(self) -> list[AstNode]:
         return _wrap_list(self._pb.from_clause)
+
+    @from_clause.setter
+    def from_clause(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "from_clause", value)
 
     @property
     def where_clause(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.where_clause)
 
+    @where_clause.setter
+    def where_clause(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "where_clause", value)
+
     @property
     def group_clause(self) -> list[AstNode]:
         return _wrap_list(self._pb.group_clause)
+
+    @group_clause.setter
+    def group_clause(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "group_clause", value)
 
     @property
     def group_distinct(self) -> bool:
         return self._pb.group_distinct
 
+    @group_distinct.setter
+    def group_distinct(self, value: bool) -> None:
+        _set_field(self._pb, "group_distinct", value)
+
     @property
     def having_clause(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.having_clause)
+
+    @having_clause.setter
+    def having_clause(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "having_clause", value)
 
     @property
     def window_clause(self) -> list[AstNode]:
         return _wrap_list(self._pb.window_clause)
 
+    @window_clause.setter
+    def window_clause(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "window_clause", value)
+
     @property
     def values_lists(self) -> list[AstNode]:
         return _wrap_list(self._pb.values_lists)
+
+    @values_lists.setter
+    def values_lists(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "values_lists", value)
 
     @property
     def sort_clause(self) -> list[AstNode]:
         return _wrap_list(self._pb.sort_clause)
 
+    @sort_clause.setter
+    def sort_clause(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "sort_clause", value)
+
     @property
     def limit_offset(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.limit_offset)
+
+    @limit_offset.setter
+    def limit_offset(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "limit_offset", value)
 
     @property
     def limit_count(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.limit_count)
 
+    @limit_count.setter
+    def limit_count(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "limit_count", value)
+
     @property
     def limit_option(self) -> int:
         return self._pb.limit_option
+
+    @limit_option.setter
+    def limit_option(self, value: int) -> None:
+        _set_field(self._pb, "limit_option", value)
 
     @property
     def locking_clause(self) -> list[AstNode]:
         return _wrap_list(self._pb.locking_clause)
 
+    @locking_clause.setter
+    def locking_clause(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "locking_clause", value)
+
     @property
     def with_clause(self) -> WithClause | None:
         return _REGISTRY["WithClause"](self._pb.with_clause) if self._pb.HasField("with_clause") else None
+
+    @with_clause.setter
+    def with_clause(self, value: WithClause | None) -> None:
+        _set_field(self._pb, "with_clause", value)
 
     @property
     def op(self) -> int:
         return self._pb.op
 
+    @op.setter
+    def op(self, value: int) -> None:
+        _set_field(self._pb, "op", value)
+
     @property
     def all(self) -> bool:
         return self._pb.all
+
+    @all.setter
+    def all(self, value: bool) -> None:
+        _set_field(self._pb, "all", value)
 
     @property
     def larg(self) -> SelectStmt | None:
         return _REGISTRY["SelectStmt"](self._pb.larg) if self._pb.HasField("larg") else None
 
+    @larg.setter
+    def larg(self, value: SelectStmt | None) -> None:
+        _set_field(self._pb, "larg", value)
+
     @property
     def rarg(self) -> SelectStmt | None:
         return _REGISTRY["SelectStmt"](self._pb.rarg) if self._pb.HasField("rarg") else None
+
+    @rarg.setter
+    def rarg(self, value: SelectStmt | None) -> None:
+        _set_field(self._pb, "rarg", value)
 
 
 class SetOperationStmt(AstNode):
@@ -8182,33 +13076,65 @@ class SetOperationStmt(AstNode):
     def op(self) -> int:
         return self._pb.op
 
+    @op.setter
+    def op(self, value: int) -> None:
+        _set_field(self._pb, "op", value)
+
     @property
     def all(self) -> bool:
         return self._pb.all
+
+    @all.setter
+    def all(self, value: bool) -> None:
+        _set_field(self._pb, "all", value)
 
     @property
     def larg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.larg)
 
+    @larg.setter
+    def larg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "larg", value)
+
     @property
     def rarg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.rarg)
+
+    @rarg.setter
+    def rarg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "rarg", value)
 
     @property
     def col_types(self) -> list[AstNode]:
         return _wrap_list(self._pb.col_types)
 
+    @col_types.setter
+    def col_types(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "col_types", value)
+
     @property
     def col_typmods(self) -> list[AstNode]:
         return _wrap_list(self._pb.col_typmods)
+
+    @col_typmods.setter
+    def col_typmods(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "col_typmods", value)
 
     @property
     def col_collations(self) -> list[AstNode]:
         return _wrap_list(self._pb.col_collations)
 
+    @col_collations.setter
+    def col_collations(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "col_collations", value)
+
     @property
     def group_clauses(self) -> list[AstNode]:
         return _wrap_list(self._pb.group_clauses)
+
+    @group_clauses.setter
+    def group_clauses(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "group_clauses", value)
 
 
 class SetToDefault(AstNode):
@@ -8227,21 +13153,41 @@ class SetToDefault(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def type_id(self) -> int:
         return self._pb.type_id
+
+    @type_id.setter
+    def type_id(self, value: int) -> None:
+        _set_field(self._pb, "type_id", value)
 
     @property
     def type_mod(self) -> int:
         return self._pb.type_mod
 
+    @type_mod.setter
+    def type_mod(self, value: int) -> None:
+        _set_field(self._pb, "type_mod", value)
+
     @property
     def collation(self) -> int:
         return self._pb.collation
 
+    @collation.setter
+    def collation(self, value: int) -> None:
+        _set_field(self._pb, "collation", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class SortBy(AstNode):
@@ -8260,21 +13206,41 @@ class SortBy(AstNode):
     def node(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.node)
 
+    @node.setter
+    def node(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "node", value)
+
     @property
     def sortby_dir(self) -> int:
         return self._pb.sortby_dir
+
+    @sortby_dir.setter
+    def sortby_dir(self, value: int) -> None:
+        _set_field(self._pb, "sortby_dir", value)
 
     @property
     def sortby_nulls(self) -> int:
         return self._pb.sortby_nulls
 
+    @sortby_nulls.setter
+    def sortby_nulls(self, value: int) -> None:
+        _set_field(self._pb, "sortby_nulls", value)
+
     @property
     def use_op(self) -> list[AstNode]:
         return _wrap_list(self._pb.use_op)
 
+    @use_op.setter
+    def use_op(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "use_op", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class SortGroupClause(AstNode):
@@ -8295,25 +13261,49 @@ class SortGroupClause(AstNode):
     def tle_sort_group_ref(self) -> int:
         return self._pb.tle_sort_group_ref
 
+    @tle_sort_group_ref.setter
+    def tle_sort_group_ref(self, value: int) -> None:
+        _set_field(self._pb, "tle_sort_group_ref", value)
+
     @property
     def eqop(self) -> int:
         return self._pb.eqop
+
+    @eqop.setter
+    def eqop(self, value: int) -> None:
+        _set_field(self._pb, "eqop", value)
 
     @property
     def sortop(self) -> int:
         return self._pb.sortop
 
+    @sortop.setter
+    def sortop(self, value: int) -> None:
+        _set_field(self._pb, "sortop", value)
+
     @property
     def reverse_sort(self) -> bool:
         return self._pb.reverse_sort
+
+    @reverse_sort.setter
+    def reverse_sort(self, value: bool) -> None:
+        _set_field(self._pb, "reverse_sort", value)
 
     @property
     def nulls_first(self) -> bool:
         return self._pb.nulls_first
 
+    @nulls_first.setter
+    def nulls_first(self, value: bool) -> None:
+        _set_field(self._pb, "nulls_first", value)
+
     @property
     def hashable(self) -> bool:
         return self._pb.hashable
+
+    @hashable.setter
+    def hashable(self, value: bool) -> None:
+        _set_field(self._pb, "hashable", value)
 
 
 class StatsElem(AstNode):
@@ -8330,9 +13320,17 @@ class StatsElem(AstNode):
     def name(self) -> str:
         return self._pb.name
 
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
+
     @property
     def expr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.expr)
+
+    @expr.setter
+    def expr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "expr", value)
 
 
 class String(AstNode):
@@ -8345,6 +13343,10 @@ class String(AstNode):
     @property
     def sval(self) -> str:
         return self._pb.sval
+
+    @sval.setter
+    def sval(self, value: str) -> None:
+        _set_field(self._pb, "sval", value)
 
 
 class SubLink(AstNode):
@@ -8365,29 +13367,57 @@ class SubLink(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def sub_link_type(self) -> int:
         return self._pb.sub_link_type
+
+    @sub_link_type.setter
+    def sub_link_type(self, value: int) -> None:
+        _set_field(self._pb, "sub_link_type", value)
 
     @property
     def sub_link_id(self) -> int:
         return self._pb.sub_link_id
 
+    @sub_link_id.setter
+    def sub_link_id(self, value: int) -> None:
+        _set_field(self._pb, "sub_link_id", value)
+
     @property
     def testexpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.testexpr)
+
+    @testexpr.setter
+    def testexpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "testexpr", value)
 
     @property
     def oper_name(self) -> list[AstNode]:
         return _wrap_list(self._pb.oper_name)
 
+    @oper_name.setter
+    def oper_name(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "oper_name", value)
+
     @property
     def subselect(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.subselect)
 
+    @subselect.setter
+    def subselect(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "subselect", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class SubPlan(AstNode):
@@ -8419,69 +13449,137 @@ class SubPlan(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def sub_link_type(self) -> int:
         return self._pb.sub_link_type
+
+    @sub_link_type.setter
+    def sub_link_type(self, value: int) -> None:
+        _set_field(self._pb, "sub_link_type", value)
 
     @property
     def testexpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.testexpr)
 
+    @testexpr.setter
+    def testexpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "testexpr", value)
+
     @property
     def param_ids(self) -> list[AstNode]:
         return _wrap_list(self._pb.param_ids)
+
+    @param_ids.setter
+    def param_ids(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "param_ids", value)
 
     @property
     def plan_id(self) -> int:
         return self._pb.plan_id
 
+    @plan_id.setter
+    def plan_id(self, value: int) -> None:
+        _set_field(self._pb, "plan_id", value)
+
     @property
     def plan_name(self) -> str:
         return self._pb.plan_name
+
+    @plan_name.setter
+    def plan_name(self, value: str) -> None:
+        _set_field(self._pb, "plan_name", value)
 
     @property
     def first_col_type(self) -> int:
         return self._pb.first_col_type
 
+    @first_col_type.setter
+    def first_col_type(self, value: int) -> None:
+        _set_field(self._pb, "first_col_type", value)
+
     @property
     def first_col_typmod(self) -> int:
         return self._pb.first_col_typmod
+
+    @first_col_typmod.setter
+    def first_col_typmod(self, value: int) -> None:
+        _set_field(self._pb, "first_col_typmod", value)
 
     @property
     def first_col_collation(self) -> int:
         return self._pb.first_col_collation
 
+    @first_col_collation.setter
+    def first_col_collation(self, value: int) -> None:
+        _set_field(self._pb, "first_col_collation", value)
+
     @property
     def use_hash_table(self) -> bool:
         return self._pb.use_hash_table
+
+    @use_hash_table.setter
+    def use_hash_table(self, value: bool) -> None:
+        _set_field(self._pb, "use_hash_table", value)
 
     @property
     def unknown_eq_false(self) -> bool:
         return self._pb.unknown_eq_false
 
+    @unknown_eq_false.setter
+    def unknown_eq_false(self, value: bool) -> None:
+        _set_field(self._pb, "unknown_eq_false", value)
+
     @property
     def parallel_safe(self) -> bool:
         return self._pb.parallel_safe
+
+    @parallel_safe.setter
+    def parallel_safe(self, value: bool) -> None:
+        _set_field(self._pb, "parallel_safe", value)
 
     @property
     def set_param(self) -> list[AstNode]:
         return _wrap_list(self._pb.set_param)
 
+    @set_param.setter
+    def set_param(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "set_param", value)
+
     @property
     def par_param(self) -> list[AstNode]:
         return _wrap_list(self._pb.par_param)
+
+    @par_param.setter
+    def par_param(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "par_param", value)
 
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
 
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
+
     @property
     def startup_cost(self) -> float:
         return self._pb.startup_cost
 
+    @startup_cost.setter
+    def startup_cost(self, value: float) -> None:
+        _set_field(self._pb, "startup_cost", value)
+
     @property
     def per_call_cost(self) -> float:
         return self._pb.per_call_cost
+
+    @per_call_cost.setter
+    def per_call_cost(self, value: float) -> None:
+        _set_field(self._pb, "per_call_cost", value)
 
 
 class SubscriptingRef(AstNode):
@@ -8506,41 +13604,81 @@ class SubscriptingRef(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def refcontainertype(self) -> int:
         return self._pb.refcontainertype
+
+    @refcontainertype.setter
+    def refcontainertype(self, value: int) -> None:
+        _set_field(self._pb, "refcontainertype", value)
 
     @property
     def refelemtype(self) -> int:
         return self._pb.refelemtype
 
+    @refelemtype.setter
+    def refelemtype(self, value: int) -> None:
+        _set_field(self._pb, "refelemtype", value)
+
     @property
     def refrestype(self) -> int:
         return self._pb.refrestype
+
+    @refrestype.setter
+    def refrestype(self, value: int) -> None:
+        _set_field(self._pb, "refrestype", value)
 
     @property
     def reftypmod(self) -> int:
         return self._pb.reftypmod
 
+    @reftypmod.setter
+    def reftypmod(self, value: int) -> None:
+        _set_field(self._pb, "reftypmod", value)
+
     @property
     def refcollid(self) -> int:
         return self._pb.refcollid
+
+    @refcollid.setter
+    def refcollid(self, value: int) -> None:
+        _set_field(self._pb, "refcollid", value)
 
     @property
     def refupperindexpr(self) -> list[AstNode]:
         return _wrap_list(self._pb.refupperindexpr)
 
+    @refupperindexpr.setter
+    def refupperindexpr(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "refupperindexpr", value)
+
     @property
     def reflowerindexpr(self) -> list[AstNode]:
         return _wrap_list(self._pb.reflowerindexpr)
+
+    @reflowerindexpr.setter
+    def reflowerindexpr(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "reflowerindexpr", value)
 
     @property
     def refexpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.refexpr)
 
+    @refexpr.setter
+    def refexpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "refexpr", value)
+
     @property
     def refassgnexpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.refassgnexpr)
+
+    @refassgnexpr.setter
+    def refassgnexpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "refassgnexpr", value)
 
 
 class SummaryResult(AstNode):
@@ -8562,29 +13700,57 @@ class SummaryResult(AstNode):
     def tables(self) -> list[SummaryResult_Table]:
         return [_REGISTRY["SummaryResult_Table"](item) for item in self._pb.tables]
 
+    @tables.setter
+    def tables(self, value: Iterable[SummaryResult_Table]) -> None:
+        _set_field(self._pb, "tables", value)
+
     @property
     def aliases(self) -> list[SummaryResult_AliasesEntry]:
         return [_REGISTRY["SummaryResult_AliasesEntry"](item) for item in self._pb.aliases]
+
+    @aliases.setter
+    def aliases(self, value: Iterable[SummaryResult_AliasesEntry]) -> None:
+        _set_field(self._pb, "aliases", value)
 
     @property
     def cte_names(self) -> list[str]:
         return list(self._pb.cte_names)
 
+    @cte_names.setter
+    def cte_names(self, value: Iterable[str]) -> None:
+        _set_field(self._pb, "cte_names", value)
+
     @property
     def functions(self) -> list[SummaryResult_Function]:
         return [_REGISTRY["SummaryResult_Function"](item) for item in self._pb.functions]
+
+    @functions.setter
+    def functions(self, value: Iterable[SummaryResult_Function]) -> None:
+        _set_field(self._pb, "functions", value)
 
     @property
     def filter_columns(self) -> list[SummaryResult_FilterColumn]:
         return [_REGISTRY["SummaryResult_FilterColumn"](item) for item in self._pb.filter_columns]
 
+    @filter_columns.setter
+    def filter_columns(self, value: Iterable[SummaryResult_FilterColumn]) -> None:
+        _set_field(self._pb, "filter_columns", value)
+
     @property
     def statement_types(self) -> list[str]:
         return list(self._pb.statement_types)
 
+    @statement_types.setter
+    def statement_types(self, value: Iterable[str]) -> None:
+        _set_field(self._pb, "statement_types", value)
+
     @property
     def truncated_query(self) -> str:
         return self._pb.truncated_query
+
+    @truncated_query.setter
+    def truncated_query(self, value: str) -> None:
+        _set_field(self._pb, "truncated_query", value)
 
 
 class SummaryResult_Table(AstNode):
@@ -8603,17 +13769,33 @@ class SummaryResult_Table(AstNode):
     def name(self) -> str:
         return self._pb.name
 
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
+
     @property
     def schema_name(self) -> str:
         return self._pb.schema_name
+
+    @schema_name.setter
+    def schema_name(self, value: str) -> None:
+        _set_field(self._pb, "schema_name", value)
 
     @property
     def table_name(self) -> str:
         return self._pb.table_name
 
+    @table_name.setter
+    def table_name(self, value: str) -> None:
+        _set_field(self._pb, "table_name", value)
+
     @property
     def context(self) -> int:
         return self._pb.context
+
+    @context.setter
+    def context(self, value: int) -> None:
+        _set_field(self._pb, "context", value)
 
 
 class SummaryResult_AliasesEntry(AstNode):
@@ -8630,9 +13812,17 @@ class SummaryResult_AliasesEntry(AstNode):
     def key(self) -> str:
         return self._pb.key
 
+    @key.setter
+    def key(self, value: str) -> None:
+        _set_field(self._pb, "key", value)
+
     @property
     def value(self) -> str:
         return self._pb.value
+
+    @value.setter
+    def value(self, value: str) -> None:
+        _set_field(self._pb, "value", value)
 
 
 class SummaryResult_Function(AstNode):
@@ -8651,17 +13841,33 @@ class SummaryResult_Function(AstNode):
     def name(self) -> str:
         return self._pb.name
 
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
+
     @property
     def function_name(self) -> str:
         return self._pb.function_name
+
+    @function_name.setter
+    def function_name(self, value: str) -> None:
+        _set_field(self._pb, "function_name", value)
 
     @property
     def schema_name(self) -> str:
         return self._pb.schema_name
 
+    @schema_name.setter
+    def schema_name(self, value: str) -> None:
+        _set_field(self._pb, "schema_name", value)
+
     @property
     def context(self) -> int:
         return self._pb.context
+
+    @context.setter
+    def context(self, value: int) -> None:
+        _set_field(self._pb, "context", value)
 
 
 class SummaryResult_FilterColumn(AstNode):
@@ -8679,13 +13885,25 @@ class SummaryResult_FilterColumn(AstNode):
     def schema_name(self) -> str:
         return self._pb.schema_name
 
+    @schema_name.setter
+    def schema_name(self, value: str) -> None:
+        _set_field(self._pb, "schema_name", value)
+
     @property
     def table_name(self) -> str:
         return self._pb.table_name
 
+    @table_name.setter
+    def table_name(self, value: str) -> None:
+        _set_field(self._pb, "table_name", value)
+
     @property
     def column(self) -> str:
         return self._pb.column
+
+    @column.setter
+    def column(self, value: str) -> None:
+        _set_field(self._pb, "column", value)
 
 
 class TableFunc(AstNode):
@@ -8716,69 +13934,137 @@ class TableFunc(AstNode):
     def functype(self) -> int:
         return self._pb.functype
 
+    @functype.setter
+    def functype(self, value: int) -> None:
+        _set_field(self._pb, "functype", value)
+
     @property
     def ns_uris(self) -> list[AstNode]:
         return _wrap_list(self._pb.ns_uris)
+
+    @ns_uris.setter
+    def ns_uris(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "ns_uris", value)
 
     @property
     def ns_names(self) -> list[AstNode]:
         return _wrap_list(self._pb.ns_names)
 
+    @ns_names.setter
+    def ns_names(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "ns_names", value)
+
     @property
     def docexpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.docexpr)
+
+    @docexpr.setter
+    def docexpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "docexpr", value)
 
     @property
     def rowexpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.rowexpr)
 
+    @rowexpr.setter
+    def rowexpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "rowexpr", value)
+
     @property
     def colnames(self) -> list[AstNode]:
         return _wrap_list(self._pb.colnames)
+
+    @colnames.setter
+    def colnames(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "colnames", value)
 
     @property
     def coltypes(self) -> list[AstNode]:
         return _wrap_list(self._pb.coltypes)
 
+    @coltypes.setter
+    def coltypes(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "coltypes", value)
+
     @property
     def coltypmods(self) -> list[AstNode]:
         return _wrap_list(self._pb.coltypmods)
+
+    @coltypmods.setter
+    def coltypmods(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "coltypmods", value)
 
     @property
     def colcollations(self) -> list[AstNode]:
         return _wrap_list(self._pb.colcollations)
 
+    @colcollations.setter
+    def colcollations(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "colcollations", value)
+
     @property
     def colexprs(self) -> list[AstNode]:
         return _wrap_list(self._pb.colexprs)
+
+    @colexprs.setter
+    def colexprs(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "colexprs", value)
 
     @property
     def coldefexprs(self) -> list[AstNode]:
         return _wrap_list(self._pb.coldefexprs)
 
+    @coldefexprs.setter
+    def coldefexprs(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "coldefexprs", value)
+
     @property
     def colvalexprs(self) -> list[AstNode]:
         return _wrap_list(self._pb.colvalexprs)
+
+    @colvalexprs.setter
+    def colvalexprs(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "colvalexprs", value)
 
     @property
     def passingvalexprs(self) -> list[AstNode]:
         return _wrap_list(self._pb.passingvalexprs)
 
+    @passingvalexprs.setter
+    def passingvalexprs(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "passingvalexprs", value)
+
     @property
     def notnulls(self) -> list[int]:
         return list(self._pb.notnulls)
+
+    @notnulls.setter
+    def notnulls(self, value: Iterable[int]) -> None:
+        _set_field(self._pb, "notnulls", value)
 
     @property
     def plan(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.plan)
 
+    @plan.setter
+    def plan(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "plan", value)
+
     @property
     def ordinalitycol(self) -> int:
         return self._pb.ordinalitycol
 
+    @ordinalitycol.setter
+    def ordinalitycol(self, value: int) -> None:
+        _set_field(self._pb, "ordinalitycol", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class TableLikeClause(AstNode):
@@ -8796,13 +14082,25 @@ class TableLikeClause(AstNode):
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
 
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
+
     @property
     def options(self) -> int:
         return self._pb.options
 
+    @options.setter
+    def options(self, value: int) -> None:
+        _set_field(self._pb, "options", value)
+
     @property
     def relation_oid(self) -> int:
         return self._pb.relation_oid
+
+    @relation_oid.setter
+    def relation_oid(self, value: int) -> None:
+        _set_field(self._pb, "relation_oid", value)
 
 
 class TableSampleClause(AstNode):
@@ -8820,13 +14118,25 @@ class TableSampleClause(AstNode):
     def tsmhandler(self) -> int:
         return self._pb.tsmhandler
 
+    @tsmhandler.setter
+    def tsmhandler(self, value: int) -> None:
+        _set_field(self._pb, "tsmhandler", value)
+
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
 
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
+
     @property
     def repeatable(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.repeatable)
+
+    @repeatable.setter
+    def repeatable(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "repeatable", value)
 
 
 class TargetEntry(AstNode):
@@ -8849,33 +14159,65 @@ class TargetEntry(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def expr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.expr)
+
+    @expr.setter
+    def expr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "expr", value)
 
     @property
     def resno(self) -> int:
         return self._pb.resno
 
+    @resno.setter
+    def resno(self, value: int) -> None:
+        _set_field(self._pb, "resno", value)
+
     @property
     def resname(self) -> str:
         return self._pb.resname
+
+    @resname.setter
+    def resname(self, value: str) -> None:
+        _set_field(self._pb, "resname", value)
 
     @property
     def ressortgroupref(self) -> int:
         return self._pb.ressortgroupref
 
+    @ressortgroupref.setter
+    def ressortgroupref(self, value: int) -> None:
+        _set_field(self._pb, "ressortgroupref", value)
+
     @property
     def resorigtbl(self) -> int:
         return self._pb.resorigtbl
+
+    @resorigtbl.setter
+    def resorigtbl(self, value: int) -> None:
+        _set_field(self._pb, "resorigtbl", value)
 
     @property
     def resorigcol(self) -> int:
         return self._pb.resorigcol
 
+    @resorigcol.setter
+    def resorigcol(self, value: int) -> None:
+        _set_field(self._pb, "resorigcol", value)
+
     @property
     def resjunk(self) -> bool:
         return self._pb.resjunk
+
+    @resjunk.setter
+    def resjunk(self, value: bool) -> None:
+        _set_field(self._pb, "resjunk", value)
 
 
 class TransactionStmt(AstNode):
@@ -8895,25 +14237,49 @@ class TransactionStmt(AstNode):
     def kind(self) -> int:
         return self._pb.kind
 
+    @kind.setter
+    def kind(self, value: int) -> None:
+        _set_field(self._pb, "kind", value)
+
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
+
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
 
     @property
     def savepoint_name(self) -> str:
         return self._pb.savepoint_name
 
+    @savepoint_name.setter
+    def savepoint_name(self, value: str) -> None:
+        _set_field(self._pb, "savepoint_name", value)
+
     @property
     def gid(self) -> str:
         return self._pb.gid
+
+    @gid.setter
+    def gid(self, value: str) -> None:
+        _set_field(self._pb, "gid", value)
 
     @property
     def chain(self) -> bool:
         return self._pb.chain
 
+    @chain.setter
+    def chain(self, value: bool) -> None:
+        _set_field(self._pb, "chain", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class TriggerTransition(AstNode):
@@ -8931,13 +14297,25 @@ class TriggerTransition(AstNode):
     def name(self) -> str:
         return self._pb.name
 
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
+
     @property
     def is_new(self) -> bool:
         return self._pb.is_new
 
+    @is_new.setter
+    def is_new(self, value: bool) -> None:
+        _set_field(self._pb, "is_new", value)
+
     @property
     def is_table(self) -> bool:
         return self._pb.is_table
+
+    @is_table.setter
+    def is_table(self, value: bool) -> None:
+        _set_field(self._pb, "is_table", value)
 
 
 class TruncateStmt(AstNode):
@@ -8955,13 +14333,25 @@ class TruncateStmt(AstNode):
     def relations(self) -> list[AstNode]:
         return _wrap_list(self._pb.relations)
 
+    @relations.setter
+    def relations(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "relations", value)
+
     @property
     def restart_seqs(self) -> bool:
         return self._pb.restart_seqs
 
+    @restart_seqs.setter
+    def restart_seqs(self, value: bool) -> None:
+        _set_field(self._pb, "restart_seqs", value)
+
     @property
     def behavior(self) -> int:
         return self._pb.behavior
+
+    @behavior.setter
+    def behavior(self, value: int) -> None:
+        _set_field(self._pb, "behavior", value)
 
 
 class TypeCast(AstNode):
@@ -8978,13 +14368,25 @@ class TypeCast(AstNode):
     def arg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.arg)
 
+    @arg.setter
+    def arg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "arg", value)
+
     @property
     def type_name(self) -> TypeName | None:
         return _REGISTRY["TypeName"](self._pb.type_name) if self._pb.HasField("type_name") else None
 
+    @type_name.setter
+    def type_name(self, value: TypeName | None) -> None:
+        _set_field(self._pb, "type_name", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class TypeName(AstNode):
@@ -9006,33 +14408,65 @@ class TypeName(AstNode):
     def names(self) -> list[AstNode]:
         return _wrap_list(self._pb.names)
 
+    @names.setter
+    def names(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "names", value)
+
     @property
     def type_oid(self) -> int:
         return self._pb.type_oid
+
+    @type_oid.setter
+    def type_oid(self, value: int) -> None:
+        _set_field(self._pb, "type_oid", value)
 
     @property
     def setof(self) -> bool:
         return self._pb.setof
 
+    @setof.setter
+    def setof(self, value: bool) -> None:
+        _set_field(self._pb, "setof", value)
+
     @property
     def pct_type(self) -> bool:
         return self._pb.pct_type
+
+    @pct_type.setter
+    def pct_type(self, value: bool) -> None:
+        _set_field(self._pb, "pct_type", value)
 
     @property
     def typmods(self) -> list[AstNode]:
         return _wrap_list(self._pb.typmods)
 
+    @typmods.setter
+    def typmods(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "typmods", value)
+
     @property
     def typemod(self) -> int:
         return self._pb.typemod
+
+    @typemod.setter
+    def typemod(self, value: int) -> None:
+        _set_field(self._pb, "typemod", value)
 
     @property
     def array_bounds(self) -> list[AstNode]:
         return _wrap_list(self._pb.array_bounds)
 
+    @array_bounds.setter
+    def array_bounds(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "array_bounds", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class UnlistenStmt(AstNode):
@@ -9045,6 +14479,10 @@ class UnlistenStmt(AstNode):
     @property
     def conditionname(self) -> str:
         return self._pb.conditionname
+
+    @conditionname.setter
+    def conditionname(self, value: str) -> None:
+        _set_field(self._pb, "conditionname", value)
 
 
 class UpdateStmt(AstNode):
@@ -9065,17 +14503,33 @@ class UpdateStmt(AstNode):
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
 
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
+
     @property
     def target_list(self) -> list[AstNode]:
         return _wrap_list(self._pb.target_list)
+
+    @target_list.setter
+    def target_list(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "target_list", value)
 
     @property
     def where_clause(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.where_clause)
 
+    @where_clause.setter
+    def where_clause(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "where_clause", value)
+
     @property
     def from_clause(self) -> list[AstNode]:
         return _wrap_list(self._pb.from_clause)
+
+    @from_clause.setter
+    def from_clause(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "from_clause", value)
 
     @property
     def returning_clause(self) -> ReturningClause | None:
@@ -9083,9 +14537,17 @@ class UpdateStmt(AstNode):
             _REGISTRY["ReturningClause"](self._pb.returning_clause) if self._pb.HasField("returning_clause") else None
         )
 
+    @returning_clause.setter
+    def returning_clause(self, value: ReturningClause | None) -> None:
+        _set_field(self._pb, "returning_clause", value)
+
     @property
     def with_clause(self) -> WithClause | None:
         return _REGISTRY["WithClause"](self._pb.with_clause) if self._pb.HasField("with_clause") else None
+
+    @with_clause.setter
+    def with_clause(self, value: WithClause | None) -> None:
+        _set_field(self._pb, "with_clause", value)
 
 
 class VacuumRelation(AstNode):
@@ -9103,13 +14565,25 @@ class VacuumRelation(AstNode):
     def relation(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.relation) if self._pb.HasField("relation") else None
 
+    @relation.setter
+    def relation(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "relation", value)
+
     @property
     def oid(self) -> int:
         return self._pb.oid
 
+    @oid.setter
+    def oid(self, value: int) -> None:
+        _set_field(self._pb, "oid", value)
+
     @property
     def va_cols(self) -> list[AstNode]:
         return _wrap_list(self._pb.va_cols)
+
+    @va_cols.setter
+    def va_cols(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "va_cols", value)
 
 
 class VacuumStmt(AstNode):
@@ -9127,13 +14601,25 @@ class VacuumStmt(AstNode):
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
 
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
+
     @property
     def rels(self) -> list[AstNode]:
         return _wrap_list(self._pb.rels)
 
+    @rels.setter
+    def rels(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "rels", value)
+
     @property
     def is_vacuumcmd(self) -> bool:
         return self._pb.is_vacuumcmd
+
+    @is_vacuumcmd.setter
+    def is_vacuumcmd(self, value: bool) -> None:
+        _set_field(self._pb, "is_vacuumcmd", value)
 
 
 class Var(AstNode):
@@ -9157,41 +14643,81 @@ class Var(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def varno(self) -> int:
         return self._pb.varno
+
+    @varno.setter
+    def varno(self, value: int) -> None:
+        _set_field(self._pb, "varno", value)
 
     @property
     def varattno(self) -> int:
         return self._pb.varattno
 
+    @varattno.setter
+    def varattno(self, value: int) -> None:
+        _set_field(self._pb, "varattno", value)
+
     @property
     def vartype(self) -> int:
         return self._pb.vartype
+
+    @vartype.setter
+    def vartype(self, value: int) -> None:
+        _set_field(self._pb, "vartype", value)
 
     @property
     def vartypmod(self) -> int:
         return self._pb.vartypmod
 
+    @vartypmod.setter
+    def vartypmod(self, value: int) -> None:
+        _set_field(self._pb, "vartypmod", value)
+
     @property
     def varcollid(self) -> int:
         return self._pb.varcollid
+
+    @varcollid.setter
+    def varcollid(self, value: int) -> None:
+        _set_field(self._pb, "varcollid", value)
 
     @property
     def varnullingrels(self) -> list[int]:
         return list(self._pb.varnullingrels)
 
+    @varnullingrels.setter
+    def varnullingrels(self, value: Iterable[int]) -> None:
+        _set_field(self._pb, "varnullingrels", value)
+
     @property
     def varlevelsup(self) -> int:
         return self._pb.varlevelsup
+
+    @varlevelsup.setter
+    def varlevelsup(self, value: int) -> None:
+        _set_field(self._pb, "varlevelsup", value)
 
     @property
     def varreturningtype(self) -> int:
         return self._pb.varreturningtype
 
+    @varreturningtype.setter
+    def varreturningtype(self, value: int) -> None:
+        _set_field(self._pb, "varreturningtype", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class VariableSetStmt(AstNode):
@@ -9211,25 +14737,49 @@ class VariableSetStmt(AstNode):
     def kind(self) -> int:
         return self._pb.kind
 
+    @kind.setter
+    def kind(self, value: int) -> None:
+        _set_field(self._pb, "kind", value)
+
     @property
     def name(self) -> str:
         return self._pb.name
+
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
 
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
 
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
+
     @property
     def jumble_args(self) -> bool:
         return self._pb.jumble_args
+
+    @jumble_args.setter
+    def jumble_args(self, value: bool) -> None:
+        _set_field(self._pb, "jumble_args", value)
 
     @property
     def is_local(self) -> bool:
         return self._pb.is_local
 
+    @is_local.setter
+    def is_local(self, value: bool) -> None:
+        _set_field(self._pb, "is_local", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class VariableShowStmt(AstNode):
@@ -9242,6 +14792,10 @@ class VariableShowStmt(AstNode):
     @property
     def name(self) -> str:
         return self._pb.name
+
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
 
 
 class ViewStmt(AstNode):
@@ -9262,25 +14816,49 @@ class ViewStmt(AstNode):
     def view(self) -> RangeVar | None:
         return _REGISTRY["RangeVar"](self._pb.view) if self._pb.HasField("view") else None
 
+    @view.setter
+    def view(self, value: RangeVar | None) -> None:
+        _set_field(self._pb, "view", value)
+
     @property
     def aliases(self) -> list[AstNode]:
         return _wrap_list(self._pb.aliases)
+
+    @aliases.setter
+    def aliases(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "aliases", value)
 
     @property
     def query(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.query)
 
+    @query.setter
+    def query(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "query", value)
+
     @property
     def replace(self) -> bool:
         return self._pb.replace
+
+    @replace.setter
+    def replace(self, value: bool) -> None:
+        _set_field(self._pb, "replace", value)
 
     @property
     def options(self) -> list[AstNode]:
         return _wrap_list(self._pb.options)
 
+    @options.setter
+    def options(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "options", value)
+
     @property
     def with_check_option(self) -> int:
         return self._pb.with_check_option
+
+    @with_check_option.setter
+    def with_check_option(self, value: int) -> None:
+        _set_field(self._pb, "with_check_option", value)
 
 
 class WindowClause(AstNode):
@@ -9309,57 +14887,113 @@ class WindowClause(AstNode):
     def name(self) -> str:
         return self._pb.name
 
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
+
     @property
     def refname(self) -> str:
         return self._pb.refname
+
+    @refname.setter
+    def refname(self, value: str) -> None:
+        _set_field(self._pb, "refname", value)
 
     @property
     def partition_clause(self) -> list[AstNode]:
         return _wrap_list(self._pb.partition_clause)
 
+    @partition_clause.setter
+    def partition_clause(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "partition_clause", value)
+
     @property
     def order_clause(self) -> list[AstNode]:
         return _wrap_list(self._pb.order_clause)
+
+    @order_clause.setter
+    def order_clause(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "order_clause", value)
 
     @property
     def frame_options(self) -> int:
         return self._pb.frame_options
 
+    @frame_options.setter
+    def frame_options(self, value: int) -> None:
+        _set_field(self._pb, "frame_options", value)
+
     @property
     def start_offset(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.start_offset)
+
+    @start_offset.setter
+    def start_offset(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "start_offset", value)
 
     @property
     def end_offset(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.end_offset)
 
+    @end_offset.setter
+    def end_offset(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "end_offset", value)
+
     @property
     def start_in_range_func(self) -> int:
         return self._pb.start_in_range_func
+
+    @start_in_range_func.setter
+    def start_in_range_func(self, value: int) -> None:
+        _set_field(self._pb, "start_in_range_func", value)
 
     @property
     def end_in_range_func(self) -> int:
         return self._pb.end_in_range_func
 
+    @end_in_range_func.setter
+    def end_in_range_func(self, value: int) -> None:
+        _set_field(self._pb, "end_in_range_func", value)
+
     @property
     def in_range_coll(self) -> int:
         return self._pb.in_range_coll
+
+    @in_range_coll.setter
+    def in_range_coll(self, value: int) -> None:
+        _set_field(self._pb, "in_range_coll", value)
 
     @property
     def in_range_asc(self) -> bool:
         return self._pb.in_range_asc
 
+    @in_range_asc.setter
+    def in_range_asc(self, value: bool) -> None:
+        _set_field(self._pb, "in_range_asc", value)
+
     @property
     def in_range_nulls_first(self) -> bool:
         return self._pb.in_range_nulls_first
+
+    @in_range_nulls_first.setter
+    def in_range_nulls_first(self, value: bool) -> None:
+        _set_field(self._pb, "in_range_nulls_first", value)
 
     @property
     def winref(self) -> int:
         return self._pb.winref
 
+    @winref.setter
+    def winref(self, value: int) -> None:
+        _set_field(self._pb, "winref", value)
+
     @property
     def copied_order(self) -> bool:
         return self._pb.copied_order
+
+    @copied_order.setter
+    def copied_order(self, value: bool) -> None:
+        _set_field(self._pb, "copied_order", value)
 
 
 class WindowDef(AstNode):
@@ -9381,33 +15015,65 @@ class WindowDef(AstNode):
     def name(self) -> str:
         return self._pb.name
 
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
+
     @property
     def refname(self) -> str:
         return self._pb.refname
+
+    @refname.setter
+    def refname(self, value: str) -> None:
+        _set_field(self._pb, "refname", value)
 
     @property
     def partition_clause(self) -> list[AstNode]:
         return _wrap_list(self._pb.partition_clause)
 
+    @partition_clause.setter
+    def partition_clause(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "partition_clause", value)
+
     @property
     def order_clause(self) -> list[AstNode]:
         return _wrap_list(self._pb.order_clause)
+
+    @order_clause.setter
+    def order_clause(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "order_clause", value)
 
     @property
     def frame_options(self) -> int:
         return self._pb.frame_options
 
+    @frame_options.setter
+    def frame_options(self, value: int) -> None:
+        _set_field(self._pb, "frame_options", value)
+
     @property
     def start_offset(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.start_offset)
+
+    @start_offset.setter
+    def start_offset(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "start_offset", value)
 
     @property
     def end_offset(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.end_offset)
 
+    @end_offset.setter
+    def end_offset(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "end_offset", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class WindowFunc(AstNode):
@@ -9433,49 +15099,97 @@ class WindowFunc(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def winfnoid(self) -> int:
         return self._pb.winfnoid
+
+    @winfnoid.setter
+    def winfnoid(self, value: int) -> None:
+        _set_field(self._pb, "winfnoid", value)
 
     @property
     def wintype(self) -> int:
         return self._pb.wintype
 
+    @wintype.setter
+    def wintype(self, value: int) -> None:
+        _set_field(self._pb, "wintype", value)
+
     @property
     def wincollid(self) -> int:
         return self._pb.wincollid
+
+    @wincollid.setter
+    def wincollid(self, value: int) -> None:
+        _set_field(self._pb, "wincollid", value)
 
     @property
     def inputcollid(self) -> int:
         return self._pb.inputcollid
 
+    @inputcollid.setter
+    def inputcollid(self, value: int) -> None:
+        _set_field(self._pb, "inputcollid", value)
+
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
+
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
 
     @property
     def aggfilter(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.aggfilter)
 
+    @aggfilter.setter
+    def aggfilter(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "aggfilter", value)
+
     @property
     def run_condition(self) -> list[AstNode]:
         return _wrap_list(self._pb.run_condition)
+
+    @run_condition.setter
+    def run_condition(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "run_condition", value)
 
     @property
     def winref(self) -> int:
         return self._pb.winref
 
+    @winref.setter
+    def winref(self, value: int) -> None:
+        _set_field(self._pb, "winref", value)
+
     @property
     def winstar(self) -> bool:
         return self._pb.winstar
+
+    @winstar.setter
+    def winstar(self, value: bool) -> None:
+        _set_field(self._pb, "winstar", value)
 
     @property
     def winagg(self) -> bool:
         return self._pb.winagg
 
+    @winagg.setter
+    def winagg(self, value: bool) -> None:
+        _set_field(self._pb, "winagg", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class WindowFuncRunCondition(AstNode):
@@ -9495,21 +15209,41 @@ class WindowFuncRunCondition(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def opno(self) -> int:
         return self._pb.opno
+
+    @opno.setter
+    def opno(self, value: int) -> None:
+        _set_field(self._pb, "opno", value)
 
     @property
     def inputcollid(self) -> int:
         return self._pb.inputcollid
 
+    @inputcollid.setter
+    def inputcollid(self, value: int) -> None:
+        _set_field(self._pb, "inputcollid", value)
+
     @property
     def wfunc_left(self) -> bool:
         return self._pb.wfunc_left
 
+    @wfunc_left.setter
+    def wfunc_left(self, value: bool) -> None:
+        _set_field(self._pb, "wfunc_left", value)
+
     @property
     def arg(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.arg)
+
+    @arg.setter
+    def arg(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "arg", value)
 
 
 class WithCheckOption(AstNode):
@@ -9529,21 +15263,41 @@ class WithCheckOption(AstNode):
     def kind(self) -> int:
         return self._pb.kind
 
+    @kind.setter
+    def kind(self, value: int) -> None:
+        _set_field(self._pb, "kind", value)
+
     @property
     def relname(self) -> str:
         return self._pb.relname
+
+    @relname.setter
+    def relname(self, value: str) -> None:
+        _set_field(self._pb, "relname", value)
 
     @property
     def polname(self) -> str:
         return self._pb.polname
 
+    @polname.setter
+    def polname(self, value: str) -> None:
+        _set_field(self._pb, "polname", value)
+
     @property
     def qual(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.qual)
 
+    @qual.setter
+    def qual(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "qual", value)
+
     @property
     def cascaded(self) -> bool:
         return self._pb.cascaded
+
+    @cascaded.setter
+    def cascaded(self, value: bool) -> None:
+        _set_field(self._pb, "cascaded", value)
 
 
 class WithClause(AstNode):
@@ -9560,13 +15314,25 @@ class WithClause(AstNode):
     def ctes(self) -> list[AstNode]:
         return _wrap_list(self._pb.ctes)
 
+    @ctes.setter
+    def ctes(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "ctes", value)
+
     @property
     def recursive(self) -> bool:
         return self._pb.recursive
 
+    @recursive.setter
+    def recursive(self, value: bool) -> None:
+        _set_field(self._pb, "recursive", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class XmlExpr(AstNode):
@@ -9591,45 +15357,89 @@ class XmlExpr(AstNode):
     def xpr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.xpr)
 
+    @xpr.setter
+    def xpr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "xpr", value)
+
     @property
     def op(self) -> int:
         return self._pb.op
+
+    @op.setter
+    def op(self, value: int) -> None:
+        _set_field(self._pb, "op", value)
 
     @property
     def name(self) -> str:
         return self._pb.name
 
+    @name.setter
+    def name(self, value: str) -> None:
+        _set_field(self._pb, "name", value)
+
     @property
     def named_args(self) -> list[AstNode]:
         return _wrap_list(self._pb.named_args)
+
+    @named_args.setter
+    def named_args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "named_args", value)
 
     @property
     def arg_names(self) -> list[AstNode]:
         return _wrap_list(self._pb.arg_names)
 
+    @arg_names.setter
+    def arg_names(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "arg_names", value)
+
     @property
     def args(self) -> list[AstNode]:
         return _wrap_list(self._pb.args)
+
+    @args.setter
+    def args(self, value: Iterable[AstNode]) -> None:
+        _set_field(self._pb, "args", value)
 
     @property
     def xmloption(self) -> int:
         return self._pb.xmloption
 
+    @xmloption.setter
+    def xmloption(self, value: int) -> None:
+        _set_field(self._pb, "xmloption", value)
+
     @property
     def indent(self) -> bool:
         return self._pb.indent
+
+    @indent.setter
+    def indent(self, value: bool) -> None:
+        _set_field(self._pb, "indent", value)
 
     @property
     def type(self) -> int:
         return self._pb.type
 
+    @type.setter
+    def type(self, value: int) -> None:
+        _set_field(self._pb, "type", value)
+
     @property
     def typmod(self) -> int:
         return self._pb.typmod
 
+    @typmod.setter
+    def typmod(self, value: int) -> None:
+        _set_field(self._pb, "typmod", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 class XmlSerialize(AstNode):
@@ -9648,21 +15458,41 @@ class XmlSerialize(AstNode):
     def xmloption(self) -> int:
         return self._pb.xmloption
 
+    @xmloption.setter
+    def xmloption(self, value: int) -> None:
+        _set_field(self._pb, "xmloption", value)
+
     @property
     def expr(self) -> AstNode | None:
         return _wrap_node_optional(self._pb.expr)
+
+    @expr.setter
+    def expr(self, value: AstNode | None) -> None:
+        _set_field(self._pb, "expr", value)
 
     @property
     def type_name(self) -> TypeName | None:
         return _REGISTRY["TypeName"](self._pb.type_name) if self._pb.HasField("type_name") else None
 
+    @type_name.setter
+    def type_name(self, value: TypeName | None) -> None:
+        _set_field(self._pb, "type_name", value)
+
     @property
     def indent(self) -> bool:
         return self._pb.indent
 
+    @indent.setter
+    def indent(self, value: bool) -> None:
+        _set_field(self._pb, "indent", value)
+
     @property
     def location(self) -> int:
         return self._pb.location
+
+    @location.setter
+    def location(self, value: int) -> None:
+        _set_field(self._pb, "location", value)
 
 
 _REGISTRY.update({

@@ -1,6 +1,8 @@
+from typing import Literal
+
 import pytest
 
-from postgast import split
+from postgast import PgQueryError, split, split_slices
 
 from .conftest import assert_pg_query_error
 
@@ -97,3 +99,42 @@ class TestSplitErrors:
     def test_invalid_method_raises_value_error(self):
         with pytest.raises(ValueError, match="Unknown split method"):
             split("SELECT 1", method="invalid")  # pyright: ignore[reportArgumentType]
+
+
+class TestSplitSlices:
+    @pytest.mark.parametrize("method", ["parser", "scanner"])
+    @pytest.mark.parametrize(
+        "sql",
+        [
+            "SELECT 1; SELECT 2",
+            "SELECT 'ü'; SELECT '日本語' AS \"名\";\n-- 🐘 comment\nSELECT 3;",
+            "/* lead */ SELECT 1;\n\n  INSERT INTO t VALUES ('é');",
+            "",
+        ],
+    )
+    def test_slices_match_split(self, sql: str, method: Literal["scanner", "parser"]):
+        slices = split_slices(sql, method=method)
+        assert [sql[s] for s in slices] == split(sql, method=method)
+        assert all(s.step is None for s in slices)
+
+    def test_multibyte_positions(self):
+        sql = "SELECT 'ü'; SELECT 2"
+        assert split_slices(sql) == [slice(0, 10), slice(12, 20)]
+
+    def test_scanner_includes_leading_whitespace(self):
+        sql = "SELECT 1;\n  SELECT 2"
+        assert sql[split_slices(sql, method="scanner")[1]] == "\n  SELECT 2"
+        assert sql[split_slices(sql, method="parser")[1]] == "SELECT 2"
+
+    def test_line_number(self):
+        sql = "SELECT 'ü';\n\nSELECT 2;\nSELECT 3"
+        lines = [sql.count("\n", 0, s.start) + 1 for s in split_slices(sql)]
+        assert lines == [1, 3, 4]
+
+    def test_unknown_method(self):
+        with pytest.raises(ValueError, match="Unknown split method"):
+            split_slices("SELECT 1", method="bogus")  # pyright: ignore[reportArgumentType]
+
+    def test_error(self):
+        with pytest.raises(PgQueryError):
+            split_slices("SELECT 'unterminated", method="scanner")

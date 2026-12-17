@@ -26,6 +26,9 @@ last release. A change that can break existing code has a **Breaking:** label. T
 - New argument `normalize(sql, utility_only=True)` calls `pg_query_normalize_utility`. It replaces only the constants
   that can hold a secret in utility statements, such as role passwords and subscription connection strings. It leaves
   DML unchanged ([#167](https://github.com/eddieland/postgast/issues/167)).
+- New function `split_slices` returns the position of each statement as a `slice` of the input `str`. The slices use
+  character indexes, so `sql[s]` returns the text that `split` returns
+  ([#168](https://github.com/eddieland/postgast/issues/168)).
 
 ### Changed
 

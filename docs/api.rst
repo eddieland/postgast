@@ -14,6 +14,8 @@ Core Functions
 
 .. autofunction:: postgast.split
 
+.. autofunction:: postgast.split_slices
+
 .. autofunction:: postgast.scan
 
 .. autofunction:: postgast.summary

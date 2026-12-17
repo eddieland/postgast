@@ -20,9 +20,15 @@ last release. A change that can break existing code has a **Breaking:** label. T
 - New attribute `postgast.__version__` holds the postgast release. New constants `PG_VERSION` and `PG_VERSION_NUM` hold
   the version of the PostgreSQL parser. New constant `LIBPG_QUERY_VERSION` holds the vendored libpg_query release
   ([#165](https://github.com/eddieland/postgast/pull/165)).
+- New class `OffsetMap` and function `char_index` convert UTF-8 byte offsets to `str` indexes. Node `location` fields,
+  `RawStmt.stmt_location`, and scan token `start` and `end` are byte offsets
+  ([#166](https://github.com/eddieland/postgast/issues/166)).
 
 ### Changed
 
+- The `PgQueryError` docs now say that `cursorpos` counts characters, not bytes. The old docs showed a byte conversion
+  that gave the wrong position for SQL text with multibyte characters
+  ([#166](https://github.com/eddieland/postgast/issues/166)).
 - The `Changelog` link in the package metadata opens `CHANGELOG.md` in place of the GitHub releases page
   ([#156](https://github.com/eddieland/postgast/pull/156)).
 

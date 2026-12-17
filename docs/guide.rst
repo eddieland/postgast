@@ -246,4 +246,26 @@ All functions raise :class:`~postgast.PgQueryError` on invalid SQL:
        postgast.parse("SELECT FROM")
    except postgast.PgQueryError as e:
        print(e.message)     # Error message
-       print(e.cursorpos)   # Position in the SQL string
+       print(e.cursorpos)   # 1-based character position in the SQL string
+
+Positions
+---------
+
+libpg_query reports two kinds of position:
+
+- ``PgQueryError.cursorpos`` is a 1-based **character** offset. Use it to index the Python ``str``.
+- The ``location`` field of each parse tree node, ``stmt_location`` and ``stmt_len`` of a ``RawStmt``, and ``start``
+  and ``end`` of a ``ScanToken`` are 0-based **byte** offsets into the UTF-8 encoding of the SQL text.
+
+The two kinds differ when the SQL text holds a multibyte character. :class:`~postgast.OffsetMap` converts byte offsets
+to string indexes. It reads the text one time, so many conversions for the same text are cheap:
+
+.. code-block:: python
+
+   sql = "SELECT 'ü', x FROM t"
+   offsets = postgast.OffsetMap(sql)
+   tree = postgast.parse(sql)
+   target = tree.stmts[0].stmt.select_stmt.target_list[1].res_target
+   print(target.location)                       # 13 (byte offset)
+   print(offsets.char_index(target.location))   # 12 (string index)
+   print(sql[offsets.char_index(target.location)])  # x

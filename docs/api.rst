@@ -73,6 +73,14 @@ DDL Analysis
 
 .. autoclass:: postgast.ObjectRef
 
+Positions
+---------
+
+.. autoclass:: postgast.OffsetMap
+   :members:
+
+.. autofunction:: postgast.char_index
+
 Version
 -------
 

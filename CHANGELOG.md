@@ -59,9 +59,16 @@ last release. A change that can break existing code has a **Breaking:** label. T
 
 ### Changed
 
+- **Breaking:** `format_sql` uses the `libpg_query` pretty printer, the printer of `deparse(pretty_print=True)`. The
+  output keeps the comments of a SQL string, and the output style changes. New arguments `indent_size`,
+  `max_line_length`, and `commas_start_of_line` set the layout. The default line length is 80 in place of 88.
+  `line_width` is deprecated and gives a `DeprecationWarning`. `postgast format` calls `format_sql`, so each statement
+  ends with a semicolon ([#188](https://github.com/eddieland/postgast/issues/188)).
+
 - The `PgQueryError` docs now say that `cursorpos` counts characters, not bytes. The old docs showed a byte conversion
   that gave the wrong position for SQL text with multibyte characters
   ([#166](https://github.com/eddieland/postgast/issues/166)).
+
 - The `Changelog` link in the package metadata opens `CHANGELOG.md` in place of the GitHub releases page
   ([#156](https://github.com/eddieland/postgast/pull/156)).
 

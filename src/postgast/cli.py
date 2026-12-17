@@ -18,9 +18,9 @@ from typing import TYPE_CHECKING, Final
 
 from google.protobuf.json_format import MessageToJson
 
-from postgast.deparse import deparse
 from postgast.errors import PgQueryError
 from postgast.fingerprint import fingerprint
+from postgast.format import format_sql
 from postgast.normalize import normalize
 from postgast.parse import parse
 from postgast.split import split
@@ -124,15 +124,13 @@ def _add_command(
 
 
 def _format(args: argparse.Namespace, sql: str) -> str:
-    return deparse(
-        parse(sql),
-        pretty_print=True,
-        comments_from=sql,
+    formatted = format_sql(
+        sql,
         indent_size=args.indent,
         max_line_length=args.max_line_length,
         commas_start_of_line=args.commas_first,
-        trailing_newline=True,
     )
+    return formatted + "\n" if formatted else ""
 
 
 def _normalize(args: argparse.Namespace, sql: str) -> str:

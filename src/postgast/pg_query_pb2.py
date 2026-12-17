@@ -107,8 +107,8 @@ def _attach_nested_types(cls: type, message_descriptor: _Descriptor) -> None:
 def _publish() -> None:
     """Bind every top-level message, enum, and enum value to a module-level name.
 
-    This mirrors what ``protoc --python_out`` emits. The enum value constants are load-bearing: ``precedence.py`` and
-    ``format/constants.py`` read them as ``pb.AEXPR_OP``, ``pb.SORTBY_ASC``, ``pb.AT_AddColumn``, and so on.
+    This mirrors what ``protoc --python_out`` emits. Other modules read the enum value constants. For example,
+    ``precedence.py`` reads ``pb.AEXPR_OP`` and ``format/formatter.py`` reads ``pb.SQL_COMMENT``.
     """
     namespace = globals()
     for name, message_descriptor in DESCRIPTOR.message_types_by_name.items():

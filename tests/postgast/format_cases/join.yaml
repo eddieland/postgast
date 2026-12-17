@@ -5,8 +5,8 @@
   pretty: |-
     SELECT *
     FROM
-      users
-      JOIN orders ON users.id = orders.user_id;
+        users
+        JOIN orders ON users.id = orders.user_id;
 
 - label: multiple_left_joins
   inputs:
@@ -14,9 +14,9 @@
   pretty: |-
     SELECT *
     FROM
-      a
-      LEFT JOIN b ON a.id = b.a_id
-      LEFT JOIN c ON b.id = c.b_id;
+        a
+        LEFT JOIN b ON a.id = b.a_id
+        LEFT JOIN c ON b.id = c.b_id;
 
 - label: natural_join
   inputs:
@@ -24,5 +24,5 @@
   pretty: |-
     SELECT *
     FROM
-      a
-      NATURAL JOIN b;
+        a
+        NATURAL JOIN b;

@@ -7,11 +7,11 @@
     ELSE 'unknown' END AS label FROM users
   pretty: |-
     SELECT
-      CASE
-        WHEN status = 1 THEN 'active'
-        WHEN status = 2 THEN 'inactive'
-        ELSE 'unknown'
-      END AS label
+        CASE
+            WHEN status = 1 THEN 'active'
+            WHEN status = 2 THEN 'inactive'
+            ELSE 'unknown'
+        END AS label
     FROM users;
 
 - label: coalesce
@@ -25,7 +25,11 @@
   inputs:
   - SELECT row_number() OVER (PARTITION BY dept ORDER BY salary DESC) FROM employees
   pretty: |-
-    SELECT row_number() OVER (PARTITION BY dept ORDER BY salary DESC)
+    SELECT
+        row_number() OVER (
+            PARTITION BY dept
+            ORDER BY salary DESC
+        )
     FROM employees;
 
 - label: agg_filter
@@ -75,7 +79,7 @@
   inputs:
   - SELECT (a + b)::integer FROM t
   pretty: |-
-    SELECT (a + b)::INTEGER
+    SELECT (a + b)::int
     FROM t;
 
 - label: unary_minus_mul
@@ -93,8 +97,8 @@
     SELECT *
     FROM t
     WHERE
-      (a = 1 OR b = 2)
-      AND (c = 3 OR d = 4);
+        (a = 1 OR b = 2)
+        AND (c = 3 OR d = 4);
 
 - label: bool_not_compound
   inputs:
@@ -102,7 +106,9 @@
   pretty: |-
     SELECT *
     FROM t
-    WHERE NOT (a = 1 AND b = 2);
+    WHERE
+        NOT (a = 1
+        AND b = 2);
 
 - label: bool_and_then_or
   inputs:
@@ -111,9 +117,8 @@
     SELECT *
     FROM t
     WHERE
-      a = 1
-      AND b = 2
-      OR c = 3;
+        (a = 1
+        AND b = 2) OR c = 3;
 
 - label: bool_nested_or_and_or
   inputs:
@@ -122,16 +127,19 @@
     SELECT *
     FROM t
     WHERE
-      a = 1
-      OR b = 2
-      AND (c = 3 OR d = 4);
+        a = 1 OR (b = 2
+        AND (c = 3 OR d = 4));
 
 # Window frames
 - label: window_rows_between
   inputs:
   - SELECT sum(x) OVER (ORDER BY y ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) FROM t
   pretty: |-
-    SELECT sum(x) OVER (ORDER BY y ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING)
+    SELECT
+        sum(x) OVER (
+            ORDER BY y
+            ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING
+        )
     FROM t;
 
 - label: window_range_unbounded
@@ -139,35 +147,54 @@
   - SELECT sum(x) OVER (ORDER BY y RANGE BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM t
   pretty: |-
     SELECT
-      sum(x) OVER (ORDER BY y RANGE BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
+        sum(x) OVER (
+            ORDER BY y
+            RANGE BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+        )
     FROM t;
 
 - label: window_groups
   inputs:
   - SELECT sum(x) OVER (ORDER BY y GROUPS BETWEEN 1 PRECEDING AND 1 FOLLOWING) FROM t
   pretty: |-
-    SELECT sum(x) OVER (ORDER BY y GROUPS BETWEEN 1 PRECEDING AND 1 FOLLOWING)
+    SELECT
+        sum(x) OVER (
+            ORDER BY y
+            GROUPS BETWEEN 1 PRECEDING AND 1 FOLLOWING
+        )
     FROM t;
 
 - label: window_no_between
   inputs:
   - SELECT sum(x) OVER (ORDER BY y ROWS UNBOUNDED PRECEDING) FROM t
   pretty: |-
-    SELECT sum(x) OVER (ORDER BY y ROWS UNBOUNDED PRECEDING)
+    SELECT
+        sum(x) OVER (
+            ORDER BY y
+            ROWS UNBOUNDED PRECEDING
+        )
     FROM t;
 
 - label: window_preceding_current
   inputs:
   - SELECT sum(x) OVER (ORDER BY y ROWS BETWEEN 5 PRECEDING AND CURRENT ROW) FROM t
   pretty: |-
-    SELECT sum(x) OVER (ORDER BY y ROWS BETWEEN 5 PRECEDING AND CURRENT ROW)
+    SELECT
+        sum(x) OVER (
+            ORDER BY y
+            ROWS BETWEEN 5 PRECEDING AND CURRENT ROW
+        )
     FROM t;
 
 - label: window_current_following
   inputs:
   - SELECT sum(x) OVER (ORDER BY y RANGE BETWEEN CURRENT ROW AND 10 FOLLOWING) FROM t
   pretty: |-
-    SELECT sum(x) OVER (ORDER BY y RANGE BETWEEN CURRENT ROW AND 10 FOLLOWING)
+    SELECT
+        sum(x) OVER (
+            ORDER BY y
+            RANGE BETWEEN CURRENT ROW AND 10 FOLLOWING
+        )
     FROM t;
 
 - label: window_exclude_ties
@@ -175,5 +202,8 @@
   - SELECT sum(x) OVER (ORDER BY y GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE TIES) FROM t
   pretty: |-
     SELECT
-      sum(x) OVER (ORDER BY y GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE TIES)
+        sum(x) OVER (
+            ORDER BY y
+            GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE TIES
+        )
     FROM t;

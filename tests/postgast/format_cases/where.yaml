@@ -6,9 +6,9 @@
     SELECT *
     FROM t
     WHERE
-      a = 1
-      AND b = 2
-      AND c = 3;
+        a = 1
+        AND b = 2
+        AND c = 3;
 
 - label: where_in
   inputs:
@@ -32,8 +32,9 @@
   pretty: |-
     SELECT *
     FROM t
-    WHERE EXISTS (
-      SELECT 1
-      FROM s
-      WHERE s.id = t.id
-    );
+    WHERE
+        EXISTS (
+            SELECT 1
+            FROM s
+            WHERE s.id = t.id
+        );

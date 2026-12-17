@@ -3,12 +3,11 @@
   inputs:
   - WITH active AS (SELECT * FROM users WHERE active = true) SELECT * FROM active
   pretty: |-
-    WITH
-      active AS (
+    WITH active AS (
         SELECT *
         FROM users
-        WHERE active = TRUE
-      )
+        WHERE active = true
+    )
     SELECT *
     FROM active;
 
@@ -19,14 +18,13 @@
     (SELECT 1 AS n UNION ALL SELECT n + 1 FROM cnt WHERE n < 10)
     SELECT n FROM cnt
   pretty: |-
-    WITH RECURSIVE
-      cnt AS (
+    WITH RECURSIVE cnt AS (
         SELECT 1 AS n
         UNION ALL
         SELECT n + 1
         FROM cnt
         WHERE n < 10
-      )
+    )
     SELECT n
     FROM cnt;
 

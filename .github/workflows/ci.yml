@@ -3,8 +3,8 @@ name: CI
 on:
   push:
     branches: ["main", "master"]
+  # Every base branch, so a pull request stacked on another pull request also runs CI.
   pull_request:
-    branches: ["main", "master"]
 
 # Cancel in-progress runs for the same PR; let every main/master push run to completion.
 concurrency:

@@ -40,6 +40,7 @@ from postgast.helpers import (
 from postgast.locks import LockMode, RelationLock, StatementLocks, statement_locks
 from postgast.nodes import AstNode, wrap
 from postgast.normalize import normalize
+from postgast.offsets import OffsetMap, char_index
 from postgast.parse import parse
 from postgast.pg_query_pb2 import ParseResult
 from postgast.plpgsql import parse_plpgsql
@@ -54,6 +55,7 @@ __all__ = [
     "__version__",
     "Assoc",
     "AstNode",
+    "char_index",
     "classify_statement",
     "deparse",
     "ensure_if_exists",
@@ -82,6 +84,7 @@ __all__ = [
     "needs_parens",
     "normalize",
     "ObjectRef",
+    "OffsetMap",
     "parse_plpgsql",
     "parse",
     "ParseResult",

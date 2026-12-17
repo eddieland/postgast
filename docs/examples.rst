@@ -499,8 +499,9 @@ highlighting, for keyword detection, or for a custom splitter:
 
    import postgast
 
-   result = postgast.scan("SELECT id FROM users WHERE active = true")
-   for token in result.tokens:
-       # Extract the token text using byte positions
-       text = "SELECT id FROM users WHERE active = true"[token.start:token.end]
+   sql = "SELECT id FROM users WHERE active = true"
+   offsets = postgast.OffsetMap(sql)
+   for token in postgast.scan(sql).tokens:
+       # start and end are UTF-8 byte offsets. OffsetMap converts them to string indexes.
+       text = sql[offsets.char_slice(token.start, token.end)]
        print(f"{text:12s}  token={token.token}  keyword={token.keyword_kind}")

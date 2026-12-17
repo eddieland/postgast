@@ -23,6 +23,9 @@ last release. A change that can break existing code has a **Breaking:** label. T
 - New class `OffsetMap` and function `char_index` convert UTF-8 byte offsets to `str` indexes. Node `location` fields,
   `RawStmt.stmt_location`, and scan token `start` and `end` are byte offsets
   ([#166](https://github.com/eddieland/postgast/issues/166)).
+- New argument `normalize(sql, utility_only=True)` calls `pg_query_normalize_utility`. It replaces only the constants
+  that can hold a secret in utility statements, such as role passwords and subscription connection strings. It leaves
+  DML unchanged ([#167](https://github.com/eddieland/postgast/issues/167)).
 
 ### Changed
 

@@ -231,6 +231,9 @@ lib.pg_query_parse_protobuf.restype = PgQueryProtobufParseResult
 lib.pg_query_normalize.argtypes = [c_char_p]
 lib.pg_query_normalize.restype = PgQueryNormalizeResult
 
+lib.pg_query_normalize_utility.argtypes = [c_char_p]
+lib.pg_query_normalize_utility.restype = PgQueryNormalizeResult
+
 lib.pg_query_fingerprint.argtypes = [c_char_p]
 lib.pg_query_fingerprint.restype = PgQueryFingerprintResult
 

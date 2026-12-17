@@ -6,6 +6,10 @@ Core Functions
 
 .. autofunction:: postgast.parse
 
+.. autoclass:: postgast.ParseMode
+   :members:
+   :undoc-members:
+
 .. autofunction:: postgast.deparse
 
 .. autofunction:: postgast.normalize

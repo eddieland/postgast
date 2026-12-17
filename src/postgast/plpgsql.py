@@ -24,6 +24,25 @@ def parse_plpgsql(sql: str) -> list[dict[str, Any]]:
 
     Raises:
         PgQueryError: If the input contains a syntax error.
+
+    Example:
+        Each expression in the body is a ``PLpgSQL_expr`` dictionary with the text in ``"query"`` and a
+        ``"parseMode"`` value. The JSON leaves out ``"parseMode"`` when it is ``0``. Pass the value to
+        :func:`~postgast.parse` to get the tree of the expression:
+
+        >>> from postgast import ParseMode, parse
+        >>> funcs = parse_plpgsql(
+        ...     "CREATE FUNCTION f() RETURNS int LANGUAGE plpgsql AS $$ BEGIN RETURN 1 + 2; END $$"
+        ... )
+        >>> expr = funcs[0]["PLpgSQL_function"]["action"]["PLpgSQL_stmt_block"]["body"][0][
+        ...     "PLpgSQL_stmt_return"
+        ... ]["expr"]
+        >>> expr["PLpgSQL_expr"]
+        {'query': '1 + 2', 'parseMode': 2}
+        >>> mode = ParseMode(expr["PLpgSQL_expr"].get("parseMode", 0))
+        >>> tree = parse(expr["PLpgSQL_expr"]["query"], mode=mode)
+        >>> tree.stmts[0].stmt.select_stmt.target_list[0].res_target.val.HasField("a_expr")
+        True
     """
     result = lib.pg_query_parse_plpgsql(sql.encode("utf-8"))
     try:

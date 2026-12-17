@@ -29,6 +29,10 @@ last release. A change that can break existing code has a **Breaking:** label. T
 - New function `split_slices` returns the position of each statement as a `slice` of the input `str`. The slices use
   character indexes, so `sql[s]` returns the text that `split` returns
   ([#168](https://github.com/eddieland/postgast/issues/168)).
+- `parse` and `summary` take new keyword arguments. `mode` takes a `ParseMode` value and parses a PL/pgSQL expression, a
+  PL/pgSQL assignment, or a type name. `standard_conforming_strings`, `backslash_quote`, and `escape_string_warning` set
+  the PostgreSQL settings that change how string literals are read
+  ([#175](https://github.com/eddieland/postgast/issues/175)).
 
 ### Changed
 

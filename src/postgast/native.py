@@ -228,6 +228,9 @@ lib.pg_query_parse.restype = PgQueryParseResult
 lib.pg_query_parse_protobuf.argtypes = [c_char_p]
 lib.pg_query_parse_protobuf.restype = PgQueryProtobufParseResult
 
+lib.pg_query_parse_protobuf_opts.argtypes = [c_char_p, c_int]
+lib.pg_query_parse_protobuf_opts.restype = PgQueryProtobufParseResult
+
 lib.pg_query_normalize.argtypes = [c_char_p]
 lib.pg_query_normalize.restype = PgQueryNormalizeResult
 

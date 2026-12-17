@@ -4,6 +4,7 @@ EXPORTS
     pg_query_deparse_protobuf
     pg_query_deparse_protobuf_opts
     pg_query_fingerprint
+    pg_query_fingerprint_opts
     pg_query_free_deparse_comments_result
     pg_query_free_deparse_result
     pg_query_free_fingerprint_result

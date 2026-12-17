@@ -33,6 +33,10 @@ last release. A change that can break existing code has a **Breaking:** label. T
   PL/pgSQL assignment, or a type name. `standard_conforming_strings`, `backslash_quote`, and `escape_string_warning` set
   the PostgreSQL settings that change how string literals are read
   ([#175](https://github.com/eddieland/postgast/issues/175)).
+- `fingerprint` takes new keyword arguments `ignore_aliases`, `include_schema`, and `full_relname`. They change how the
+  fingerprint treats table references. `ignore_aliases=True, include_schema=True` gives the fingerprint of libpg_query
+  17 and earlier. `fingerprint` also takes the parser arguments of `parse`
+  ([#176](https://github.com/eddieland/postgast/issues/176)).
 
 ### Changed
 

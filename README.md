@@ -69,6 +69,7 @@ stmts = postgast.split("SELECT 1; SELECT 2;")
 | **DDL Locks**    | Lock mode, table rewrite, and full scan for each DDL statement             |
 | **Dependencies** | Relations, functions, and types that each statement uses                   |
 | **Pretty Print** | Rudimentary SQL formatting via AST round-trip (strips comments)            |
+| **Command Line** | `postgast` command: format, normalize, fingerprint, parse, split           |
 
 `postgast` uses `libpg_query` from the `18-latest` branch, the PostgreSQL 18 parser.
 
@@ -118,6 +119,23 @@ try:
 except postgast.FormatCheckError:
     formatted = sql
 ```
+
+## Command Line
+
+The `postgast` command reads SQL from a file, or from standard input when you give no file or `-`. `python -m postgast`
+runs the same command.
+
+```bash
+postgast format query.sql         # pretty-print with the libpg_query printer (keeps comments)
+postgast format < query.sql       # read standard input
+postgast normalize query.sql      # replace constants with $1, $2, ...
+postgast fingerprint query.sql    # print the fingerprint as hexadecimal
+postgast parse query.sql          # print the parse tree as JSON
+postgast split -0 schema.sql      # end each statement with NUL, for xargs -0
+```
+
+`postgast COMMAND --help` lists the options of each command. A syntax error gives exit status 1 and a message in the
+form `file:line:column: error: message`. A file that cannot be read gives exit status 2.
 
 ## Motivation
 

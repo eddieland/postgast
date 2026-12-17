@@ -184,7 +184,7 @@ def _set_field(pb: Message, name: str, value: Any) -> None:
     """Set field *name* of *pb* to *value*. A generated setter calls this function."""
     field = pb.DESCRIPTOR.fields_by_name[name]
     label = f"{pb.DESCRIPTOR.name}.{name}"
-    if field.label == FieldDescriptor.LABEL_REPEATED:
+    if _is_repeated(field):
         if isinstance(value, (str, bytes, AstNode, Message)):
             msg = f"{label} takes a list, not {type(value).__name__}"
             raise TypeError(msg)
@@ -229,11 +229,22 @@ def _message_to_dict(pb: Message) -> dict[str, Any]:
     result: dict[str, Any] = {"_type": pb.DESCRIPTOR.name}
     for field, value in pb.ListFields():
         key = field.name + "_" if keyword.iskeyword(field.name) else field.name
-        if field.label == FieldDescriptor.LABEL_REPEATED:
+        if _is_repeated(field):
             result[key] = [_value_to_plain(field, item) for item in value]
         else:
             result[key] = _value_to_plain(field, value)
     return result
+
+
+def _is_repeated(field: FieldDescriptor) -> bool:
+    """Tell whether *field* is a repeated field.
+
+    protobuf 7 removes ``FieldDescriptor.label`` and protobuf 5 has no ``is_repeated``, so this function reads either.
+    """
+    is_repeated = getattr(field, "is_repeated", None)
+    if is_repeated is not None:
+        return bool(is_repeated)
+    return field.label == FieldDescriptor.LABEL_REPEATED
 
 
 def _value_to_plain(field: FieldDescriptor, value: Any) -> Any:

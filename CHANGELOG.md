@@ -4,7 +4,7 @@ This file lists the changes in each release of postgast. The top section, marked
 last release. A change that can break existing code has a **Breaking:** label. The
 [GitHub releases](https://github.com/eddieland/postgast/releases) list every pull request.
 
-## 0.5.0 (unreleased)
+## 0.5.0 (2026-12-17)
 
 ### Added
 

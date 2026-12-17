@@ -24,25 +24,6 @@ need `protoc`. `postgast` builds its message classes at import time from a descr
   <img src="https://raw.githubusercontent.com/eddieland/postgast/main/docs/logo.png" width="350" alt="postgast logo"/>
 </p>
 
-## Features
-
-| Feature          | Status    | Description                                                                |
-| ---------------- | --------- | -------------------------------------------------------------------------- |
-| **Parse**        | Available | SQL text to protobuf AST                                                   |
-| **Deparse**      | Available | AST back to SQL text                                                       |
-| **Normalize**    | Available | Replace constants with parameter placeholders                              |
-| **Fingerprint**  | Available | Identify structurally equivalent statements                                |
-| **Split**        | Available | Split multi-statement strings (respects strings, comments, dollar-quoting) |
-| **Scan**         | Available | Tokenize SQL with keyword classification                                   |
-| **Summary**      | Available | Tables with context, functions, filter columns, and query truncation       |
-| **Tree Walking** | Available | Walk/visit AST nodes with depth-first traversal and visitor pattern        |
-| **AST Helpers**  | Available | Extract tables, columns, functions; generate DROP from CREATE DDL          |
-| **DDL Locks**    | Available | Lock mode, table rewrite, and full scan for each DDL statement             |
-| **Dependencies** | Available | Relations, functions, and types that each statement uses                   |
-| **Pretty Print** | Available | Rudimentary SQL formatting via AST round-trip (strips comments)            |
-
-`postgast` uses `libpg_query` from the `18-latest` branch, the PostgreSQL 18 parser.
-
 ## Installation
 
 ```bash
@@ -71,6 +52,25 @@ fp = postgast.fingerprint("SELECT * FROM users WHERE id = 42")
 stmts = postgast.split("SELECT 1; SELECT 2;")
 # => ["SELECT 1", "SELECT 2"]
 ```
+
+## Features
+
+| Feature          | Description                                                                |
+| ---------------- | -------------------------------------------------------------------------- |
+| **Parse**        | SQL text to protobuf AST                                                   |
+| **Deparse**      | AST back to SQL text                                                       |
+| **Normalize**    | Replace constants with parameter placeholders                              |
+| **Fingerprint**  | Identify structurally equivalent statements                                |
+| **Split**        | Split multi-statement strings (respects strings, comments, dollar-quoting) |
+| **Scan**         | Tokenize SQL with keyword classification                                   |
+| **Summary**      | Tables with context, functions, filter columns, and query truncation       |
+| **Tree Walking** | Walk/visit AST nodes with depth-first traversal and visitor pattern        |
+| **AST Helpers**  | Extract tables, columns, functions; generate DROP from CREATE DDL          |
+| **DDL Locks**    | Lock mode, table rewrite, and full scan for each DDL statement             |
+| **Dependencies** | Relations, functions, and types that each statement uses                   |
+| **Pretty Print** | Rudimentary SQL formatting via AST round-trip (strips comments)            |
+
+`postgast` uses `libpg_query` from the `18-latest` branch, the PostgreSQL 18 parser.
 
 ## Pretty Printing
 

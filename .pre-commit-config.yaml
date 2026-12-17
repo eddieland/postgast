@@ -1,5 +1,5 @@
-# Best-effort local checks before push. Mirrors CI lint steps (minus basedpyright,
-# which is too slow for a pre-commit hook).
+# Best-effort local checks before push. Mirrors CI lint steps (minus pyrefly, which checks
+# the whole project rather than the files a commit changes).
 # Run `uv tool install prek && prek install` to activate.
 # See https://prek.j178.dev
 
@@ -12,14 +12,14 @@ repos:
       - id: check-yaml
       - id: check-toml
 
-  - repo: https://github.com/hukkin/mdformat
-    rev: 0.7.22
+  # The rumdl that uv.lock pins, so the hook and CI agree.
+  - repo: local
     hooks:
-      - id: mdformat
-        additional_dependencies:
-          - mdformat-gfm
-          - mdformat-pyproject
-          - mdformat-ruff
+      - id: rumdl-fmt
+        name: rumdl fmt
+        language: system
+        entry: uv run --no-sync rumdl fmt
+        types: [markdown]
 
   - repo: https://github.com/codespell-project/codespell
     rev: v2.4.1

@@ -40,7 +40,7 @@ def _default_pool_file_name(name: str) -> str:
     Raises:
         KeyError: If the default pool holds no file by that name.
     """
-    return descriptor_pool.Default().FindFileByName(name).name  # pyright: ignore[reportUnknownMemberType,reportUnknownVariableType]
+    return descriptor_pool.Default().FindFileByName(name).name
 
 
 def _default_pool_registration(name: str) -> str | None:
@@ -57,16 +57,16 @@ def _pool_from_committed_descriptor() -> descriptor_pool.DescriptorPool:
     file_set = descriptor_pb2.FileDescriptorSet()
     file_set.ParseFromString(_DESCRIPTOR_PATH.read_bytes())
     for file_proto in file_set.file:
-        pool.Add(file_proto)  # pyright: ignore[reportUnknownMemberType]
+        pool.Add(file_proto)
     return pool
 
 
 def _parse_result_class_from(pool: descriptor_pool.DescriptorPool) -> type[pg_query_pb2.ParseResult]:
     """Build a ``pg_query.ParseResult`` class out of ``pool``."""
-    descriptor = pool.FindMessageTypeByName("pg_query.ParseResult")  # pyright: ignore[reportUnknownMemberType,reportUnknownVariableType]
+    descriptor = pool.FindMessageTypeByName("pg_query.ParseResult")
     return cast(
         "type[pg_query_pb2.ParseResult]",
-        message_factory.GetMessageClass(descriptor),  # pyright: ignore[reportUnknownArgumentType]
+        message_factory.GetMessageClass(descriptor),
     )
 
 
@@ -170,14 +170,14 @@ class TestPublishedSurface:
 
 class TestDescriptorPool:
     def test_pool_is_private(self):
-        assert DESCRIPTOR_POOL is not descriptor_pool.Default()  # pyright: ignore[reportUnknownMemberType]
+        assert DESCRIPTOR_POOL is not descriptor_pool.Default()
 
     def test_schema_is_absent_from_the_default_pool(self):
         assert _default_pool_registration("pg_query.proto") is None
 
     def test_pool_resolves_by_fully_qualified_name(self):
-        node = DESCRIPTOR_POOL.FindMessageTypeByName("pg_query.Node")  # pyright: ignore[reportUnknownMemberType,reportUnknownVariableType]
-        assert node.name == "Node"  # pyright: ignore[reportUnknownMemberType]
+        node = DESCRIPTOR_POOL.FindMessageTypeByName("pg_query.Node")
+        assert node.name == "Node"
 
     def test_coexists_with_another_registration_of_the_same_schema(self):
         """Importing postgast must not conflict with pg_query.proto already in the default pool."""

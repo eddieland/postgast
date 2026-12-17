@@ -58,18 +58,15 @@ test = [
 ]
 dev = [
     { include-group = "test" },
-    "basedpyright>=1.38.0",
     # Codemods that hold the code to its conventions, such as Final on every module constant. `make fmt` applies them
     # and CI checks them. brash needs Python 3.12 or later. The [tool.brash] table below configures it.
     "brash>=0.3.0 ; python_full_version >= '3.12'",
     "codespell>=2.4.1",
     "grpcio-tools>=1.70",
-    "mdformat-frontmatter>=2.0.0",
-    "mdformat-gfm>=1.0.0",
-    "mdformat-pyproject>=0.0.2",
-    "mdformat-ruff>=0.1",
-    "mdformat>=1.0.0",
+    "pyrefly>=1.4.1",
     "ruff>=0.15.1",
+    "rumdl>=0.3.11",
+    "types-protobuf>=7.36.2.20261217",
 ]
 docs = [
     "sphinx>=8.0",
@@ -196,38 +193,17 @@ convention = "google"
     "TC001",   # https://docs.astral.sh/ruff/rules/typing-only-first-party-import/ — marimo cells can't use TYPE_CHECKING blocks
 ]
 
-[tool.basedpyright]
-# BasedPyright currently seems like the best type checker option, much faster
-# than mypy and with a good extension for VSCode/Cursor.
-# https://marketplace.visualstudio.com/items?itemName=detachhead.basedpyright
-# https://docs.basedpyright.com/latest/configuration/config-files/#sample-pyprojecttoml-file
-include = ["src", "tests"]
-exclude = ["src/postgast/pg_query_pb2.pyi", "src/postgast/nodes/", "tests/postgast/test_nodes.py"]
-# By default BasedPyright is very strict, so you almost certainly want to disable
-# some of the rules.
-# First, these turn off warnings about (yes) how you ignore warnings:
-reportIgnoreCommentWithoutRule = false
-reportUnnecessaryTypeIgnoreComment = false
-# A few typically noisy warnings are next.
-# How many you enable is up to you. The first few are off by default, but you can
-# comment/uncomment these as desired:
-reportMissingTypeStubs = false
-reportUnusedCallResult = false
-reportAny = false
-reportExplicitAny = false
-reportImplicitStringConcatenation = false
-reportUnreachable = false
-reportUnannotatedClassAttribute = false
-# Enforce type annotations — previously warnings, now errors.
-reportMissingParameterType = "error"
-reportUnknownParameterType = "error"
-reportUnknownArgumentType = "error"
-reportUnknownMemberType = "error"
-reportUnknownVariableType = "error"
-# reportPrivateImportUsage = false
-# reportPrivateLocalImportUsage = false
-# reportMissingImports = false
-# reportUnnecessaryIsInstance = false
+# Strict preset. Tests and recipes are checked as well. The generated code (the protobuf stubs and the typed node
+# classes, with the test that walks them) is left out: its generator, not a person, decides its shape.
+[tool.pyrefly]
+preset = "strict"
+project-includes = ["src", "tests", "recipes"]
+project-excludes = ["src/postgast/pg_query_pb2.pyi", "src/postgast/nodes/**", "tests/postgast/test_nodes.py"]
+search-path = ["src", "."]
+
+[tool.pyrefly.errors]
+# `typing.override` is Python 3.12 or later, and postgast supports 3.10.
+missing-override-decorator = false
 
 [tool.cibuildwheel]
 # The build hook tags each wheel py3-none-<platform>. cibuildwheel builds that wheel once, with the first Python in this
@@ -247,9 +223,23 @@ archs = ["arm64", "x86_64"]
 [tool.cibuildwheel.windows]
 archs = ["AMD64", "ARM64"]
 
-[tool.mdformat]
-wrap = 120
-end_of_line = "lf"
+# Markdown: every default rule. Tables and code blocks may run past the line length: neither can be wrapped.
+[tool.rumdl]
+line-length = 120
+exclude = ["vendor", "docs/_build"]
+
+[tool.rumdl.MD013]
+tables = false
+code-blocks = false
+
+# The README's logo block is HTML, the one way Markdown can center an image and set its width.
+[tool.rumdl.MD033]
+allowed-elements = ["img", "p"]
+
+[tool.rumdl.per-file-ignores]
+# Includes, not documents: the heading is in the file they include.
+"CLAUDE.md" = ["MD041"]
+"docs/changelog.md" = ["MD041"]
 
 [tool.codespell]
 ignore-words-list = "fo,inh,inout,larg"

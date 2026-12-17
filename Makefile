@@ -30,14 +30,14 @@ $(NATIVE_LIB):
 
 # brash runs before ruff. A codemod adds an import unsorted, and ruff then sorts and formats it.
 fmt: ## Run autoformatters and autofixers
-	uv run mdformat $(DOC_PATHS)
+	uv run rumdl fmt .
 	uv run codespell --write-changes $(SRC_PATHS) $(DOC_PATHS)
 	uv run brash $(SRC_PATHS)
 	uv run ruff check --fix $(SRC_PATHS)
 	uv run ruff format $(SRC_PATHS)
 
-lint: fmt ## Format, then type-check (basedpyright)
-	uv run basedpyright --stats $(SRC_PATHS)
+lint: fmt ## Format, then type-check (pyrefly)
+	uv run pyrefly check
 
 test: $(NATIVE_LIB) ## Run tests
 	uv run pytest -m "not fuzz"

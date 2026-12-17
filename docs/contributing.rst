@@ -22,7 +22,7 @@ Development Commands
 .. code-block:: bash
 
    make fmt       # Autoformat (mdformat, codespell, ruff)
-   make lint      # Format + type-check (basedpyright)
+   make lint      # Format + type-check (pyrefly)
    make test      # Run tests
    make coverage  # Tests with coverage report
    make all       # install + lint + test

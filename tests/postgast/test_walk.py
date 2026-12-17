@@ -84,7 +84,7 @@ class TestVisitor:
         visited_types: list[str] = []
 
         class V(Visitor):
-            def generic_visit(self, node: Message) -> None:  # pyright: ignore[reportImplicitOverride]
+            def generic_visit(self, node: Message) -> None:
                 visited_types.append(type(node).DESCRIPTOR.name)
                 super().generic_visit(node)
 
@@ -152,7 +152,7 @@ class TestVisitor:
                 self.tables: list[str] = []
 
             def visit_RangeVar(self, node: Message) -> None:
-                self.tables.append(node.relname)  # pyright: ignore[reportUnknownMemberType,reportUnknownArgumentType,reportAttributeAccessIssue]
+                self.tables.append(node.relname)  # pyrefly: ignore[missing-attribute]
 
         collector = TableCollector()
         collector.visit(parse("SELECT a FROM t1 JOIN t2 ON t1.id = t2.id"))
@@ -220,7 +220,7 @@ class TestTypedVisitor:
         visited_types: list[str] = []
 
         class V(TypedVisitor):
-            def generic_visit(self, node: AstNode) -> None:  # pyright: ignore[reportImplicitOverride]
+            def generic_visit(self, node: AstNode) -> None:
                 visited_types.append(type(node).__name__)
                 super().generic_visit(node)
 
@@ -271,7 +271,7 @@ class TestTypedVisitor:
                 self.tables: list[str] = []
 
             def visit_RangeVar(self, node: AstNode) -> None:
-                self.tables.append(node.relname)  # pyright: ignore[reportAttributeAccessIssue,reportUnknownMemberType,reportUnknownArgumentType]
+                self.tables.append(node.relname)  # pyrefly: ignore[missing-attribute]
 
         collector = TableCollector()
         collector.visit(wrap(parse("SELECT * FROM t1 JOIN t2 ON t1.id = t2.id")))

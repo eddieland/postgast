@@ -100,7 +100,8 @@ def _(
     _columns: list[str] = []
     for _field_name, _msg in walk(_tree):
         if type(_msg).__name__ == "ColumnRef":
-            _parts: list[str] = [f.string.sval for f in _msg.fields if f.HasField("string")]  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType, reportAttributeAccessIssue]
+            _fields = _msg.fields  # pyrefly: ignore[missing-attribute]
+            _parts: list[str] = [f.string.sval for f in _fields if f.HasField("string")]
             if _parts:
                 _columns.append(".".join(_parts))
 

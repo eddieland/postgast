@@ -61,7 +61,7 @@ def deparse(
         >>> deparse(parse(sql), comments_from=sql)
         'SELECT id FROM users /* primary key */'
     """
-    pb: Message = tree._pb if isinstance(tree, AstNode) else tree  # pyright: ignore[reportPrivateUsage]
+    pb: Message = tree._pb if isinstance(tree, AstNode) else tree
     data = pb.SerializeToString()
     buf = ctypes.create_string_buffer(data)
     pbuf = PgQueryProtobuf(len=len(data), data=ctypes.cast(buf, ctypes.c_void_p).value)

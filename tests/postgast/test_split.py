@@ -98,7 +98,7 @@ class TestSplitErrors:
 
     def test_invalid_method_raises_value_error(self):
         with pytest.raises(ValueError, match="Unknown split method"):
-            split("SELECT 1", method="invalid")  # pyright: ignore[reportArgumentType]
+            split("SELECT 1", method="invalid")  # pyrefly: ignore[bad-argument-type]
 
 
 class TestSplitSlices:
@@ -133,7 +133,7 @@ class TestSplitSlices:
 
     def test_unknown_method(self):
         with pytest.raises(ValueError, match="Unknown split method"):
-            split_slices("SELECT 1", method="bogus")  # pyright: ignore[reportArgumentType]
+            split_slices("SELECT 1", method="bogus")  # pyrefly: ignore[bad-argument-type]
 
     def test_error(self):
         with pytest.raises(PgQueryError):

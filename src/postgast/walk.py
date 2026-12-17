@@ -120,9 +120,9 @@ def walk_typed(node: AstNode) -> Generator[tuple[str, AstNode], None, None]:
         val: A_Const
         ival: Integer
     """
-    from postgast.nodes.base import _wrap  # pyright: ignore[reportPrivateUsage]
+    from postgast.nodes.base import _wrap
 
-    for field_name, message in walk(node._pb):  # pyright: ignore[reportPrivateUsage]
+    for field_name, message in walk(node._pb):
         yield field_name, _wrap(message)
 
 
@@ -205,7 +205,7 @@ class TypedVisitor:
         Override this method to customize the default traversal behavior. Call ``super().generic_visit(node)`` from a
         ``visit_*`` handler to continue recursion into a node's children after custom processing.
         """
-        from postgast.nodes.base import _wrap  # pyright: ignore[reportPrivateUsage]
+        from postgast.nodes.base import _wrap
 
-        for _field_name, child in _iter_children(node._pb):  # pyright: ignore[reportPrivateUsage]
+        for _field_name, child in _iter_children(node._pb):
             self.visit(_wrap(child))

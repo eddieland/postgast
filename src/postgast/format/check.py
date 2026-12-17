@@ -2,15 +2,15 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Final, cast
+from typing import TYPE_CHECKING, Final
 
 from google.protobuf.descriptor import FieldDescriptor
+from google.protobuf.message import Message
 
 import postgast.pg_query_pb2 as pb
 
 if TYPE_CHECKING:
     from google.protobuf.internal.containers import RepeatedCompositeFieldContainer
-    from google.protobuf.message import Message
 
 #: Byte offset fields whose names do not end in ``location``.
 _OTHER_POSITION_FIELDS: Final = frozenset({"stmt_len", "list_start", "list_end", "rexpr_list_start", "rexpr_list_end"})
@@ -56,11 +56,13 @@ def _strip(message: Message) -> None:
         message.ClearField("oper_name")
     for field, value in message.ListFields():
         if field.type == FieldDescriptor.TYPE_MESSAGE:
-            if cast("int", field.label) == FieldDescriptor.LABEL_REPEATED:
+            # ListFields gives a message for a singular field and a container for a repeated field.
+            # FieldDescriptor.label is not in protobuf 7, so the type of the value decides.
+            if isinstance(value, Message):
+                _strip(value)
+            else:
                 for item in value:
                     _strip(item)
-            else:
-                _strip(value)
         elif _is_position(field.name):
             message.ClearField(field.name)
 

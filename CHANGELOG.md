@@ -4,22 +4,10 @@ This file lists the changes in each release of postgast. The top section, marked
 last release. A change that can break existing code has a **Breaking:** label. The
 [GitHub releases](https://github.com/eddieland/postgast/releases) list every pull request.
 
-## 0.4.0 (unreleased)
+## 0.5.0 (unreleased)
 
 ### Added
 
-- New function `statement_locks` returns the lock that each DDL statement takes on each relation. It also tells whether
-  the statement rewrites or scans the table. When the answer depends on the database, the value is `None` and a note
-  tells why ([#157](https://github.com/eddieland/postgast/issues/157)).
-- New function `statement_dependencies` returns the relations, functions, and types that each statement uses. It leaves
-  out CTE names, built-in types, and the object that the statement creates. It reads `LANGUAGE sql` function bodies
-  ([#158](https://github.com/eddieland/postgast/issues/158)).
-- New functions `extract_matview_identity` and `extract_policy_identity` return the identity of a
-  `CREATE MATERIALIZED VIEW` and a `CREATE POLICY` statement. `to_drop` accepts `CREATE POLICY` and returns
-  `DROP POLICY name ON table` ([#159](https://github.com/eddieland/postgast/issues/159)).
-- New attribute `postgast.__version__` holds the postgast release. New constants `PG_VERSION` and `PG_VERSION_NUM` hold
-  the version of the PostgreSQL parser. New constant `LIBPG_QUERY_VERSION` holds the vendored libpg_query release
-  ([#165](https://github.com/eddieland/postgast/pull/165)).
 - New function `version_info` returns the versions of postgast, PostgreSQL, libpg_query, `protobuf`, and Python, with
   the platform. New constant `LIBPG_QUERY_PATH` holds the path of the loaded libpg_query library
   ([#177](https://github.com/eddieland/postgast/pull/177)).
@@ -64,10 +52,28 @@ last release. A change that can break existing code has a **Breaking:** label. T
   `max_line_length`, and `commas_start_of_line` set the layout. The default line length is 80 in place of 88.
   `line_width` is deprecated and gives a `DeprecationWarning`. `postgast format` calls `format_sql`, so each statement
   ends with a semicolon ([#188](https://github.com/eddieland/postgast/issues/188)).
-
 - The `PgQueryError` docs now say that `cursorpos` counts characters, not bytes. The old docs showed a byte conversion
   that gave the wrong position for SQL text with multibyte characters
   ([#166](https://github.com/eddieland/postgast/issues/166)).
+
+## 0.4.0 (2026-12-17)
+
+### Added
+
+- New function `statement_locks` returns the lock that each DDL statement takes on each relation. It also tells whether
+  the statement rewrites or scans the table. When the answer depends on the database, the value is `None` and a note
+  tells why ([#157](https://github.com/eddieland/postgast/issues/157)).
+- New function `statement_dependencies` returns the relations, functions, and types that each statement uses. It leaves
+  out CTE names, built-in types, and the object that the statement creates. It reads `LANGUAGE sql` function bodies
+  ([#158](https://github.com/eddieland/postgast/issues/158)).
+- New functions `extract_matview_identity` and `extract_policy_identity` return the identity of a
+  `CREATE MATERIALIZED VIEW` and a `CREATE POLICY` statement. `to_drop` accepts `CREATE POLICY` and returns
+  `DROP POLICY name ON table` ([#159](https://github.com/eddieland/postgast/issues/159)).
+- New attribute `postgast.__version__` holds the postgast release. New constants `PG_VERSION` and `PG_VERSION_NUM` hold
+  the version of the PostgreSQL parser. New constant `LIBPG_QUERY_VERSION` holds the vendored libpg_query release
+  ([#165](https://github.com/eddieland/postgast/pull/165)).
+
+### Changed
 
 - The `Changelog` link in the package metadata opens `CHANGELOG.md` in place of the GitHub releases page
   ([#156](https://github.com/eddieland/postgast/pull/156)).

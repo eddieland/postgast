@@ -18,7 +18,8 @@ last release. A change that can break existing code has a **Breaking:** label. T
   `CREATE MATERIALIZED VIEW` and a `CREATE POLICY` statement. `to_drop` accepts `CREATE POLICY` and returns
   `DROP POLICY name ON table` ([#159](https://github.com/eddieland/postgast/issues/159)).
 - New attribute `postgast.__version__` holds the postgast release. New constants `PG_VERSION` and `PG_VERSION_NUM` hold
-  the version of the PostgreSQL parser ([#165](https://github.com/eddieland/postgast/pull/165)).
+  the version of the PostgreSQL parser. New constant `LIBPG_QUERY_VERSION` holds the vendored libpg_query release
+  ([#165](https://github.com/eddieland/postgast/pull/165)).
 
 ### Changed
 

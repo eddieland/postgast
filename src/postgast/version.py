@@ -27,3 +27,7 @@ PG_VERSION_NUM: Final[int] = parse("").version
 
 #: The version of the PostgreSQL parser as a string, such as ``"18.6"``.
 PG_VERSION: Final = f"{PG_VERSION_NUM // 10000}.{PG_VERSION_NUM % 10000}"
+
+#: The libpg_query release that postgast vendors and builds into each wheel, such as ``"18.1.0"``. The library does not
+#: report this value. A libpg_query that the system provides in place of the bundled one can have another version.
+LIBPG_QUERY_VERSION: Final = "18.1.0"

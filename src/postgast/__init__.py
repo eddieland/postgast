@@ -47,7 +47,7 @@ from postgast.precedence import Assoc, Precedence, Side, needs_parens, precedenc
 from postgast.scan import scan
 from postgast.split import split
 from postgast.summary import summary
-from postgast.version import PG_VERSION, PG_VERSION_NUM, __version__
+from postgast.version import LIBPG_QUERY_VERSION, PG_VERSION, PG_VERSION_NUM, __version__
 from postgast.walk import TypedVisitor, Visitor, unwrap_node, walk, walk_typed
 
 __all__ = [
@@ -76,6 +76,7 @@ __all__ = [
     "format_sql",
     "FunctionIdentity",
     "IndexIdentity",
+    "LIBPG_QUERY_VERSION",
     "LockMode",
     "MatviewIdentity",
     "needs_parens",

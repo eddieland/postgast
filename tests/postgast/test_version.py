@@ -1,6 +1,9 @@
 import re
 from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
 from unittest.mock import patch
+
+import pytest
 
 import postgast
 from postgast import version as version_module
@@ -24,3 +27,16 @@ def test_pg_version_matches_pg_version_num():
     assert re.fullmatch(r"\d+\.\d+", postgast.PG_VERSION)
     major, minor = (int(part) for part in postgast.PG_VERSION.split("."))
     assert major * 10000 + minor == postgast.PG_VERSION_NUM
+
+
+def test_libpg_query_version_matches_vendored_makefile():
+    makefile = Path(__file__).parents[2] / "vendor" / "libpg_query" / "Makefile"
+    if not makefile.is_file():
+        pytest.skip("vendor/libpg_query is not checked out")
+    match = re.search(r"^VERSION = (\S+)$", makefile.read_text(encoding="utf-8"), re.MULTILINE)
+    assert match is not None
+    assert match.group(1) == postgast.LIBPG_QUERY_VERSION
+
+
+def test_libpg_query_version_has_pg_major_version():
+    assert postgast.LIBPG_QUERY_VERSION.split(".")[0] == postgast.PG_VERSION.split(".")[0]

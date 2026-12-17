@@ -95,6 +95,29 @@ class PgQueryError(Exception):
         self.lineno = lineno
 
 
+class FormatCheckError(Exception):
+    """Error raised when :func:`~postgast.format_sql` output does not parse to the input tree.
+
+    :func:`~postgast.format_sql` raises this error only when you call it with ``check=True``. The error means that the
+    formatter has a defect. Report the input text upstream, and use the input text unchanged.
+
+    Attributes:
+        original: The input SQL text. When the input is a ``ParseResult``, this is the deparsed text of that tree.
+        formatted: The text that the formatter produced.
+    """
+
+    def __init__(self, original: str, formatted: str) -> None:
+        """Create a FormatCheckError.
+
+        Args:
+            original: The input SQL text.
+            formatted: The text that the formatter produced.
+        """
+        super().__init__("format_sql output does not parse to the same tree as the input")
+        self.original = original
+        self.formatted = formatted
+
+
 def check_error(result: Structure) -> None:
     """Inspect a C result struct's error pointer and raise if set.
 

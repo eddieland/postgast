@@ -3,7 +3,7 @@
 from postgast import pg_query_pb2
 from postgast.deparse import deparse
 from postgast.dependencies import ObjectRef, StatementDependencies, statement_dependencies
-from postgast.errors import PgQueryError
+from postgast.errors import FormatCheckError, PgQueryError
 from postgast.fingerprint import FingerprintResult, fingerprint
 from postgast.format import format_sql
 from postgast.helpers import (
@@ -76,6 +76,7 @@ __all__ = [
     "find_nodes",
     "fingerprint",
     "FingerprintResult",
+    "FormatCheckError",
     "format_sql",
     "FunctionIdentity",
     "IndexIdentity",

@@ -130,3 +130,6 @@ Exceptions
 
 .. autoclass:: postgast.PgQueryError
    :members:
+
+.. autoclass:: postgast.FormatCheckError
+   :members:

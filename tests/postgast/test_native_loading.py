@@ -29,6 +29,8 @@ class TestVendoredFirst:
         assert mod.lib is mock_cdll
         call_arg = cdll_call.call_args[0][0]
         assert call_arg.endswith("libpg_query.so")
+        assert mod.lib_path == call_arg
+        assert mod.lib_is_bundled is True
 
 
 class TestSystemFallback:
@@ -44,6 +46,8 @@ class TestSystemFallback:
 
         assert mod.lib is mock_cdll
         cdll_call.assert_called_once_with("/usr/lib/libpg_query.so")
+        assert mod.lib_path == "/usr/lib/libpg_query.so"
+        assert mod.lib_is_bundled is False
 
 
 class TestLoadFailure:

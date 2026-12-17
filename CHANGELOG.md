@@ -20,6 +20,9 @@ last release. A change that can break existing code has a **Breaking:** label. T
 - New attribute `postgast.__version__` holds the postgast release. New constants `PG_VERSION` and `PG_VERSION_NUM` hold
   the version of the PostgreSQL parser. New constant `LIBPG_QUERY_VERSION` holds the vendored libpg_query release
   ([#165](https://github.com/eddieland/postgast/pull/165)).
+- New function `version_info` returns the versions of postgast, PostgreSQL, libpg_query, `protobuf`, and Python, with
+  the platform. New constant `LIBPG_QUERY_PATH` holds the path of the loaded libpg_query library
+  ([#PRNUM](https://github.com/eddieland/postgast/pull/PRNUM)).
 
 ### Changed
 

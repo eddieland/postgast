@@ -87,6 +87,37 @@ Positions
 
 .. autofunction:: postgast.char_index
 
+Keywords and Identifiers
+------------------------
+
+.. autofunction:: postgast.quote_ident
+
+.. py:data:: postgast.UNRESERVED_KEYWORDS
+   :type: frozenset[str]
+
+   Keywords that are valid as any identifier.
+
+.. py:data:: postgast.COL_NAME_KEYWORDS
+   :type: frozenset[str]
+
+   Keywords that are valid as a column name or table name, but not as a function name or type name.
+
+.. py:data:: postgast.TYPE_FUNC_NAME_KEYWORDS
+   :type: frozenset[str]
+
+   Keywords that are valid as a function name or type name, but not as a column name or table name.
+
+.. py:data:: postgast.RESERVED_KEYWORDS
+   :type: frozenset[str]
+
+   Keywords that are valid as an identifier only in double quotes.
+
+.. py:data:: postgast.ALL_KEYWORDS
+   :type: frozenset[str]
+
+   Every keyword in the four categories. ``scripts/generate_keywords.py`` generates the sets from the ``kwlist.h`` of
+   the vendored PostgreSQL parser.
+
 Version
 -------
 

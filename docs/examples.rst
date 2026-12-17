@@ -128,17 +128,12 @@ Output:
 
 .. code-block:: sql
 
-   SELECT
-     u.id,
-     u.name,
-     o.total
+   SELECT u.id, u.name, o.total
    FROM
-     users u
-     JOIN orders o ON u.id = o.user_id
-   WHERE
-     o.total > 100
-   ORDER BY
-     o.total DESC;
+       users u
+       JOIN orders o ON u.id = o.user_id
+   WHERE o.total > 100
+   ORDER BY o.total DESC;
 
 Format an already-parsed tree
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -159,8 +154,7 @@ Output:
 .. code-block:: sql
 
    CREATE OR REPLACE VIEW v AS
-   SELECT
-     1;
+       SELECT 1;
 
 Batch Processing
 ----------------

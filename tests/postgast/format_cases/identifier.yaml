@@ -46,7 +46,7 @@
   inputs:
   - SELECT pg_catalog.btrim(name) FROM t
   pretty: |-
-    SELECT btrim(name)
+    SELECT pg_catalog.btrim(name)
     FROM t;
 
 - label: schema_func_preserved

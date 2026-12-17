@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Final
 
 import pytest
 
-from postgast import PG_VERSION, deparse, fingerprint, parse
+from postgast import PG_VERSION, fingerprint, format_sql, parse
 from postgast.cli import EXIT_SQL_ERROR, EXIT_USAGE_ERROR, main
 
 if TYPE_CHECKING:
@@ -34,7 +34,7 @@ class TestFormat:
     def test_file(self, sql_file: Path, capsys: pytest.CaptureFixture[str]) -> None:
         assert main(["format", str(sql_file)]) == 0
         out = capsys.readouterr().out
-        assert out == deparse(parse(_SQL), pretty_print=True, comments_from=_SQL, trailing_newline=True)
+        assert out == format_sql(_SQL) + "\n"
         assert "-- keep me" in out
 
     def test_stdin(self, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
@@ -50,14 +50,7 @@ class TestFormat:
         sql = "select aaaa, bbbb, cccc from t"
         _stdin(monkeypatch, sql)
         assert main(["format", "--indent", "2", "--max-line-length", "10", "--commas-first"]) == 0
-        expected = deparse(
-            parse(sql),
-            pretty_print=True,
-            indent_size=2,
-            max_line_length=10,
-            commas_start_of_line=True,
-            trailing_newline=True,
-        )
+        expected = format_sql(sql, indent_size=2, max_line_length=10, commas_start_of_line=True) + "\n"
         assert capsys.readouterr().out == expected
 
 
@@ -155,3 +148,9 @@ def test_python_dash_m() -> None:
     )
     assert result.returncode == 0
     assert result.stdout == fingerprint("SELECT 1").hex + "\n"
+
+
+def test_format_separates_statements(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    _stdin(monkeypatch, "select 1; select 2")
+    assert main(["format"]) == 0
+    assert capsys.readouterr().out == "SELECT 1;\n\nSELECT 2;\n"

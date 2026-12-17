@@ -68,47 +68,31 @@ stmts = postgast.split("SELECT 1; SELECT 2;")
 | **AST Helpers**  | Extract tables, columns, functions; generate DROP from CREATE DDL          |
 | **DDL Locks**    | Lock mode, table rewrite, and full scan for each DDL statement             |
 | **Dependencies** | Relations, functions, and types that each statement uses                   |
-| **Pretty Print** | Rudimentary SQL formatting via AST round-trip (strips comments)            |
+| **Pretty Print** | SQL formatting with the libpg_query pretty printer (keeps comments)        |
 | **Command Line** | `postgast` command: format, normalize, fingerprint, parse, split           |
 
 `postgast` uses `libpg_query` from the `18-latest` branch, the PostgreSQL 18 parser.
 
 ## Pretty Printing
 
-`format_sql` is a basic SQL pretty-printer. It parses the SQL into a protobuf AST. It then renders that AST as text with
-uppercase keywords, one clause per line, and indented bodies:
+`format_sql` pretty-prints SQL with the `libpg_query` pretty printer. It writes uppercase keywords and one clause per
+line. It keeps the comments of the input text:
 
 ```python
 import postgast
 
-formatted = postgast.format_sql("select id, name from users where active = true order by name")
-print(formatted)
-# SELECT id, name
-# FROM users
-# WHERE active = TRUE
-# ORDER BY name;
-```
-
-**Caveats:** The formatter reads the parsed AST, so it removes comments. The PostgreSQL parser discards comments, so the
-tree never holds them. The formatter also discards the whitespace and the layout of the original SQL.
-
-To keep comments, use `deparse` with the `libpg_query` pretty printer. It reads the comments from the original text:
-
-```python
-sql = "select id, name from users -- active only\nwhere active = true"
-print(postgast.deparse(postgast.parse(sql), pretty_print=True, comments_from=sql))
+sql = "select id, name from users -- active only\nwhere active = true order by name"
+print(postgast.format_sql(sql))
 # SELECT id, name
 # FROM users
 # WHERE
 #     -- active only
 #     active = true
+# ORDER BY name;
 ```
 
-`format_sql` still removes comments.
-
-The formatter changes more often than the rest of the library. It handles the common cases today. Treat the formatting
-rules, the output style, and the supported syntax as unstable. Pin your `postgast` version if you depend on the exact
-output.
+Each statement ends with a semicolon, and a blank line separates two statements. `indent_size`, `max_line_length`, and
+`commas_start_of_line` set the layout. A `ParseResult` has no comments, so `format_sql(tree)` writes none.
 
 Pass `check=True` when you write the output to a file. `format_sql` then parses its output and compares the tree with
 the input tree. If the trees differ, it raises `FormatCheckError`, and you can keep the input text:

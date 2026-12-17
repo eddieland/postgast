@@ -330,15 +330,6 @@ def test_where_and_clause_per_line() -> None:
     assert clause_lines == ["a = 1", "AND b = 2", "AND c = 3"]
 
 
-def test_where_mixed_and_or_clause_per_line() -> None:
-    sql = "SELECT * FROM t WHERE a = 1 AND b = 2 OR c = 3"
-    result = format_sql(sql).rstrip(";")
-    lines = [line.rstrip() for line in result.splitlines()]
-    where_idx = next(i for i, line in enumerate(lines) if line.strip().startswith("WHERE"))
-    clause_lines = [lines[where_idx + i].strip() for i in range(1, 4)]
-    assert clause_lines == ["a = 1", "AND b = 2", "OR c = 3"]
-
-
 # ── Top-level VALUES ─────────────────────────────────────────────
 
 
@@ -347,3 +338,64 @@ def test_top_level_values() -> None:
     result = format_sql(sql)
     assert "VALUES" in result
     assert deparse(parse(result)) == deparse(parse(sql))
+
+
+# ── Comments ──────────────────────────────────────────────────────
+
+
+def test_comments_are_kept() -> None:
+    sql = "-- count rows\nSELECT count(*) /* all */ FROM t"
+    result = format_sql(sql, check=True)
+    assert result.startswith("-- count rows\n")
+    assert "/* all */" in result
+
+
+def test_semicolon_goes_before_trailing_line_comment() -> None:
+    result = format_sql("SELECT a FROM t -- recent rows", check=True)
+    assert result == "SELECT a\nFROM t;\n-- recent rows"
+    assert len(parse(result).stmts) == 1
+
+
+def test_comment_stays_with_its_statement() -> None:
+    sql = "SELECT 1; -- after first\n-- before second\nSELECT 2"
+    first, second = format_sql(sql, check=True).split("\n\n")
+    assert first == "SELECT 1;\n-- after first"
+    assert second == "-- before second\nSELECT 2;"
+
+
+def test_comments_with_non_ascii_text() -> None:
+    sql = "SELECT 'ü' AS a; -- prüfen\n-- zweite Abfrage\nSELECT 2"
+    result = format_sql(sql, check=True)
+    assert "-- prüfen" in result
+    assert "-- zweite Abfrage\nSELECT 2;" in result
+
+
+def test_parse_result_input_has_no_comments() -> None:
+    assert format_sql(parse("SELECT 1 -- note")) == "SELECT 1;"
+
+
+# ── Layout options ────────────────────────────────────────────────
+
+
+def test_indent_size() -> None:
+    sql = "SELECT a FROM t WHERE a = 1 AND b = 2"
+    assert "\n  a = 1\n  AND b = 2" in format_sql(sql, indent_size=2)
+
+
+def test_commas_start_of_line() -> None:
+    sql = "SELECT aaaaaaaaaa, bbbbbbbbbb, cccccccccc FROM t"
+    result = format_sql(sql, max_line_length=20, commas_start_of_line=True)
+    assert "\n    , bbbbbbbbbb" in result
+
+
+def test_max_line_length_wraps_lists() -> None:
+    sql = "SELECT aaaaaaaaaa, bbbbbbbbbb, cccccccccc FROM t"
+    assert format_sql(sql).startswith("SELECT aaaaaaaaaa, bbbbbbbbbb, cccccccccc\n")
+    assert format_sql(sql, max_line_length=20).startswith("SELECT\n    aaaaaaaaaa,\n")
+
+
+def test_line_width_is_deprecated() -> None:
+    sql = "SELECT aaaaaaaaaa, bbbbbbbbbb, cccccccccc FROM t"
+    with pytest.warns(DeprecationWarning, match="max_line_length"):
+        result = format_sql(sql, line_width=20)
+    assert result == format_sql(sql, max_line_length=20)

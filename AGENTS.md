@@ -2,8 +2,8 @@
 
 Instructions for any agent that works in this repository.
 
-postgast is a published Python library that parses, deparses, normalizes, fingerprints, splits, and scans PostgreSQL SQL.
-It binds to [libpg_query](https://github.com/pganalyze/libpg_query) through `ctypes`. It uses no Cython, Rust, or C
+postgast is a published Python library that parses, deparses, normalizes, fingerprints, splits, and scans PostgreSQL
+SQL. It binds to [libpg_query](https://github.com/pganalyze/libpg_query) through `ctypes`. It uses no Cython, Rust, or C
 extensions. Keep it that way: `docs/architecture.rst` gives the reasons.
 
 ## Commands
@@ -27,12 +27,12 @@ Always use `uv run`. Never use bare `pip install` or manual venv activation.
 ## How to work
 
 - Work on a branch and open a pull request. Never push to `main`. One concern per pull request, kept small.
-- Pull requests are squash-merged, so the title becomes the commit on `main`. Write one a person can read, with a
-  conventional commit prefix.
+- Pull requests are squash-merged. The title, or the subject of a single commit, becomes the commit on `main`. Give both
+  the same words. Write words that a person can read, with a conventional commit prefix.
 - Before you open one, run `make lint` and `make test`. Say in it what changed, how you checked it, and what you could
   not check.
-- Open it as a draft. A fresh reviewer (an agent that did not write it) reads the diff, and its findings are settled,
-  before it merges. Leave merging to Eddie unless he says otherwise.
+- Open it as a draft. A fresh reviewer reads the diff. This is an agent that did not write it. Settle its findings
+  before the merge. Leave merging to Eddie unless he says otherwise.
 - Record in the repository what a future session needs (a decision, a trap, a measurement). Nothing else is kept.
 - Write the design for a larger change in the GitHub issue before you write the code. A larger change adds a feature or
   changes public behavior. State the problem, the approach, and the decisions that a reviewer can question. Put
@@ -44,10 +44,11 @@ Always use `uv run`. Never use bare `pip install` or manual venv activation.
 
 ## Traps
 
-- Do not edit generated files by hand. They are `src/postgast/nodes/`, `src/postgast/keywords.py`, and
+- Do not edit generated files by hand. They are `src/postgast/nodes/__init__.py`,
+  `src/postgast/nodes/_generated.py`, `src/postgast/keywords.py`, and
   `src/postgast/pg_query_pb2.pyi` with `pg_query.desc`. Their generators are `make generate-nodes`,
-  `make generate-keywords`, and `make proto`. `src/postgast/pg_query_pb2.py` is hand-written, although its name looks
-  generated.
+  `make generate-keywords`, and `make proto`. `src/postgast/nodes/base.py` and `src/postgast/pg_query_pb2.py` are
+  hand-written.
 - `make generate-nodes` and `make check-nodes` fail with protobuf 7, which `uv.lock` pins (`FieldDescriptor.label` is
   gone). This command works: `uv run --no-project --with 'protobuf<7' python scripts/generate_nodes.py`.
 - `[tool.cibuildwheel]` in `pyproject.toml` has its own `test-requires` list, separate from the `test` dependency group.
@@ -58,7 +59,8 @@ Always use `uv run`. Never use bare `pip install` or manual venv activation.
 - `make lint` runs codespell with `--write-changes`, so it can change a correct word. Read the diff. Add such a word to
   `ignore-words-list` in `pyproject.toml`.
 - brash changes a comment directly above a constant to a `#:` doc comment. A note on why the code is so keeps a plain
-  `#` and a blank line below it. brash needs Python 3.12 or later, so `make lint` does too.
+  `#` and a blank line below it. brash needs Python 3.12 or later. `make lint` fails in an environment
+  with an older Python. In that case, run `UV_PYTHON=3.12 make install`.
 
 ## Conventions
 
@@ -81,8 +83,9 @@ Always use `uv run`. Never use bare `pip install` or manual venv activation.
 This style applies to every piece of prose the project produces. That includes documentation, docstrings, issues, commit
 messages, PR titles and bodies, and review comments. It does not apply to code, identifiers, or quoted tool output.
 
-The rules follow the principles of ASD-STE100 (Simplified Technical English), applied informally. They are authoritative.
-Write for readers whose first language is not English. Fix prose that breaks a rule when you edit the file that holds it.
+The rules follow the principles of ASD-STE100 (Simplified Technical English), applied informally. They are
+authoritative. Write for readers whose first language is not English. Fix prose that breaks a rule when you edit the
+file that holds it.
 
 **Do:**
 

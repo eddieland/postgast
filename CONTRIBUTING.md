@@ -28,7 +28,7 @@ open a pull request.
 1. **Run the tests** to confirm that the build works:
 
    ```bash
-   make test-unit
+   make test
    ```
 
 ## Development Workflow
@@ -44,8 +44,7 @@ git checkout -b my-feature upstream/main
 ```bash
 make fmt          # Autoformat (rumdl, codespell, brash, ruff)
 make lint         # Format + type-check (pyrefly)
-make test-unit    # Unit tests (no Docker)
-make test         # All tests including integration (requires Docker)
+make test         # All tests except the fuzz tests
 make all          # install + lint + test
 ```
 
@@ -68,7 +67,7 @@ find problems early.
 
 ## Submitting a Pull Request
 
-1. Confirm that `make lint` and `make test-unit` pass on your machine.
+1. Confirm that `make lint` and `make test` pass on your machine.
 1. Keep each commit focused on one logical change.
 1. Push your branch and open a pull request against `main`.
 1. Describe **what** your change does and **why** in the pull request description.

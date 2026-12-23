@@ -237,8 +237,7 @@ code-blocks = false
 allowed-elements = ["img", "p"]
 
 [tool.rumdl.per-file-ignores]
-# Includes, not documents: the heading is in the file they include.
-"CLAUDE.md" = ["MD041"]
+# An include, not a document: the heading is in the file it includes.
 "docs/changelog.md" = ["MD041"]
 
 [tool.codespell]
